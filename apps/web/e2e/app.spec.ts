@@ -48,10 +48,18 @@ test("typed conversation: Hindi, Jan Dhan form, read-back, correction, finished 
   await expect(page.getByTestId("field-label")).toBeVisible();
   await expect(page.getByRole("progressbar")).toBeVisible();
 
+  // the real form is shown, cropped to the field being asked, and the image actually loaded
+  const peek = page.getByTestId("form-peek");
+  await expect(peek).toBeVisible();
+  await expect
+    .poll(() => peek.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 100))
+    .toBe(true);
+
   // answer one field for real, confirm it, then skip the rest
   await waitIdle(page);
-  await typeAndSend(page, "मेरा नाम सुनीता देवी है");
-  await expect(page.getByTestId("caption")).toContainText("सुनीता देवी");
+  // (the form's own serial number is skipped; the first real question is the branch name)
+  await typeAndSend(page, "शिवाजी नगर शाखा");
+  await expect(page.getByTestId("caption")).toContainText("शिवाजी नगर");
   await waitIdle(page);
   await typeAndSend(page, "हाँ");
 
@@ -63,7 +71,7 @@ test("typed conversation: Hindi, Jan Dhan form, read-back, correction, finished 
 
   // read-back: the answer is listed
   await expect(page.getByTestId("readback")).toBeVisible();
-  await expect(page.getByTestId("readback")).toContainText("सुनीता देवी");
+  await expect(page.getByTestId("readback")).toContainText("शिवाजी नगर");
 
   // finish (it warns once about blank required boxes, then lets us go)
   await waitIdle(page);

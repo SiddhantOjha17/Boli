@@ -86,6 +86,11 @@ def test_unknown_session_is_a_404_on_every_route(client: TestClient) -> None:
     assert hear.status_code == 404
 
 
+def test_view_of_an_unknown_session_is_a_404(client: TestClient) -> None:
+    response = client.get(f"/sessions/{'0' * 32}/view", params={"field_id": "x"})
+    assert response.status_code == 404
+
+
 def test_deleting_a_session_is_always_204_and_idempotent(client: TestClient) -> None:
     assert client.delete(f"/sessions/{'0' * 32}").status_code == 204
     assert client.delete(f"/sessions/{'0' * 32}").status_code == 204

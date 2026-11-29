@@ -152,6 +152,17 @@ def create_app(services: Services | None = None) -> FastAPI:
         require_speech_wav(wav)
         return ReplyOut.from_reply(await engine.hear(session_id, wav))
 
+    @app.get("/sessions/{session_id}/view", response_class=Response)
+    async def view(session_id: str, field_id: str, engine: Engine) -> Response:  # pyright: ignore[reportUnusedFunction]
+        """A PNG of the form around one field with that spot highlighted."""
+        try:
+            png = await engine.field_view(session_id, field_id)
+        except KeyError as exc:
+            raise HTTPException(404, "no such field") from exc
+        except ValueError as exc:
+            raise HTTPException(404, str(exc)) from exc
+        return Response(content=png, media_type="image/png", headers={"Cache-Control": "no-store"})
+
     @app.delete("/sessions/{session_id}", status_code=204)
     def end(session_id: str, engine: Engine) -> Response:  # pyright: ignore[reportUnusedFunction]
         engine.wipe(session_id)

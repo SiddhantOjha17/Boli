@@ -52,6 +52,7 @@ export function App() {
         />
       ) : (
         <TalkScreen
+          sessionId={state.sessionId ?? ""}
           reply={reply}
           heard={heard}
           status={status}

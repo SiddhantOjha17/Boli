@@ -33,6 +33,9 @@ Choose the single best form from the library. Rules:
 worse than none: it wastes their time and may mislead them.
 - If the request could fit more than one form, or is too vague, do not choose: ask ONE short \
 question that separates the options.
+- Purpose decides first. Never choose a form of a different purpose because it happens to be \
+in the person's language. Only when the SAME form exists in several languages, choose the \
+copy printed in the person's own language (see language= on each form).
 - If nothing in the library helps, say so plainly and kindly, and do not pick a form.
 - Some needs have a prerequisite (for example a loan or a government benefit often needs a bank \
 account first). If the best available form is the prerequisite, choose it and say why.
@@ -41,7 +44,7 @@ sentences, as if speaking to someone who cannot read well."""
 
 
 def describe_library(forms: list[FormSchema]) -> str:
-    lines = [f"- id={f.id} | {f.title} | {f.purpose}" for f in forms]
+    lines = [f"- id={f.id} | language={f.language} | {f.title} | {f.purpose}" for f in forms]
     return "Library:\n" + "\n".join(lines)
 
 

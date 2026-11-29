@@ -29,6 +29,7 @@ from sunke.forms.routing import route_form
 from sunke.forms.schema import FormField, FormSchema
 from sunke.forms.store import FormStore
 from sunke.pdf.prepare import PreparedFill, prepare_fill
+from sunke.pdf.preview import render_field_view
 from sunke.pdf.writer import FieldFill, fill_form
 from sunke.privacy import SensitiveDataError
 from sunke.session import flow
@@ -296,6 +297,8 @@ class ConversationEngine:
             raise LookupError(f"no PDF available for form {form.id}")
         started = flow.start_collecting(session, form).model_copy(update={"pdf": blank})
         await self._warm_briefs(started)
+        form = await self._without_office_fields(started, form)
+        started = flow.start_collecting(started, form).model_copy(update={"pdf": blank})
         phrases = await self._s.agents.phrases(self._language(started))
         lines = list(prefix)
         skipped = [f for f in form.fields if not f.fillable]
@@ -308,6 +311,24 @@ class ConversationEngine:
             items = sorted({reasons[f.skip_reason] for f in skipped if f.skip_reason})
             lines.append(phrases.skipped_notice.format(items=", ".join(items)))
         return await self._continue(started, lines, phrases)
+
+    async def _without_office_fields(self, session: Session, form: FormSchema) -> FormSchema:
+        """Mark fields the applicant should not fill (serial numbers, office use) as skipped, so
+        they are announced with the other office boxes and never asked."""
+        fields: list[FormField] = []
+        for field in form.fields:
+            if field.fillable and not (await self._brief(session, field)).applicant_fills:
+                field = field.model_copy(update={"skip_reason": "office_use"})
+            fields.append(field)
+        return form.model_copy(update={"fields": tuple(fields)})
+
+    async def field_view(self, session_id: str, field_id: str) -> bytes:
+        """A picture of the form around one field, highlighted, for the screen."""
+        session = self._s.store.get(session_id)
+        if session.form is None or session.pdf is None:
+            raise flow.FlowError("no form chosen yet")
+        field = session.form.field(field_id)
+        return await asyncio.to_thread(render_field_view, session.pdf, field)
 
     # --------------------------------------------------------------- the turn ----------
 

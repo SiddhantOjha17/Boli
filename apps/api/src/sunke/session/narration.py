@@ -14,7 +14,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field, model_validator
 
-NARRATION_VERSION = 1  # bump to regenerate every cached line after changing the prompts
+NARRATION_VERSION = 2  # bump to regenerate every cached line after changing the prompts
 
 
 class FieldBrief(BaseModel):
@@ -35,6 +35,15 @@ class FieldBrief(BaseModel):
         default_factory=lambda: [],
         description="Documents the person should have at hand to answer, e.g. 'Aadhaar card'; "
         "empty if none",
+    )
+    applicant_fills: bool = Field(
+        default=True,
+        description=(
+            "False if the applicant should NOT fill this: a form or serial number, a reference "
+            "number, anything marked for office, bank or official use, or a date the office "
+            "fills in when processing. True for everything the applicant answers about "
+            "themselves."
+        ),
     )
     is_birth_date: bool = Field(
         default=False, description="True only if this field asks for the person's date of birth"

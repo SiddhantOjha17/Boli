@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Reply } from "@/lib/api/client";
 import type { Status } from "@/lib/conversation/state";
 import { SpeakerIcon } from "./icons";
+import { FormPeek } from "./FormPeek";
 import { MicButton } from "./MicButton";
 import { TypeInstead } from "./NeedScreen";
 
@@ -23,6 +24,7 @@ export function ProgressBar({ done, total }: { done: number; total: number }) {
 }
 
 export function TalkScreen({
+  sessionId,
   reply,
   heard,
   status,
@@ -31,6 +33,7 @@ export function TalkScreen({
   onText,
   onReplay,
 }: {
+  sessionId: string;
   reply: Reply;
   heard: string | null;
   status: Status;
@@ -53,6 +56,10 @@ export function TalkScreen({
         )}
         <ProgressBar done={reply.progress.done} total={reply.progress.total} />
       </header>
+
+      {reply.field_id && !readingBack && (
+        <FormPeek sessionId={sessionId} fieldId={reply.field_id} />
+      )}
 
       {reply.field_label && !readingBack && (
         <h1 data-testid="field-label" className="text-center text-4xl font-bold text-teal-900">

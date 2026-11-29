@@ -33,7 +33,8 @@ TAMIL_LOAN = form_id("tn_tabcedco_loan_application_ta.pdf")
         ("hi", "मुझे गैस कनेक्शन चाहिए", {UJJWALA}),
         ("en", "I need a free LPG cylinder connection", {UJJWALA}),
         ("hi", "मेरा वोटर आईडी बनवाना है, मैं पहली बार वोट डालूंगा", {VOTER}),
-        ("hi", "मुझे बैंक में खाता खुलवाना है", {PMJDY, PMJDY_EN}),
+        # the same form exists in Hindi and English: a Hindi speaker gets the Hindi one
+        ("hi", "मुझे बैंक में खाता खुलवाना है", {PMJDY}),
         ("ta", "எனக்கு வங்கிக் கணக்கு தொடங்க வேண்டும்", {PMJDY, PMJDY_EN}),
         ("ta", "சுயதொழில் தொடங்க எனக்குக் கடன் வேண்டும்", {TAMIL_LOAN}),
     ],

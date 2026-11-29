@@ -115,7 +115,10 @@ async def test_hindi_speaker_fills_the_hindi_jan_dhan_form_end_to_end(
     assert first.field_id is not None
     assert first.audio
 
-    readback, _ = await drive_to_readback(engine, services, session.id, first)
+    readback, asked = await drive_to_readback(engine, services, session.id, first)
+    # the form's own serial number is for the bank, not the applicant: never asked
+    assert "न." not in asked, asked
+    assert any(label.startswith("शाखा") for label in asked)
 
     # ---- the read-back speaks every answer, in Hindi ---------------------------------------
     text = readback.text
