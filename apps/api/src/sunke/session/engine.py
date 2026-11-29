@@ -89,6 +89,12 @@ class Services:
     today: Callable[[], date] = date.today
 
 
+class ReadbackItem(BaseModel):
+    field_id: str
+    label: str  # the field's name in the person's language
+    value: str | None  # what they said, None if left blank
+
+
 class Reply(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
@@ -96,6 +102,9 @@ class Reply(BaseModel):
     audio: list[bytes] = Field(default_factory=lambda: [], exclude=True)
     phase: Phase
     field_id: str | None = None  # the field being asked, to highlight on screen
+    field_label: str | None = None  # its name in the person's language
+    form_title: str | None = None
+    items: list[ReadbackItem] = Field(default_factory=lambda: [])  # filled during read-back
     progress: tuple[int, int] = (0, 0)
     heard: str | None = None  # the transcript, when the turn came from speech
     pdf: bytes | None = Field(default=None, exclude=True)
@@ -257,11 +266,22 @@ class ConversationEngine:
             session = session.model_copy(update={"last_prompt": last_prompt})
         self._s.store.put(session)
         field = flow.current_field(session) if session.form is not None else None
+        field_label = (await self._brief(session, field)).label if field else None
+        items: list[ReadbackItem] = []
+        if session.phase is Phase.READBACK and session.form is not None:
+            for f, answer in flow.readback_items(session):
+                label = (await self._brief(session, f)).label
+                items.append(
+                    ReadbackItem(field_id=f.id, label=label, value=answer.heard if answer else None)
+                )
         return Reply(
             lines=lines,
             audio=await self._voice(session, lines),
             phase=session.phase,
             field_id=field.id if field else None,
+            field_label=field_label,
+            form_title=session.form.title if session.form else None,
+            items=items,
             progress=flow.progress(session) if session.form is not None else (0, 0),
             heard=heard,
             pdf=pdf,

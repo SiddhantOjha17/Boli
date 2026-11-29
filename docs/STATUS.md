@@ -3,7 +3,7 @@
 Single status file for the solo build. The plan lives in [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md); task IDs below match it. Update this file in the same commit as the work it describes.
 
 **Last updated:** 2026-11-29
-**Current milestone:** M5 done and verified end to end (Hindi/Hindi and Tamil speaker/English form). Next: M6 (web app). Wispr-dependent and browser-dependent items from M1 still open.
+**Current milestone:** M6 done (web app, verified in a real browser). Next: M7 (demo hardening: real-phone test over ngrok, speed, failure paths). Wispr-dependent and browser-dependent items from M1 still open.
 
 ## Blockers and waiting on
 
@@ -30,7 +30,7 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done and tested.
 - [x] M1.2 `SarvamSTT` (Saaras v4, language forced, hints sent as keyterms)
 - [~] M1.3 `WisprSTT` written from the REST v2 spec; request payload unit-tested; **never run against Wispr** (contract test `-m wispr` skips until key)
 - [x] M1.4 `TextToSpeech` + `SarvamTTS` (bulbul:v3 default)
-- [~] M1.5 Browser capture: WAV encoder, resampler and end-of-speech detector done and unit-tested (23 tests); WAV cross-checked against the Python validator. `AnswerRecorder` (getUserMedia + AudioWorklet) is written and type-checked but **not yet run in a browser**; first run is the M6.8 E2E and the M7.2 phone test
+- [x] M1.5 Browser capture (verified in M6.8): WAV encoder, resampler and end-of-speech detector done and unit-tested (23 tests); WAV cross-checked against the Python validator. `AnswerRecorder` (getUserMedia + AudioWorklet) is written and type-checked but **not yet run in a browser**; first run is the M6.8 E2E and the M7.2 phone test
 - [x] M1.6 Language test harness and matrix (Sarvam done; Wispr column waits for key)
 - [x] M1.7 Latency is recorded on every STT/TTS result (`latency_ms`); numbers below
 
@@ -70,14 +70,14 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done and tested.
 - [x] M5.8 Skipped-field narration (photo, signature, office use announced when the form starts; not asserted in a test yet)
 
 ### M6. Web app
-- [ ] M6.1 Language picker
-- [ ] M6.2 Need screen
-- [ ] M6.3 Conversation screen
-- [ ] M6.4 Read-back screen
-- [ ] M6.5 Result screen
-- [ ] M6.6 PWA and accessibility
-- [ ] M6.7 Generated API client
-- [ ] M6.8 Playwright E2E
+- [x] M6.1 Language picker: all 11 languages in their own script as big tap targets, loaded from `/languages`
+- [x] M6.2 Need screen: speak the need (auto-listens after the greeting), photograph the form, upload a file, or pick from the library
+- [x] M6.3 Conversation screen: big mic with a level ring, current field name, progress bar, captions, hear-again, what-was-heard, type-instead, auto-listen after each spoken reply (stops after two silent tries)
+- [x] M6.4 Read-back: every field with its answer listed, change or confirm by voice
+- [x] M6.5 Result: open/print and download the filled PDF, fields to double-check, the spoken confirmation that all details were deleted
+- [~] M6.6 PWA manifest and icons done and tested; large targets, aria labels, live regions in place. Not yet done: an audit with a screen reader and a service worker for offline (not needed for the demo). UI chrome text is English (icons mostly); every spoken and captioned line is in the person's language
+- [x] M6.7 Typed API client with types generated from the backend's OpenAPI document (`make api-types`); a backend test fails if the committed document is out of date
+- [x] M6.8 Playwright E2E on a Pixel 7 profile against the real backend and services (`make test-e2e`): language screen, installable manifest, a typed Hindi conversation through read-back to a real PDF, and the real microphone path
 
 ### M7. Demo hardening
 - [ ] M7.1 Two-form two-language run, latency fixes
@@ -191,6 +191,7 @@ Reading it: digits, yes/no and dates are reliable. Remaining differences are spe
 
 Newest first. One line per working session: what changed, what was learned, what is next.
 
+- 2026-11-29 (M6): HTTP API over the engine (sessions, need, form, upload, say, hear, delete; error mapping; tests offline and live over HTTP) and the Next.js phone app. Same-origin `/api` proxy so one tunnel serves everything. The real microphone path works in headless Chromium with a Sarvam-generated Hindi clip as the fake mic, which also verifies the AudioWorklet recorder from M1.5. Bugs found by the browser tests: `new Audio()` crashed server rendering (now lazy); React dev mode revoked the PDF blob URL right after creating it (now created and revoked in one effect). `?autolisten=0` and `?sound=0` switch off the mic and the spoken replies (for typing-only use and tests).
 - 2026-11-29 (M5): Built the session state, flow machine, store, deterministic capture, Pydantic AI language agents, narration cache and the engine. A full Hindi conversation passes live end to end (wrong Aadhaar caught, number confirmed, a field changed by voice, warning about blanks, PDF printed, session wiped, wire privacy check). 330 offline tests pass. Sarvam credits ran out before the Tamil test could run.
 - 2026-11-29 (M4): Added fonts, the overlay writer, and value preparation. Shaping works in PyMuPDF with no fallback. 20 writer tests (pixel-level) plus 6 preparation tests and 3 live tests pass. Known limit: comb counts come from detected boxes, so a long row used for several fields (name, Aadhaar, mobile on Ujjwala all show 22) accepts shorter values left-aligned; field ids for forms with Hindi labels are numbered (`p1-field-12`) because there is no Latin text to slug.
 - 2026-11-29 (M3): Built the schema, AcroForm parser, Claude adapter, OpenCV region detection, vision extractor, photo flattening, SQLite cache, seeded library of five real extractions, form routing and the extraction scorer. 242 offline tests and 31 live tests pass. Biggest finding: the vision model understands forms but cannot place boxes; letting it pick pixel-detected regions fixed that. Next: M4 PDF writer (start with the Indic-script rendering spike).

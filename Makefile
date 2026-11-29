@@ -1,4 +1,4 @@
-.PHONY: help install check test test-live test-wispr dev-api dev-web lint typecheck no-mocks
+.PHONY: help install check test test-live test-wispr dev-api dev-web lint typecheck no-mocks api-types test-e2e
 
 help:
 	@echo "make install    install api + web dependencies"
@@ -42,3 +42,13 @@ dev-api:
 
 dev-web:
 	cd apps/web && pnpm dev
+
+# Regenerate the web app's API types from the backend (run after changing api/schemas.py or routes).
+api-types:
+	cd apps/api && uv run python scripts/dump_openapi.py
+	cd apps/web && pnpm gen:api
+
+# Browser tests against the real backend and services (needs .env; costs a little money).
+test-e2e:
+	cd apps/api && uv run python scripts/make_e2e_audio.py
+	cd apps/web && pnpm test:e2e
