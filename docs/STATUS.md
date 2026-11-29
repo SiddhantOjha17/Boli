@@ -3,7 +3,7 @@
 Single status file for the solo build. The plan lives in [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md); task IDs below match it. Update this file in the same commit as the work it describes.
 
 **Last updated:** 2026-11-29
-**Current milestone:** M3 done; next is M4 (PDF writer). Wispr-dependent and browser-dependent items from M1 still open.
+**Current milestone:** M4 done; next is M5 (conversation engine, built with Pydantic AI). Wispr-dependent and browser-dependent items from M1 still open.
 
 ## Blockers and waiting on
 
@@ -52,12 +52,12 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done and tested.
 - [x] M3.8 Extraction evaluation: 27 hand-labeled fields on two forms; scoring code and thresholds; see results below
 
 ### M4. PDF writer
-- [ ] M4.1 Font bundle
-- [ ] M4.2 Complex-script spike
-- [ ] M4.3 AcroForm filling
-- [ ] M4.4 Overlay writer
-- [ ] M4.5 Output assembly
-- [ ] M4.6 Visual verification
+- [x] M4.1 Font bundle: Noto Sans for Latin and the nine Indic scripts (1.9 MB, SIL OFL licence file included) in `apps/api/src/sunke/pdf/fonts/`
+- [x] M4.2 Complex-script spike: **PyMuPDF `insert_htmlbox` with `@font-face` shapes all ten scripts correctly** (conjuncts like क्ष, श्री, Tamil and Malayalam clusters). No image fallback needed
+- [x] M4.3 Fillable forms: widgets are removed and the answers are overlaid as printed text (a printed page needs shaped Indic text, which widget appearances cannot do reliably)
+- [x] M4.4 Overlay writer: auto-shrink to fit, centred single lines, one character per box for comb fields (grapheme-aware, so a conjunct takes one box), tick marks for radio options and checkboxes, overflow warnings, skip-flagged fields never written
+- [x] M4.5 Output assembly (`pdf/prepare.py`): dates formatted for the boxes (DDMMYYYY for 8 boxes), codes in ASCII digits, names/addresses transliterated with the doubt flag, free text translated, capitals for Latin text in boxed fields
+- [x] M4.6 Visual verification by pixels: rendered before/after, every changed pixel must lie inside the filled boxes; shaping checked by ink width; each script must produce ink. (The optional live Claude grading of renders was not built)
 
 ### M5. Conversation engine
 - [ ] M5.1 Session store and wipe
@@ -183,6 +183,7 @@ Reading it: digits, yes/no and dates are reliable. Remaining differences are spe
 
 Newest first. One line per working session: what changed, what was learned, what is next.
 
+- 2026-11-29 (M4): Added fonts, the overlay writer, and value preparation. Shaping works in PyMuPDF with no fallback. 20 writer tests (pixel-level) plus 6 preparation tests and 3 live tests pass. Known limit: comb counts come from detected boxes, so a long row used for several fields (name, Aadhaar, mobile on Ujjwala all show 22) accepts shorter values left-aligned; field ids for forms with Hindi labels are numbered (`p1-field-12`) because there is no Latin text to slug.
 - 2026-11-29 (M3): Built the schema, AcroForm parser, Claude adapter, OpenCV region detection, vision extractor, photo flattening, SQLite cache, seeded library of five real extractions, form routing and the extraction scorer. 242 offline tests and 31 live tests pass. Biggest finding: the vision model understands forms but cannot place boxes; letting it pick pixel-detected regions fixed that. Next: M4 PDF writer (start with the Indic-script rendering spike).
 - 2026-11-29 (M2): Built validators, spoken-value normalizers, consistency checks, Sarvam translate/transliterate with a doubt-flagging wrapper, and log/LLM redaction. 177 unit/integration tests and 22 live tests pass. The new tests found the Indic tokenizer bug (see findings) and the Sarvam name-transliteration problems. Re-ran the STT matrix with corrected scoring. Next: M3 form reader.
 - 2026-11-29 (M1): Smoke test passed all 7 checks. Built adapters (`SarvamSTT`, `WisprSTT`, `SarvamTTS`, shared HTTP helper with retries and secret-free errors), WAV validation, scoring and the language matrix. 45 unit/integration tests + 9 live tests pass; Wispr contract test skips. Web: WAV encoder, resampler, end-of-speech detector (23 tests) and a not-yet-run recorder. Learned: YAML reads unquoted `yes`/`no` keys as booleans (caught by a test); Odia is `or` in our registry but `od-IN` for Sarvam; TTS latency scales with text length. Next: M2.
