@@ -228,7 +228,8 @@ async def test_tamil_speaker_fills_the_english_ujjwala_form_with_names_in_capita
     assert written["Last Name"] == "KUMAR"
     assert written["Aadhaar"] == AADHAAR
     assert written["Mobile"] == MOBILE
-    assert written["Date of Birth"] == "15031980"
+    # the boxes also carry the form's printed D D M M Y Y Y Y header, which text extraction sees
+    assert written["Date of Birth"].endswith("15031980")
     assert final.attention == []
 
     sent = wire_text(wire)

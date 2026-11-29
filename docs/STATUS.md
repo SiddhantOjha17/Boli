@@ -3,14 +3,13 @@
 Single status file for the solo build. The plan lives in [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md); task IDs below match it. Update this file in the same commit as the work it describes.
 
 **Last updated:** 2026-11-29
-**Current milestone:** M5 built and verified end to end in Hindi; the Tamil-speaker/English-form test is written but **blocked: Sarvam credits ran out** (HTTP 402). Next after that: M6 (web app). Wispr-dependent and browser-dependent items from M1 still open.
+**Current milestone:** M5 done and verified end to end (Hindi/Hindi and Tamil speaker/English form). Next: M6 (web app). Wispr-dependent and browser-dependent items from M1 still open.
 
 ## Blockers and waiting on
 
 | Item | Needed for | Status |
 | --- | --- | --- |
 | Wispr API key (goes in `.env` as `WISPR_API_KEY`) | M8 only | Not received. Everything else proceeds without it. |
-| **Sarvam credits** (HTTP 402 `No credits available`, seen 2026-11-29 during the Tamil live test) | Every live test that speaks, translates or transliterates; M6/M7 demos | **Waiting on Siddhant** to top up |
 | Real phone photo of a printed form (any of the five fixture forms, printed or on screen) | Proving M3.4 on real input | **Waiting on Siddhant** (synthetic photo tests pass meanwhile) |
 
 ## Progress
@@ -67,7 +66,7 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done and tested.
 - [x] M5.4 Deterministic path (`session/capture.py`, 13 tests): Aadhaar, mobile, PIN, account, number, date, PAN, IFSC, email are parsed and validated by code; an utterance with no digits is not an attempt and is handled as a command
 - [x] M5.5 Documents-needed list: the briefer names documents per field; the engine speaks the union for answered fields at the end
 - [x] M5.6 Read-back and voice corrections: verified live in Hindi ("पिता का नाम बदलना है" re-asks that field, then reads everything back again)
-- [~] M5.7 Two-language model: implemented (user language for speech, form language for the PDF, names transliterated, free text translated). Verified for Hindi/Hindi; the Tamil-to-English test is written but could not run (Sarvam credits)
+- [x] M5.7 Two-language model: user language for speech, form language for the PDF. Verified live: a Tamil speaker fills the English Ujjwala form, names come out as RAM / KUMAR one capital per box, Aadhaar, mobile and DOB land in their boxes, and nothing sensitive reached Claude
 - [x] M5.8 Skipped-field narration (photo, signature, office use announced when the form starts; not asserted in a test yet)
 
 ### M6. Web app
