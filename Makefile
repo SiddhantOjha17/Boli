@@ -1,4 +1,4 @@
-.PHONY: help install check test test-live test-wispr dev-api dev-web lint typecheck no-mocks api-types test-e2e
+.PHONY: help install check test test-live test-wispr dev-api dev-web lint typecheck no-mocks api-types test-e2e demo
 
 help:
 	@echo "make install    install api + web dependencies"
@@ -52,3 +52,7 @@ api-types:
 test-e2e:
 	cd apps/api && uv run python scripts/make_e2e_audio.py
 	cd apps/web && pnpm test:e2e
+
+# Run everything and print a public HTTPS URL to open on a phone (needs ngrok set up).
+demo:
+	scripts/demo.sh
