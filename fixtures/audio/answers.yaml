@@ -1,0 +1,96 @@
+# Short spoken answers used to test speech-to-text per language (the "five real answers" from the
+# product plan: a name, a village, a date, a number, a yes/no).
+#
+# Audio is generated from these texts with Sarvam TTS (decision Q4: no real recordings).
+# CAVEAT: texts were written by Claude, not verified by native speakers, and TTS audio is cleaner
+# than real speech, so scores here are an optimistic upper bound on real-world accuracy.
+#
+# NOTE: the keys "yes" and "no" must stay quoted: unquoted, YAML 1.1 reads them as booleans.
+#
+# kind -> how a transcript is scored (see sunke/evaluation/scoring.py):
+#   text    character error rate against `say`
+#   digits  all digits of `expect_digits`, in order, must appear in the transcript
+#   date    the day and year in `expect_digits` (list) must both appear as digit groups
+answers:
+  hi:
+    name:   {say: "राम कुमार"}
+    village: {say: "रामपुर"}
+    date:   {say: "पंद्रह मार्च उन्नीस सौ अस्सी"}
+    number: {say: "नौ आठ सात छह पाँच चार तीन दो एक शून्य"}
+    "yes":    {say: "हाँ"}
+    "no":     {say: "नहीं"}
+  en:
+    name:   {say: "Ram Kumar"}
+    village: {say: "Rampur"}
+    date:   {say: "fifteenth March nineteen eighty"}
+    number: {say: "nine eight seven six five four three two one zero"}
+    "yes":    {say: "yes"}
+    "no":     {say: "no"}
+  ta:
+    name:   {say: "ராம் குமார்"}
+    village: {say: "ராம்பூர்"}
+    date:   {say: "பதினைந்து மார்ச் ஆயிரத்து தொள்ளாயிரத்து எண்பது"}
+    number: {say: "ஒன்பது எட்டு ஏழு ஆறு ஐந்து நான்கு மூன்று இரண்டு ஒன்று பூஜ்யம்"}
+    "yes":    {say: "ஆம்"}
+    "no":     {say: "இல்லை"}
+  bn:
+    name:   {say: "রাম কুমার"}
+    village: {say: "রামপুর"}
+    date:   {say: "পনেরো মার্চ উনিশশো আশি"}
+    number: {say: "নয় আট সাত ছয় পাঁচ চার তিন দুই এক শূন্য"}
+    "yes":    {say: "হ্যাঁ"}
+    "no":     {say: "না"}
+  mr:
+    name:   {say: "राम कुमार"}
+    village: {say: "रामपूर"}
+    date:   {say: "पंधरा मार्च एकोणीसशे ऐंशी"}
+    number: {say: "नऊ आठ सात सहा पाच चार तीन दोन एक शून्य"}
+    "yes":    {say: "हो"}
+    "no":     {say: "नाही"}
+  te:
+    name:   {say: "రామ్ కుమార్"}
+    village: {say: "రాంపూర్"}
+    date:   {say: "పదిహేను మార్చి వెయ్యి తొమ్మిది వందల ఎనభై"}
+    number: {say: "తొమ్మిది ఎనిమిది ఏడు ఆరు ఐదు నాలుగు మూడు రెండు ఒకటి సున్నా"}
+    "yes":    {say: "అవును"}
+    "no":     {say: "కాదు"}
+  kn:
+    name:   {say: "ರಾಮ್ ಕುಮಾರ್"}
+    village: {say: "ರಾಂಪುರ"}
+    date:   {say: "ಹದಿನೈದು ಮಾರ್ಚ್ ಸಾವಿರದ ಒಂಬೈನೂರ ಎಂಬತ್ತು"}
+    number: {say: "ಒಂಬತ್ತು ಎಂಟು ಏಳು ಆರು ಐದು ನಾಲ್ಕು ಮೂರು ಎರಡು ಒಂದು ಸೊನ್ನೆ"}
+    "yes":    {say: "ಹೌದು"}
+    "no":     {say: "ಇಲ್ಲ"}
+  ml:
+    name:   {say: "റാം കുമാർ"}
+    village: {say: "റാംപൂർ"}
+    date:   {say: "പതിനഞ്ച് മാർച്ച് ആയിരത്തി തൊള്ളായിരത്തി എൺപത്"}
+    number: {say: "ഒമ്പത് എട്ട് ഏഴ് ആറ് അഞ്ച് നാല് മൂന്ന് രണ്ട് ഒന്ന് പൂജ്യം"}
+    "yes":    {say: "അതെ"}
+    "no":     {say: "അല്ല"}
+  gu:
+    name:   {say: "રામ કુમાર"}
+    village: {say: "રામપુર"}
+    date:   {say: "પંદર માર્ચ ઓગણીસો એંસી"}
+    number: {say: "નવ આઠ સાત છ પાંચ ચાર ત્રણ બે એક શૂન્ય"}
+    "yes":    {say: "હા"}
+    "no":     {say: "ના"}
+  pa:
+    name:   {say: "ਰਾਮ ਕੁਮਾਰ"}
+    village: {say: "ਰਾਮਪੁਰ"}
+    date:   {say: "ਪੰਦਰਾਂ ਮਾਰਚ ਉੱਨੀ ਸੌ ਅੱਸੀ"}
+    number: {say: "ਨੌਂ ਅੱਠ ਸੱਤ ਛੇ ਪੰਜ ਚਾਰ ਤਿੰਨ ਦੋ ਇੱਕ ਜ਼ੀਰੋ"}
+    "yes":    {say: "ਹਾਂ"}
+    "no":     {say: "ਨਹੀਂ"}
+  or:
+    name:   {say: "ରାମ କୁମାର"}
+    village: {say: "ରାମପୁର"}
+    date:   {say: "ପନ୍ଦର ମାର୍ଚ୍ଚ ଊନବିଂଶ ଶହ ଅଶୀ"}
+    number: {say: "ନଅ ଆଠ ସାତ ଛଅ ପାଞ୍ଚ ଚାରି ତିନି ଦୁଇ ଏକ ଶୂନ୍ୟ"}
+    "yes":    {say: "ହଁ"}
+    "no":     {say: "ନା"}
+
+# Ground truth shared by every language (the spoken values above all mean these).
+expected:
+  number: {kind: digits, digits: "9876543210"}
+  date: {kind: date, digits: ["15", "1980"]}
