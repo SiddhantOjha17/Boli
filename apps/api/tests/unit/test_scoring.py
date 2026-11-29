@@ -3,7 +3,6 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from sunke.evaluation.scoring import (
-    ascii_digits,
     char_error_rate,
     date_matches,
     digits_in_order,
@@ -11,6 +10,7 @@ from sunke.evaluation.scoring import (
     normalize_text,
     score_text,
 )
+from sunke.validators.digits import ascii_digits
 
 
 @given(st.text(max_size=40))

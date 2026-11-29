@@ -44,8 +44,8 @@ def test_speakable_requires_tts_and_stt() -> None:
 def test_duplicate_ids_are_rejected(tmp_path: Path) -> None:
     path = tmp_path / "languages.yaml"
     entry = (
-        "{id: hi, name: x, english_name: Hindi, sarvam_code: hi-IN, wispr_code: hi, "
-        "tts: true, stt_sarvam: true, status: confirmed}"
+        "{id: hi, script: DEVANAGARI, name: x, english_name: Hindi, sarvam_code: hi-IN, "
+        "wispr_code: hi, tts: true, stt_sarvam: true, status: confirmed}"
     )
     path.write_text(f"languages:\n  - {entry}\n  - {entry}\n", encoding="utf-8")
     with pytest.raises(ValidationError, match="duplicate language ids"):

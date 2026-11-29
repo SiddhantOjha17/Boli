@@ -3,38 +3,12 @@
 from __future__ import annotations
 
 import re
-import unicodedata
 from typing import Literal
 
+from sunke.text import normalize as normalize_text
+from sunke.validators.digits import ascii_digits
+
 AnswerKind = Literal["name", "village", "date", "number", "yes", "no"]
-
-# Languages use different digit glyphs; STT output may use any of them. Map all to 0-9.
-_DIGIT_BLOCKS = (
-    0x0966,  # Devanagari
-    0x09E6,  # Bengali
-    0x0A66,  # Gurmukhi
-    0x0AE6,  # Gujarati
-    0x0B66,  # Odia
-    0x0BE6,  # Tamil
-    0x0C66,  # Telugu
-    0x0CE6,  # Kannada
-    0x0D66,  # Malayalam
-)
-_DIGIT_MAP = {start + i: str(i) for start in _DIGIT_BLOCKS for i in range(10)}
-
-_PUNCT = re.compile(r"[^\w\s]", re.UNICODE)
-
-
-def normalize_text(text: str) -> str:
-    """NFC, lowercase, punctuation removed, whitespace collapsed. For comparing, never storing."""
-    text = unicodedata.normalize("NFC", text).lower()
-    text = _PUNCT.sub(" ", text)
-    return " ".join(text.split())
-
-
-def ascii_digits(text: str) -> str:
-    """Replace native-script digits with 0-9."""
-    return text.translate(_DIGIT_MAP)
 
 
 def edit_distance(a: str, b: str) -> int:

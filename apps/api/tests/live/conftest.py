@@ -11,6 +11,7 @@ import pytest
 
 from sunke.adapters.stt.sarvam import SarvamSTT
 from sunke.adapters.stt.wispr import WisprSTT
+from sunke.adapters.text.sarvam import SarvamText
 from sunke.adapters.tts.sarvam import SarvamTTS
 from sunke.config.settings import MissingSettingError, Settings, get_settings
 
@@ -44,3 +45,11 @@ async def wispr_stt() -> AsyncIterator[WisprSTT]:
     stt = WisprSTT(_require(settings, "wispr_api_key"), settings.wispr_base_url)
     yield stt
     await stt.aclose()
+
+
+@pytest.fixture
+async def sarvam_text() -> AsyncIterator[SarvamText]:
+    settings = get_settings()
+    text = SarvamText(_require(settings, "sarvam_api_key"), settings.sarvam_base_url)
+    yield text
+    await text.aclose()

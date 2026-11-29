@@ -22,6 +22,7 @@ class Language(BaseModel):
     id: str
     name: str  # the language's name in its own script
     english_name: str
+    script: str  # Unicode script name, e.g. DEVANAGARI, TAMIL, LATIN
     sarvam_code: str
     wispr_code: str | None
     tts: bool
