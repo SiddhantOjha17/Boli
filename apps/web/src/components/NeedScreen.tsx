@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Api, type FormSummary, type Reply } from "@/lib/api/client";
 import type { Status } from "@/lib/conversation/state";
-import { CameraIcon, FileIcon, KeyboardIcon, SpeakerIcon } from "./icons";
+import { Caption } from "./Caption";
+import { CameraIcon, FileIcon, KeyboardIcon } from "./icons";
 import { MicButton } from "./MicButton";
 
 export function NeedScreen({
@@ -40,23 +41,7 @@ export function NeedScreen({
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center gap-6 px-4 py-8">
-      <section
-        aria-live="polite"
-        data-testid="caption"
-        className="w-full rounded-3xl bg-white p-5 text-2xl leading-relaxed text-stone-900 shadow-sm"
-      >
-        {reply.lines.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
-        <button
-          type="button"
-          onClick={onReplay}
-          aria-label="Hear again"
-          className="mt-3 inline-flex items-center gap-2 rounded-full bg-stone-100 px-4 py-2 text-base text-stone-700"
-        >
-          <SpeakerIcon className="h-5 w-5" />
-        </button>
-      </section>
+      <Caption lines={reply.lines} onReplay={onReplay} />
 
       <MicButton status={status} level={level} onClick={onMic} />
 

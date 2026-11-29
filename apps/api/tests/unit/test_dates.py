@@ -46,7 +46,7 @@ def test_numeric_dates_are_day_first() -> None:
 def test_missing_parts_are_reported_so_the_agent_can_ask() -> None:
     assert parse_spoken_date("March 1980").missing == ("day",)
     assert parse_spoken_date("15 March").missing == ("year",)
-    assert parse_spoken_date("fifteenth of the third month").missing == ("day", "month", "year")
+    assert parse_spoken_date("I do not remember any date").missing == ("day", "month", "year")
 
 
 def test_two_digit_year_is_not_guessed() -> None:

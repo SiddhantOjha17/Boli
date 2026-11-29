@@ -17,6 +17,7 @@ from datetime import date
 
 from sunke.text import tokenize
 from sunke.validators.digits import ascii_digits
+from sunke.validators.english_numbers import words_to_digits
 from sunke.validators.result import Reason, ValidationResult
 
 # Each language: 12 entries, month 1 first; spellings separated by spaces.
@@ -227,7 +228,7 @@ def parse_spoken_date(text: str) -> DateParse:
     Understands '15/03/1980', '15-3-1980', '15 March 1980', '15th March 1980', '15 मार्च 1980'.
     Two-digit years are treated as missing: guessing the century of a birth date is not safe.
     """
-    cleaned = ascii_digits(text)
+    cleaned = words_to_digits(ascii_digits(text))
 
     numeric = _NUMERIC.search(cleaned)
     if numeric:

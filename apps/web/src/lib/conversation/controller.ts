@@ -1,7 +1,7 @@
 import { Api, ApiError, type Reply } from "../api/client";
 import { ReplyPlayer } from "../audio/player";
 import { AnswerRecorder } from "../audio/recorder";
-import { initialState, shouldAutoListen, type Action, type State } from "./state";
+import { initialState, screenFor, shouldAutoListen, type Action, type State } from "./state";
 
 export function messageFor(error: unknown): string {
   if (error instanceof ApiError) {
@@ -25,6 +25,7 @@ export function messageFor(error: unknown): string {
  */
 export class ConversationController {
   private recorder: AnswerRecorder | null = null;
+  private silentStreak = 0;
   private latest: State = initialState;
 
   constructor(
@@ -53,9 +54,17 @@ export class ConversationController {
   }
 
   private async deliver(reply: Reply, sessionId: string): Promise<void> {
+    this.silentStreak = 0;
     this.dispatch({ type: "replied", reply });
     await this.player.play(reply.audio_base64);
-    if (this.options.autoListen && reply.phase !== "done" && shouldAutoListen(this.getState())) {
+    // Decide from the reply itself, not from `latest`: React may not have re-rendered yet, and a
+    // stale screen would silently stop the microphone from starting.
+    const next = {
+      ...this.latest,
+      screen: screenFor(reply.phase),
+      silentStreak: this.silentStreak,
+    };
+    if (this.options.autoListen && reply.phase !== "done" && shouldAutoListen(next)) {
       await this.listen(sessionId);
     } else {
       this.dispatch({ type: "status", status: "idle" });
@@ -72,6 +81,7 @@ export class ConversationController {
       this.recorder = null;
       this.setLevel(0);
       if (!result.heardSpeech) {
+        this.silentStreak += 1;
         this.dispatch({ type: "silence" });
         return;
       }

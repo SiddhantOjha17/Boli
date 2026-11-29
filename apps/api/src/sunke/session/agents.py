@@ -38,6 +38,18 @@ from sunke.session.narration import (
 )
 
 
+def is_faithful(value: str, utterance: object) -> bool:
+    """True if `value` is (nearly) a verbatim excerpt of what was said: at least 70% of its words
+    occur in the utterance. Guards against the model summarising or inventing text."""
+    from sunke.text import normalize
+
+    said = set(normalize(str(utterance)).split())
+    words = normalize(value).split()
+    if not words:
+        return False
+    return sum(w in said for w in words) / len(words) >= 0.7
+
+
 class Intent(StrEnum):
     ANSWER = "answer"  # gave the value asked for
     YES = "yes"
@@ -93,8 +105,11 @@ said (a speech transcript, which may contain mistakes) and the step of the conve
 Decide what they meant. You only classify and extract; you never reply to them.
 
 Intents:
-- answer: they gave the value that was asked for. For a free-text field put just the value in \
-`value` (drop filler such as "my name is" / "मेरा नाम ... है", keep their own script). For a choice \
+- answer: they gave the value that was asked for. For a free-text field put the value in \
+`value`, copied WORD FOR WORD from what they said, in their own script. Remove only filler such \
+as "my name is" / "मेरा नाम ... है" / "my address is". Never summarise, shorten, paraphrase, \
+translate or correct it: an address or a description must keep every word they said, however \
+long. For a choice \
 field put the 1-based number of the matching option in `option_number`.
 - yes / no: agreement or disagreement (only when a yes/no was asked, or a value awaits \
 confirmation).
@@ -206,6 +221,8 @@ class LanguageAgents:
                     raise ModelRetry(f"option_number must be between 1 and {len(deps.options)}")
             elif not (result.value and result.value.strip()):
                 raise ModelRetry("an answer needs a non-empty value")
+            elif not is_faithful(result.value, ctx.prompt):
+                raise ModelRetry("value must be copied word for word from what the person said")
         if result.intent is Intent.CHANGE:
             n = result.field_number
             if n is None or not 1 <= n <= len(deps.field_list):

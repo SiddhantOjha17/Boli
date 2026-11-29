@@ -40,6 +40,7 @@ class LLM(Protocol):
         schema: type[T],
         max_tokens: int = 4096,
         screen_for_sensitive: bool = True,
+        thinking: bool = True,
     ) -> tuple[T, Usage]:
         """Return an instance of the pydantic `schema` filled in by the model.
 

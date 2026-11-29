@@ -36,7 +36,7 @@ export function LanguagePicker({
       </header>
 
       {failed && (
-        <p role="alert" className="rounded-2xl bg-rose-50 p-4 text-rose-900">
+        <p role="alert" data-testid="error" className="rounded-2xl bg-rose-50 p-4 text-rose-900">
           Cannot reach the server. Please check the internet and reload.
         </p>
       )}

@@ -2,6 +2,7 @@ export function ErrorBanner({ message, onDismiss }: { message: string; onDismiss
   return (
     <div
       role="alert"
+      data-testid="error"
       className="mx-4 mb-3 flex items-start justify-between gap-3 rounded-2xl border border-rose-300 bg-rose-50 p-4 text-base text-rose-900"
     >
       <p>{message}</p>

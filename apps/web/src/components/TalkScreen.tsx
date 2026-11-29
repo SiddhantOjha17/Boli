@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Reply } from "@/lib/api/client";
 import type { Status } from "@/lib/conversation/state";
-import { SpeakerIcon } from "./icons";
+import { Caption, StickyBottom } from "./Caption";
 import { FormPeek } from "./FormPeek";
 import { MicButton } from "./MicButton";
 import { TypeInstead } from "./NeedScreen";
@@ -67,25 +67,7 @@ export function TalkScreen({
         </h1>
       )}
 
-      <section
-        aria-live="polite"
-        data-testid="caption"
-        className="w-full rounded-3xl bg-white p-5 text-2xl leading-relaxed text-stone-900 shadow-sm"
-      >
-        {reply.lines.map((line, i) => (
-          <p key={`${i}-${line}`} className={i > 0 ? "mt-2" : undefined}>
-            {line}
-          </p>
-        ))}
-        <button
-          type="button"
-          onClick={onReplay}
-          aria-label="Hear again"
-          className="mt-3 inline-flex items-center gap-2 rounded-full bg-stone-100 px-4 py-2 text-stone-700"
-        >
-          <SpeakerIcon className="h-5 w-5" />
-        </button>
-      </section>
+      <Caption lines={reply.lines} onReplay={onReplay} />
 
       {readingBack && <ReadbackList items={reply.items} />}
 
@@ -98,18 +80,19 @@ export function TalkScreen({
         </p>
       )}
 
-      <MicButton status={status} level={level} onClick={onMic} />
-
-      <TypeInstead
-        open={typing}
-        onToggle={() => setTyping((v) => !v)}
-        text={text}
-        onChange={setText}
-        onSend={() => {
-          onText(text);
-          setText("");
-        }}
-      />
+      <StickyBottom>
+        <MicButton status={status} level={level} onClick={onMic} />
+        <TypeInstead
+          open={typing}
+          onToggle={() => setTyping((v) => !v)}
+          text={text}
+          onChange={setText}
+          onSend={() => {
+            onText(text);
+            setText("");
+          }}
+        />
+      </StickyBottom>
     </main>
   );
 }

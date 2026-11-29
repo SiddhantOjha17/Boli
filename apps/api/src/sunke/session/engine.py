@@ -36,6 +36,7 @@ from sunke.session import flow
 from sunke.session.agents import Intent, Interpretation, InterpretDeps, LanguageAgents
 from sunke.session.capture import Captured, capture, is_code_field, speakable
 from sunke.session.narration import FieldBrief, Phrases
+from sunke.session.quick import quick_intent
 from sunke.session.state import Answer, Phase, Session
 from sunke.session.store import SessionStore
 from sunke.validators.registry import validate
@@ -434,7 +435,12 @@ class ConversationEngine:
                     flow.reject_candidate(session), field, cap, phrases
                 )
 
-        interp = await self._interpret(session, utterance, "confirming", field, brief)
+        quick = quick_intent(utterance, session.user_language)
+        interp = (
+            Interpretation(intent=quick)
+            if quick is not None
+            else await self._interpret(session, utterance, "confirming", field, brief)
+        )
         if interp is None or interp.intent is Intent.UNCLEAR:
             retry = flow.note_failed_attempt(session)
             return await self._confirm_again(retry, field, phrases, prefix=[phrases.not_understood])

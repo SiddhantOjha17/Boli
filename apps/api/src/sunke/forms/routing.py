@@ -67,7 +67,8 @@ async def route_form(
             )
         ],
         schema=RouteDecision,
-        max_tokens=600,
+        max_tokens=2000,
+        thinking=False,  # a quick classification: reasoning only eats the budget
         screen_for_sensitive=False,  # the library text contains form helpline numbers
     )
     valid = {f.id for f in library}

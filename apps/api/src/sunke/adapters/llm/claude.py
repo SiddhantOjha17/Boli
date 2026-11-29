@@ -8,6 +8,8 @@ from collections.abc import Sequence
 from typing import Any
 
 import anthropic
+from anthropic import Omit, omit
+from anthropic.types import ThinkingConfigDisabledParam, ThinkingConfigParam
 from pydantic import BaseModel, ValidationError
 
 from sunke.adapters.errors import ProviderError
@@ -50,6 +52,7 @@ class ClaudeLLM:
         schema: type[T],
         max_tokens: int = 4096,
         screen_for_sensitive: bool = True,
+        thinking: bool = True,
     ) -> tuple[T, Usage]:
         # Privacy: text parts must hold no sensitive values. Images are the caller's concern
         # (a form scan is a blank form; a user's photo may not be, which the product accepts).
@@ -59,6 +62,9 @@ class ClaudeLLM:
                     self._hider.ensure_clean(part.text, destination="the LLM")
             self._hider.ensure_clean(system, destination="the LLM")
 
+        thinking_setting: ThinkingConfigParam | Omit = (
+            omit if thinking else ThinkingConfigDisabledParam(type="disabled")
+        )
         start = time.perf_counter()
         try:
             message = await self._client.messages.parse(
@@ -67,6 +73,7 @@ class ClaudeLLM:
                 system=system,
                 messages=[{"role": "user", "content": _to_api_content(content)}],  # pyright: ignore[reportArgumentType]
                 output_format=schema,
+                thinking=thinking_setting,
             )
         except anthropic.APIStatusError as exc:
             transient = exc.status_code in (429, 500, 502, 503, 529)
