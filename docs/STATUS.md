@@ -3,13 +3,14 @@
 Single status file for the solo build. The plan lives in [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md); task IDs below match it. Update this file in the same commit as the work it describes.
 
 **Last updated:** 2026-11-29
-**Current milestone:** M4 done; next is M5 (conversation engine, built with Pydantic AI). Wispr-dependent and browser-dependent items from M1 still open.
+**Current milestone:** M5 built and verified end to end in Hindi; the Tamil-speaker/English-form test is written but **blocked: Sarvam credits ran out** (HTTP 402). Next after that: M6 (web app). Wispr-dependent and browser-dependent items from M1 still open.
 
 ## Blockers and waiting on
 
 | Item | Needed for | Status |
 | --- | --- | --- |
 | Wispr API key (goes in `.env` as `WISPR_API_KEY`) | M8 only | Not received. Everything else proceeds without it. |
+| **Sarvam credits** (HTTP 402 `No credits available`, seen 2026-11-29 during the Tamil live test) | Every live test that speaks, translates or transliterates; M6/M7 demos | **Waiting on Siddhant** to top up |
 | Real phone photo of a printed form (any of the five fixture forms, printed or on screen) | Proving M3.4 on real input | **Waiting on Siddhant** (synthetic photo tests pass meanwhile) |
 
 ## Progress
@@ -60,14 +61,14 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done and tested.
 - [x] M4.6 Visual verification by pixels: rendered before/after, every changed pixel must lie inside the filled boxes; shaping checked by ink width; each script must produce ink. (The optional live Claude grading of renders was not built)
 
 ### M5. Conversation engine
-- [ ] M5.1 Session store and wipe
-- [ ] M5.2 State machine
-- [ ] M5.3 Haiku-backed steps
-- [ ] M5.4 Deterministic sensitive-field path
-- [ ] M5.5 Documents-needed list
-- [ ] M5.6 Read-back and voice corrections
-- [ ] M5.7 Two-language model
-- [ ] M5.8 Skipped-field narration
+- [x] M5.1 Session store and wipe (in memory only, 30 min TTL, wipe also makes the redactor forget the values; sensitive answers are registered with the redactor as they are heard)
+- [x] M5.2 State machine (`session/flow.py`, pure, 19 tests): collect, confirm, skip, back, read back, correct one field, finish
+- [x] M5.3 Language steps as **Pydantic AI agents** (`session/agents.py`): an interpreter (typed intents, output validators that retry the model on an impossible option or field number), a briefer and a phraser (cached in SQLite), and a question answerer. Native Output mode, `thinking=False`
+- [x] M5.4 Deterministic path (`session/capture.py`, 13 tests): Aadhaar, mobile, PIN, account, number, date, PAN, IFSC, email are parsed and validated by code; an utterance with no digits is not an attempt and is handled as a command
+- [x] M5.5 Documents-needed list: the briefer names documents per field; the engine speaks the union for answered fields at the end
+- [x] M5.6 Read-back and voice corrections: verified live in Hindi ("पिता का नाम बदलना है" re-asks that field, then reads everything back again)
+- [~] M5.7 Two-language model: implemented (user language for speech, form language for the PDF, names transliterated, free text translated). Verified for Hindi/Hindi; the Tamil-to-English test is written but could not run (Sarvam credits)
+- [x] M5.8 Skipped-field narration (photo, signature, office use announced when the form starts; not asserted in a test yet)
 
 ### M6. Web app
 - [ ] M6.1 Language picker
@@ -131,6 +132,14 @@ Filled in as milestones complete. Empty until M0.6.
 | | Extraction scores per fixture form (M3.8) | |
 | | Median turn latency (M7.1) | |
 
+### Findings that change how we build (2026-11-29, M5)
+
+1. **A bare "no" needs the question it answers.** After "required boxes are empty, fill them now?", "नहीं, ऐसे ही ठीक है" was read as agreement. The interpreter now receives the assistant's last line (dropped if it holds a number).
+2. **Do not hard-block on empty required boxes.** People genuinely lack some documents, and the extractor marks most fields required. The engine warns once, then lets them finish.
+3. **Pydantic AI (v2.77) works with `claude-haiku-5-5` using Native Output**; it brings its own `httpx2` client (the Anthropic SDK 2.x moved to it). `thinking=False` cut interpreter calls from about 1.6 s to about 1.1 s.
+4. **Phrase sets take 7-8 s to generate per language the first time** (then cached). A first-ever session in a new language would stall; pre-warm on language selection. Briefs for a 30-field form are generated in parallel (8 at a time).
+5. **Privacy verified on the wire.** The live test records every request body sent to Anthropic during a whole conversation and asserts that no run of 9 or more digits, and none of the Aadhaar, mobile or date of birth, appears, while the (non-sensitive) names do (so the check is not vacuous).
+
 ### Findings that change how we build (2026-11-29, M3)
 
 1. **Claude's own box coordinates are not good enough.** First attempt (model returns 0-1000 boxes): on the Hindi scan boxes drifted by tens of pixels and some ran off the page. Fix: OpenCV finds the page's real cells, underlines and rows of character boxes, numbers them on a second copy of the image, and the model picks region numbers. Same page after the change: boxes sit on the printed cells. A row of single-character boxes becomes one region with its box count, so comb fields come out with the right count for free.
@@ -183,6 +192,7 @@ Reading it: digits, yes/no and dates are reliable. Remaining differences are spe
 
 Newest first. One line per working session: what changed, what was learned, what is next.
 
+- 2026-11-29 (M5): Built the session state, flow machine, store, deterministic capture, Pydantic AI language agents, narration cache and the engine. A full Hindi conversation passes live end to end (wrong Aadhaar caught, number confirmed, a field changed by voice, warning about blanks, PDF printed, session wiped, wire privacy check). 330 offline tests pass. Sarvam credits ran out before the Tamil test could run.
 - 2026-11-29 (M4): Added fonts, the overlay writer, and value preparation. Shaping works in PyMuPDF with no fallback. 20 writer tests (pixel-level) plus 6 preparation tests and 3 live tests pass. Known limit: comb counts come from detected boxes, so a long row used for several fields (name, Aadhaar, mobile on Ujjwala all show 22) accepts shorter values left-aligned; field ids for forms with Hindi labels are numbered (`p1-field-12`) because there is no Latin text to slug.
 - 2026-11-29 (M3): Built the schema, AcroForm parser, Claude adapter, OpenCV region detection, vision extractor, photo flattening, SQLite cache, seeded library of five real extractions, form routing and the extraction scorer. 242 offline tests and 31 live tests pass. Biggest finding: the vision model understands forms but cannot place boxes; letting it pick pixel-detected regions fixed that. Next: M4 PDF writer (start with the Indic-script rendering spike).
 - 2026-11-29 (M2): Built validators, spoken-value normalizers, consistency checks, Sarvam translate/transliterate with a doubt-flagging wrapper, and log/LLM redaction. 177 unit/integration tests and 22 live tests pass. The new tests found the Indic tokenizer bug (see findings) and the Sarvam name-transliteration problems. Re-ran the STT matrix with corrected scoring. Next: M3 form reader.

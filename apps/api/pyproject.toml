@@ -12,6 +12,7 @@ dependencies = [
     "httpx>=0.29.0",
     "opencv-python-headless>=5.1.0.95",
     "pillow>=13.0.0",
+    "pydantic-ai-slim[anthropic]>=2.77.0",
     "pydantic-settings>=2.16.3",
     "pymupdf>=2.2",
     "python-multipart>=0.0.34",
