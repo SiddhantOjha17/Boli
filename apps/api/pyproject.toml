@@ -1,0 +1,63 @@
+[project]
+name = "sunke"
+version = "0.1.0"
+description = "SunKe backend: voice form-filling agent API"
+authors = [
+    { name = "Siddhant Ojha", email = "siddhantojha17@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.14.0",
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "opencv-python-headless>=5.1.0.95",
+    "pillow>=13.0.0",
+    "pydantic-settings>=2.16.3",
+    "pymupdf>=2.2",
+    "python-multipart>=0.0.34",
+    "pyyaml>=6.0.4",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.8.13,<0.9.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.24",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC", "S", "PT", "RUF"]
+ignore = ["S101"]  # asserts are how pytest works
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106"]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers -m 'not live and not wispr'"
+markers = [
+    "live: calls real Sarvam / Claude APIs (needs keys, costs money). Run with `make test-live`.",
+    "wispr: calls the real Wispr API. Skipped until WISPR_API_KEY exists.",
+]

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Fast local checks. Enable once with: git config core.hooksPath .githooks
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+scripts/check-no-mocks.sh
+(cd apps/api && uv run ruff check . && uv run ruff format --check .)
+(cd apps/web && pnpm lint && pnpm format:check)

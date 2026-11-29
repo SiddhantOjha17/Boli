@@ -1,0 +1,21 @@
+# Language registry. Nothing language-specific is hardcoded anywhere else.
+#
+# sarvam_code: BCP-47 code used by Sarvam STT/TTS/translate. (Odia is `od-IN` in the real API
+#              reference, although one guide page says `or-IN`.)
+# wispr_code:  ISO 639-1 code sent to Wispr (null = not listed by Wispr; must be tested).
+# tts:         Sarvam Bulbul can speak it.
+# stt_sarvam:  Sarvam Saaras can transcribe it.
+# status:      "confirmed" = listed by the vendors, "to_test" = must pass the language matrix
+#              (M1.6 for Sarvam, M8.2 for Wispr) before it is offered to users.
+languages:
+  - {id: hi, name: "हिन्दी",    english_name: Hindi,     sarvam_code: hi-IN, wispr_code: hi, tts: true,  stt_sarvam: true, status: confirmed}
+  - {id: en, name: "English",   english_name: English,   sarvam_code: en-IN, wispr_code: en, tts: true,  stt_sarvam: true, status: confirmed}
+  - {id: ta, name: "தமிழ்",     english_name: Tamil,     sarvam_code: ta-IN, wispr_code: ta, tts: true,  stt_sarvam: true, status: confirmed}
+  - {id: bn, name: "বাংলা",     english_name: Bengali,   sarvam_code: bn-IN, wispr_code: bn, tts: true,  stt_sarvam: true, status: confirmed}
+  - {id: mr, name: "मराठी",     english_name: Marathi,   sarvam_code: mr-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
+  - {id: te, name: "తెలుగు",    english_name: Telugu,    sarvam_code: te-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
+  - {id: kn, name: "ಕನ್ನಡ",     english_name: Kannada,   sarvam_code: kn-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
+  - {id: ml, name: "മലയാളം",   english_name: Malayalam, sarvam_code: ml-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
+  - {id: gu, name: "ગુજરાતી",   english_name: Gujarati,  sarvam_code: gu-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
+  - {id: pa, name: "ਪੰਜਾਬੀ",    english_name: Punjabi,   sarvam_code: pa-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
+  - {id: or, name: "ଓଡ଼ିଆ",     english_name: Odia,      sarvam_code: od-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
