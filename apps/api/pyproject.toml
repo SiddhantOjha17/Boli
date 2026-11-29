@@ -57,6 +57,10 @@ testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 addopts = "-ra --strict-markers -m 'not live and not wispr'"
+filterwarnings = [
+    # PyMuPDF's SWIG bindings emit these at import time; not ours to fix.
+    "ignore:builtin type .* has no __module__ attribute:DeprecationWarning",
+]
 markers = [
     "live: calls real Sarvam / Claude APIs (needs keys, costs money). Run with `make test-live`.",
     "wispr: calls the real Wispr API. Skipped until WISPR_API_KEY exists.",

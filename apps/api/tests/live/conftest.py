@@ -9,6 +9,7 @@ from collections.abc import AsyncIterator
 
 import pytest
 
+from sunke.adapters.llm.claude import ClaudeLLM
 from sunke.adapters.stt.sarvam import SarvamSTT
 from sunke.adapters.stt.wispr import WisprSTT
 from sunke.adapters.text.sarvam import SarvamText
@@ -53,3 +54,8 @@ async def sarvam_text() -> AsyncIterator[SarvamText]:
     text = SarvamText(_require(settings, "sarvam_api_key"), settings.sarvam_base_url)
     yield text
     await text.aclose()
+
+
+@pytest.fixture
+def claude() -> ClaudeLLM:
+    return ClaudeLLM(_require(get_settings(), "anthropic_api_key"))

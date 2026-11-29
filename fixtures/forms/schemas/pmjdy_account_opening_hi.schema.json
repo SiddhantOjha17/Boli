@@ -1,0 +1,635 @@
+{
+  "id": "ccedb76608ce572e",
+  "title": "वित्तीय समावेशन खाता खोलने का फार्म",
+  "purpose": "Open a financial inclusion bank account, with optional overdraft, debit card and nominee details.",
+  "language": "hi",
+  "source": "vision",
+  "pages": [
+    {
+      "width": 492.0,
+      "height": 738.0
+    }
+  ],
+  "fields": [
+    {
+      "id": "p1-field",
+      "label": "फोटो",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 354.1835564053537,
+        "y0": 20.225621414913956,
+        "x1": 432.7342256214149,
+        "y1": 84.19502868068834
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "photo",
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-2",
+      "label": "न.",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 31.04397705544933,
+        "y0": 71.49521988527725,
+        "x1": 108.65391969407266,
+        "y1": 81.84321223709368
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-3",
+      "label": "दिनांक",
+      "type": "date",
+      "page": 0,
+      "bbox": {
+        "x0": 147.6940726577438,
+        "y0": 71.49521988527725,
+        "x1": 244.11854684512429,
+        "y1": 81.84321223709368
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-4",
+      "label": "शाखा का नाम",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 133.112810707457,
+        "y0": 96.4244741873805,
+        "x1": 467.0707456978967,
+        "y1": 106.77246653919694
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-5",
+      "label": "गांव/शहर",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 133.112810707457,
+        "y0": 109.12428298279158,
+        "x1": 467.0707456978967,
+        "y1": 119.47227533460803
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-6",
+      "label": "उपजिला/ब्लाक का नाम",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 133.112810707457,
+        "y0": 121.35372848948374,
+        "x1": 467.0707456978967,
+        "y1": 131.7017208413002
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-7",
+      "label": "जिला",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 133.112810707457,
+        "y0": 134.05353728489484,
+        "x1": 467.0707456978967,
+        "y1": 144.40152963671127
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-8",
+      "label": "राज्य",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 133.112810707457,
+        "y0": 146.75334608030593,
+        "x1": 467.0707456978967,
+        "y1": 157.10133843212236
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-9",
+      "label": "एसएस कोड/वाड नं.",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 133.112810707457,
+        "y0": 159.45315487571702,
+        "x1": 467.0707456978967,
+        "y1": 169.80114722753345
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-2011",
+      "label": "ग्राम कोड/शहर कोड (2011 की जनगणना के अनुसार)",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 133.112810707457,
+        "y0": 171.68260038240916,
+        "x1": 241.76673040152963,
+        "y1": 194.26003824091777
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-2011-2",
+      "label": "ग्राम/शहर का नाम (2011 की जनगणना के अनुसार)",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 357.94646271510516,
+        "y0": 171.68260038240916,
+        "x1": 467.0707456978967,
+        "y1": 194.26003824091777
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-10",
+      "label": "पूरा नाम",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 183.4416826003824,
+        "y0": 208.37093690248565,
+        "x1": 470.36328871892925,
+        "y1": 230.94837476099426
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-11",
+      "label": "वैवाहिक स्थिति",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 111.94646271510516,
+        "y0": 232.82982791586997,
+        "x1": 222.0114722753346,
+        "y1": 243.17782026768643
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-12",
+      "label": "पिता का नाम/पति/पत्नी का नाम",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 111.94646271510516,
+        "y0": 245.52963671128106,
+        "x1": 470.36328871892925,
+        "y1": 267.63671128107075
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-13",
+      "label": "पता",
+      "type": "address",
+      "page": 0,
+      "bbox": {
+        "x0": 111.94646271510516,
+        "y0": 269.9885277246654,
+        "x1": 470.36328871892925,
+        "y1": 280.3365200764818
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": true,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-14",
+      "label": "पिन कोड",
+      "type": "pin",
+      "page": 0,
+      "bbox": {
+        "x0": 111.94646271510516,
+        "y0": 282.2179732313575,
+        "x1": 470.36328871892925,
+        "y1": 293.0363288718929
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-15",
+      "label": "टेलीफोन एवं मोबाइल नं.",
+      "type": "mobile",
+      "page": 0,
+      "bbox": {
+        "x0": 111.94646271510516,
+        "y0": 295.3881453154876,
+        "x1": 256.81835564053534,
+        "y1": 317.96558317399615
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-16",
+      "label": "जन्मतिथि दिन/माह/वर्ष",
+      "type": "date",
+      "page": 0,
+      "bbox": {
+        "x0": 259.17017208413,
+        "y0": 295.3881453154876,
+        "x1": 470.36328871892925,
+        "y1": 317.96558317399615
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-17",
+      "label": "आधार/ई.आई.डी.नं.",
+      "type": "aadhaar",
+      "page": 0,
+      "bbox": {
+        "x0": 111.94646271510516,
+        "y0": 319.84703632887187,
+        "x1": 256.81835564053534,
+        "y1": 330.1950286806883
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-18",
+      "label": "पैन नं.",
+      "type": "pan",
+      "page": 0,
+      "bbox": {
+        "x0": 259.17017208413,
+        "y0": 319.84703632887187,
+        "x1": 470.36328871892925,
+        "y1": 330.1950286806883
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-19",
+      "label": "मनरेगा जॉब कार्ड सं.",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 111.94646271510516,
+        "y0": 332.07648183556404,
+        "x1": 470.36328871892925,
+        "y1": 354.65391969407267
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-20",
+      "label": "पेशा/व्यवसाय",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 111.94646271510516,
+        "y0": 357.00573613766727,
+        "x1": 470.36328871892925,
+        "y1": 379.11281070745696
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-21",
+      "label": "वार्षिक आय",
+      "type": "number",
+      "page": 0,
+      "bbox": {
+        "x0": 111.94646271510516,
+        "y0": 381.4646271510516,
+        "x1": 470.36328871892925,
+        "y1": 391.8126195028681
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-22",
+      "label": "आश्रितों की संख्या",
+      "type": "number",
+      "page": 0,
+      "bbox": {
+        "x0": 111.94646271510516,
+        "y0": 394.16443594646273,
+        "x1": 470.36328871892925,
+        "y1": 404.51242829827913
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-23",
+      "label": "संपत्ति के ब्यौरे",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 111.94646271510516,
+        "y0": 406.8642447418738,
+        "x1": 470.36328871892925,
+        "y1": 428.9713193116635
+      },
+      "options": [],
+      "required": true,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": true,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-24",
+      "label": "यदि हां बैंक खाता सं.",
+      "type": "account_number",
+      "page": 0,
+      "bbox": {
+        "x0": 306.2065009560229,
+        "y0": 441.20076481835565,
+        "x1": 355.12428298279156,
+        "y1": 451.54875717017205
+      },
+      "options": [],
+      "required": false,
+      "section": "आवेदक के ब्यौरे:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-25",
+      "label": "नामांकिती का नाम",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 14.581261950286807,
+        "y0": 676.8527724665391,
+        "x1": 95.95411089866157,
+        "y1": 695.1969407265774
+      },
+      "options": [],
+      "required": true,
+      "section": "नामांकन :",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-26",
+      "label": "संबंध",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 97.36520076481835,
+        "y0": 676.8527724665391,
+        "x1": 151.92734225621413,
+        "y1": 695.1969407265774
+      },
+      "options": [],
+      "required": true,
+      "section": "नामांकन :",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-27",
+      "label": "आयु",
+      "type": "number",
+      "page": 0,
+      "bbox": {
+        "x0": 153.80879541108987,
+        "y0": 676.8527724665391,
+        "x1": 180.61950286806882,
+        "y1": 695.1969407265774
+      },
+      "options": [],
+      "required": true,
+      "section": "नामांकन :",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-28",
+      "label": "जन्मतिथि यदि अवयस्क है",
+      "type": "date",
+      "page": 0,
+      "bbox": {
+        "x0": 182.03059273422562,
+        "y0": 676.8527724665391,
+        "x1": 236.12237093690248,
+        "y1": 695.1969407265774
+      },
+      "options": [],
+      "required": false,
+      "section": "नामांकन :",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-field-29",
+      "label": "मेरी/अवयस्क (को) की मृत्यु होने पर, नामांकिती के अवयस्क होने की स्थिति में, नामांकिती की जगह जमा राशि प्राप्त करने के लिए अधिकृत व्यक्ति",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 238.0038240917782,
+        "y0": 676.8527724665391,
+        "x1": 468.48183556405354,
+        "y1": 695.1969407265774
+      },
+      "options": [],
+      "required": false,
+      "section": "नामांकन :",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    }
+  ]
+}

@@ -3,14 +3,14 @@
 Single status file for the solo build. The plan lives in [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md); task IDs below match it. Update this file in the same commit as the work it describes.
 
 **Last updated:** 2026-11-29
-**Current milestone:** M2 done; next is M3 (form reader). Wispr-dependent and browser-dependent items from M1 still open.
+**Current milestone:** M3 done; next is M4 (PDF writer). Wispr-dependent and browser-dependent items from M1 still open.
 
 ## Blockers and waiting on
 
 | Item | Needed for | Status |
 | --- | --- | --- |
 | Wispr API key (goes in `.env` as `WISPR_API_KEY`) | M8 only | Not received. Everything else proceeds without it. |
-| Real phone photo of a printed form | M3.4 photo preprocessing | Not needed until M3 |
+| Real phone photo of a printed form (any of the five fixture forms, printed or on screen) | Proving M3.4 on real input | **Waiting on Siddhant** (synthetic photo tests pass meanwhile) |
 
 ## Progress
 
@@ -42,14 +42,14 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done and tested.
 - [x] M2.5 Redaction and logging formatter (exact values + number/PAN/email patterns; covers messages, arguments and tracebacks). The LLM-request guard `ensure_clean` exists; wiring it into the Claude adapter is part of M5
 
 ### M3. Form reader and library
-- [ ] M3.1 `FormSchema` and `Field` models
-- [ ] M3.2 AcroForm parser
-- [ ] M3.3 Vision extractor
-- [ ] M3.4 Photo preprocessing
-- [ ] M3.5 Schema cache
-- [ ] M3.6 Seeded form library
-- [ ] M3.7 Routing
-- [ ] M3.8 Extraction evaluation
+- [x] M3.1 `FormSchema` and `FormField` models (boxes in PDF points, options with their own boxes, comb count, skip reasons)
+- [x] M3.2 AcroForm parser, tested on a real fillable PDF I built from the Ujjwala form (`scripts/make_fillable_fixture.py`); radio groups, checkboxes, signature and office-use skipping, limits, option labels from the printed text beside each box
+- [x] M3.3 Vision extractor (Claude Sonnet 5.5, `messages.parse` structured output). See findings: the model picks numbered regions, it does not draw boxes
+- [~] M3.4 Photo preprocessing: finds the sheet against its background, undoes perspective, removes small tilt, leaves uncertain photos alone. Tested on a real form photographed *synthetically* (known warp, dark desk, uneven light). **Not yet tested on a real phone photo**: needed from Siddhant
+- [x] M3.5 Schema cache (SQLite `FormStore`; keyed by a hash of the PDF bytes, so the same file is instant; a new photo of the same form is not matched, by design for now)
+- [x] M3.6 Seeded form library: five checked-in `fixtures/forms/schemas/*.schema.json` (real Claude output), loaded without any model call. Routing phrases from the plan are replaced by a one-line English purpose per form, which the router reads
+- [x] M3.7 Routing (Claude Haiku 5.5): picks a form, asks one question when vague, says so when nothing fits; replies in the user's language. 9 live tests pass
+- [x] M3.8 Extraction evaluation: 27 hand-labeled fields on two forms; scoring code and thresholds; see results below
 
 ### M4. PDF writer
 - [ ] M4.1 Font bundle
@@ -131,6 +131,27 @@ Filled in as milestones complete. Empty until M0.6.
 | | Extraction scores per fixture form (M3.8) | |
 | | Median turn latency (M7.1) | |
 
+### Findings that change how we build (2026-11-29, M3)
+
+1. **Claude's own box coordinates are not good enough.** First attempt (model returns 0-1000 boxes): on the Hindi scan boxes drifted by tens of pixels and some ran off the page. Fix: OpenCV finds the page's real cells, underlines and rows of character boxes, numbers them on a second copy of the image, and the model picks region numbers. Same page after the change: boxes sit on the printed cells. A row of single-character boxes becomes one region with its box count, so comb fields come out with the right count for free.
+2. **Devanagari's top bar looks like an underline.** The long rule above Hindi words was detected as hundreds of blanks. Underlines are now kept only if there is clear space above AND below the rule.
+3. **Forced tool use is rejected by `claude-sonnet-5-5`** (`tool_choice: type "tool" and "any" are not supported`). The adapter uses the SDK's structured output (`messages.parse`) instead.
+4. **The privacy guard fired on a blank form** (printed helpline numbers look like personal numbers). Reading a blank form now opts out of the guard explicitly; everything a user says still goes through it.
+5. **PyMuPDF widgets hold weak references to their page**; keeping only the widget crashed with `ReferenceError`. Fixed by holding the pages.
+
+### Extraction quality (2026-11-29, M3.8)
+
+Ground truth: a point inside each field's answer area, read off a gridded render (independent of the model's output), plus accepted types.
+
+| Form | Fields labeled | Answer point inside an extracted box | Right semantic type | Label match |
+| --- | --- | --- | --- | --- |
+| pmjdy_account_opening_hi (Hindi scan) | 18 | 100% | 100% | 0.94 |
+| ujjwala_kyc_v5_en (flat, comb boxes) | 9 | 100% | 100% | 1.00 |
+
+Also: a sanity test that no answer area covers more than 20% of the page (point-in-box recall cannot see a box that swallowed the page). A live test re-extracts the Hindi scan from scratch and holds it to a slightly lower bar (model output varies); it passes. Extraction time per form on first sight: 8 s (Tamil, 1 page) to 50 s (Ujjwala, 109 fields): the cache matters.
+
+Honest limits: only two forms are hand-labeled (27 fields); the Tamil, Form 6 and English Jan Dhan extractions were checked by eye only. Tamil blanks inside sentences are found but sit approximately (they come from underline detection, 22 px tall). Fillable PDFs get their type from keyword rules on the label, not from the model, and `purpose` is just the title; an LLM annotation pass could improve both.
+
 ### Findings that change how we build (2026-11-29, M2)
 
 1. **Python's `\w` breaks Indic words.** Vowel signs (matras) are not "word characters", so `re.split(r"\W+", "कुमार")` cuts the word apart. A test caught it in the new digit parser; it had also silently made my first STT scores too lenient. Fixed with one shared tokenizer (`sunke/text.py`); the language matrix was re-run (table below is the corrected one).
@@ -162,6 +183,7 @@ Reading it: digits, yes/no and dates are reliable. Remaining differences are spe
 
 Newest first. One line per working session: what changed, what was learned, what is next.
 
+- 2026-11-29 (M3): Built the schema, AcroForm parser, Claude adapter, OpenCV region detection, vision extractor, photo flattening, SQLite cache, seeded library of five real extractions, form routing and the extraction scorer. 242 offline tests and 31 live tests pass. Biggest finding: the vision model understands forms but cannot place boxes; letting it pick pixel-detected regions fixed that. Next: M4 PDF writer (start with the Indic-script rendering spike).
 - 2026-11-29 (M2): Built validators, spoken-value normalizers, consistency checks, Sarvam translate/transliterate with a doubt-flagging wrapper, and log/LLM redaction. 177 unit/integration tests and 22 live tests pass. The new tests found the Indic tokenizer bug (see findings) and the Sarvam name-transliteration problems. Re-ran the STT matrix with corrected scoring. Next: M3 form reader.
 - 2026-11-29 (M1): Smoke test passed all 7 checks. Built adapters (`SarvamSTT`, `WisprSTT`, `SarvamTTS`, shared HTTP helper with retries and secret-free errors), WAV validation, scoring and the language matrix. 45 unit/integration tests + 9 live tests pass; Wispr contract test skips. Web: WAV encoder, resampler, end-of-speech detector (23 tests) and a not-yet-run recorder. Learned: YAML reads unquoted `yes`/`no` keys as booleans (caught by a test); Odia is `or` in our registry but `od-IN` for Sarvam; TTS latency scales with text length. Next: M2.
 - 2026-11-29 (M0): Scaffolded `apps/api` (uv, Python 3.12, FastAPI, pytest, ruff, pyright strict) and `apps/web` (Next.js 16, Tailwind, Vitest, Playwright, Prettier); settings loader, language registry, `/health` and `/languages`; Makefile, CI, pre-commit hook, no-mocks check; 13 API tests + 3 web tests green. Sourced five official forms. Wrote the live smoke script but could not run it (no `.env`). Learned: Sarvam TTS request uses `language_code`, models are `bulbul:v3` and `bulbul:v4-flash`; none of the government PDFs found are fillable; the Tamil form's text layer is garbled so it needs the vision path. Next: Siddhant adds `.env`; run smoke script; then M1.

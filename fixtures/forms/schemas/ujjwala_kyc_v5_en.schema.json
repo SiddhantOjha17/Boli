@@ -1,0 +1,2401 @@
+{
+  "id": "521a6eb50c5460d7",
+  "title": "Pradhan Mantri Ujjwala Yojana UJJWALA KYC Application",
+  "purpose": "Apply for a new LPG connection under the Pradhan Mantri Ujjwala Yojana by submitting KYC details.",
+  "language": "en",
+  "source": "vision",
+  "pages": [
+    {
+      "width": 595.2760009765625,
+      "height": 841.8900146484375
+    },
+    {
+      "width": 595.2760009765625,
+      "height": 841.8900146484375
+    }
+  ],
+  "fields": [
+    {
+      "id": "p1-photo",
+      "label": "Photo",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 454.64271670617535,
+        "y0": 83.1990803889695,
+        "x1": 537.3050288345709,
+        "y1": 169.08200208080902
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "photo",
+      "acro_name": null
+    },
+    {
+      "id": "p1-migrant",
+      "label": "Migrant:",
+      "type": "radio",
+      "page": 0,
+      "bbox": null,
+      "options": [
+        {
+          "label": "Yes",
+          "value": "Yes",
+          "bbox": {
+            "x0": 253.8913872515005,
+            "y0": 124.53023645316726,
+            "x1": 266.7738255052764,
+            "y1": 134.1920651434992
+          }
+        },
+        {
+          "label": "No",
+          "value": "No",
+          "bbox": {
+            "x0": 296.83284809742025,
+            "y0": 124.53023645316726,
+            "x1": 309.17851809062216,
+            "y1": 134.1920651434992
+          }
+        }
+      ],
+      "required": true,
+      "section": "Consumer Details",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-first-name",
+      "label": "First Name",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 115.40517602340933,
+        "y0": 147.07450339727512,
+        "x1": 422.43662107173554,
+        "y1": 156.73633208760708
+      },
+      "options": [],
+      "required": true,
+      "section": "Name of Applicant  Ms / Mrs (as per Aadhaar)",
+      "max_length": null,
+      "comb": 22,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-middle-name",
+      "label": "Middle Name",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 115.40517602340933,
+        "y0": 158.34663686932907,
+        "x1": 422.43662107173554,
+        "y1": 168.008465559661
+      },
+      "options": [],
+      "required": false,
+      "section": "Name of Applicant  Ms / Mrs (as per Aadhaar)",
+      "max_length": null,
+      "comb": 22,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-last-name",
+      "label": "Last Name",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 115.40517602340933,
+        "y0": 169.618770341383,
+        "x1": 422.43662107173554,
+        "y1": 179.28059903171496
+      },
+      "options": [],
+      "required": true,
+      "section": "Name of Applicant  Ms / Mrs (as per Aadhaar)",
+      "max_length": null,
+      "comb": 22,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-aadhaar",
+      "label": "Aadhaar",
+      "type": "aadhaar",
+      "page": 0,
+      "bbox": {
+        "x0": 115.40517602340933,
+        "y0": 181.42767207401093,
+        "x1": 422.43662107173554,
+        "y1": 190.55273250376888
+      },
+      "options": [],
+      "required": true,
+      "section": "Name of Applicant  Ms / Mrs (as per Aadhaar)",
+      "max_length": null,
+      "comb": 22,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-mobile",
+      "label": "Mobile",
+      "type": "mobile",
+      "page": 0,
+      "bbox": {
+        "x0": 115.40517602340933,
+        "y0": 192.69980554606488,
+        "x1": 422.43662107173554,
+        "y1": 201.8248659758228
+      },
+      "options": [],
+      "required": true,
+      "section": "Name of Applicant  Ms / Mrs (as per Aadhaar)",
+      "max_length": null,
+      "comb": 22,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-date-of-birth",
+      "label": "Date of Birth",
+      "type": "date",
+      "page": 0,
+      "bbox": {
+        "x0": 425.6572306351795,
+        "y0": 189.4791959826209,
+        "x1": 537.3050288345709,
+        "y1": 201.8248659758228
+      },
+      "options": [],
+      "required": true,
+      "section": "Date of Birth",
+      "max_length": null,
+      "comb": 8,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-caste",
+      "label": "Caste",
+      "type": "radio",
+      "page": 0,
+      "bbox": null,
+      "options": [
+        {
+          "label": "SC",
+          "value": "SC",
+          "bbox": {
+            "x0": 140.63328427038718,
+            "y0": 203.9719390181188,
+            "x1": 152.9789542635891,
+            "y1": 213.63376770845073
+          }
+        },
+        {
+          "label": "ST",
+          "value": "ST",
+          "bbox": {
+            "x0": 183.03797685573292,
+            "y0": 203.9719390181188,
+            "x1": 195.92041510950884,
+            "y1": 213.63376770845073
+          }
+        },
+        {
+          "label": "Others",
+          "value": "Others",
+          "bbox": {
+            "x0": 239.9354124765766,
+            "y0": 203.9719390181188,
+            "x1": 280.7298002802004,
+            "y1": 213.63376770845073
+          }
+        }
+      ],
+      "required": true,
+      "section": "Name of Applicant  Ms / Mrs (as per Aadhaar)",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-proof-of-address-poa-category-code",
+      "label": "Proof of Address (POA) Category Code*",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 204.5087072786928,
+        "y0": 232.42065682854064,
+        "x1": 260.33260637838845,
+        "y1": 242.08248551887257
+      },
+      "options": [],
+      "required": true,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 5,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-mobile-no",
+      "label": "Mobile No.:",
+      "type": "mobile",
+      "page": 0,
+      "bbox": {
+        "x0": 319.91388330210214,
+        "y0": 232.42065682854064,
+        "x1": 363.92888066916987,
+        "y1": 242.08248551887257
+      },
+      "options": [],
+      "required": true,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 4,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-house-flat-name",
+      "label": "House/ Flat #, Name",
+      "type": "address",
+      "page": 0,
+      "bbox": {
+        "x0": 147.07450339727512,
+        "y0": 244.22955856116857,
+        "x1": 363.92888066916987,
+        "y1": 253.35461899092653
+      },
+      "options": [],
+      "required": true,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 19,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-floor-no",
+      "label": "Floor No",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 400.96589064877566,
+        "y0": 244.22955856116857,
+        "x1": 537.3050288345709,
+        "y1": 253.35461899092653
+      },
+      "options": [],
+      "required": false,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 12,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-housing-complex-building",
+      "label": "Housing Complex/Building",
+      "type": "address",
+      "page": 0,
+      "bbox": {
+        "x0": 147.07450339727512,
+        "y0": 255.5016920332225,
+        "x1": 363.92888066916987,
+        "y1": 265.1635207235544
+      },
+      "options": [],
+      "required": false,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 19,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-land-mark",
+      "label": "Land Mark",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 400.96589064877566,
+        "y0": 255.5016920332225,
+        "x1": 537.3050288345709,
+        "y1": 265.1635207235544
+      },
+      "options": [],
+      "required": false,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 12,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-street-road-name",
+      "label": "Street / Road Name",
+      "type": "address",
+      "page": 0,
+      "bbox": {
+        "x0": 147.07450339727512,
+        "y0": 266.7738255052764,
+        "x1": 363.92888066916987,
+        "y1": 276.4356541956084
+      },
+      "options": [],
+      "required": true,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 19,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-area-post",
+      "label": "Area / Post",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 400.96589064877566,
+        "y0": 266.7738255052764,
+        "x1": 537.3050288345709,
+        "y1": 276.4356541956084
+      },
+      "options": [],
+      "required": true,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 12,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-city-town",
+      "label": "City / Town",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 147.07450339727512,
+        "y0": 278.0459589773304,
+        "x1": 363.92888066916987,
+        "y1": 287.70778766766233
+      },
+      "options": [],
+      "required": true,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 19,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-office-name",
+      "label": "Office Name",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 400.96589064877566,
+        "y0": 278.0459589773304,
+        "x1": 537.3050288345709,
+        "y1": 287.70778766766233
+      },
+      "options": [],
+      "required": true,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 9,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-village-panchayat",
+      "label": "Village / Panchayat",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 147.07450339727512,
+        "y0": 289.3180924493843,
+        "x1": 363.92888066916987,
+        "y1": 298.9799211397162
+      },
+      "options": [],
+      "required": false,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 19,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-pin-code",
+      "label": "Pin Code",
+      "type": "pin",
+      "page": 0,
+      "bbox": {
+        "x0": 400.96589064877566,
+        "y0": 289.3180924493843,
+        "x1": 537.3050288345709,
+        "y1": 298.9799211397162
+      },
+      "options": [],
+      "required": true,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 12,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-block-sub-district",
+      "label": "Block / Sub District",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 147.07450339727512,
+        "y0": 300.5902259214382,
+        "x1": 363.92888066916987,
+        "y1": 310.2520546117702
+      },
+      "options": [],
+      "required": true,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 19,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-e-mail-id",
+      "label": "E-mail ID",
+      "type": "email",
+      "page": 0,
+      "bbox": {
+        "x0": 400.96589064877566,
+        "y0": 300.5902259214382,
+        "x1": 537.3050288345709,
+        "y1": 310.2520546117702
+      },
+      "options": [],
+      "required": false,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-district",
+      "label": "District",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 147.07450339727512,
+        "y0": 311.86235939349217,
+        "x1": 363.92888066916987,
+        "y1": 321.52418808382413
+      },
+      "options": [],
+      "required": true,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 19,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-state",
+      "label": "State",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 147.07450339727512,
+        "y0": 323.1344928655461,
+        "x1": 363.92888066916987,
+        "y1": 332.796321555878
+      },
+      "options": [],
+      "required": true,
+      "section": "Address for LPG connection / Contact Information",
+      "max_length": null,
+      "comb": 19,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-relationship-with-applicant-1",
+      "label": "Relationship with Applicant - 1",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 73.53725169863756,
+        "y0": 385.93637935270374,
+        "x1": 146.00096687612714,
+        "y1": 395.5982080430357
+      },
+      "options": [],
+      "required": true,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-name-1",
+      "label": "Name - 1",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 147.61127165784913,
+        "y0": 385.93637935270374,
+        "x1": 316.69327373865815,
+        "y1": 395.5982080430357
+      },
+      "options": [],
+      "required": true,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": 15,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-gender-m-f-1",
+      "label": "Gender (M/F) - 1",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 318.30357852038014,
+        "y0": 385.93637935270374,
+        "x1": 339.237540682766,
+        "y1": 395.5982080430357
+      },
+      "options": [],
+      "required": true,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-aadhaar-number-attach-copy-of-aadhaar-ca",
+      "label": "Aadhaar Number (Attach copy of Aadhaar card) - 1",
+      "type": "aadhaar",
+      "page": 0,
+      "bbox": {
+        "x0": 341.38461372506197,
+        "y0": 385.93637935270374,
+        "x1": 476.1134471291352,
+        "y1": 395.5982080430357
+      },
+      "options": [],
+      "required": true,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": 12,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-signature-towards-consent-of-using-aadha",
+      "label": "Signature towards consent of using Aadhaar - 1",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 477.7237519108572,
+        "y0": 385.93637935270374,
+        "x1": 537.3050288345709,
+        "y1": 395.5982080430357
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p1-relationship-with-applicant-2",
+      "label": "Relationship with Applicant - 2",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 73.53725169863756,
+        "y0": 397.2085128247577,
+        "x1": 146.00096687612714,
+        "y1": 406.8703415150896
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-name-2",
+      "label": "Name - 2",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 147.61127165784913,
+        "y0": 397.2085128247577,
+        "x1": 316.69327373865815,
+        "y1": 406.8703415150896
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": 15,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-gender-m-f-2",
+      "label": "Gender (M/F) - 2",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 318.30357852038014,
+        "y0": 397.2085128247577,
+        "x1": 339.237540682766,
+        "y1": 406.8703415150896
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-aadhaar-number-attach-copy-of-aadhaar-ca-2",
+      "label": "Aadhaar Number (Attach copy of Aadhaar card) - 2",
+      "type": "aadhaar",
+      "page": 0,
+      "bbox": {
+        "x0": 341.38461372506197,
+        "y0": 397.2085128247577,
+        "x1": 476.1134471291352,
+        "y1": 406.8703415150896
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": 12,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-signature-towards-consent-of-using-aadha-2",
+      "label": "Signature towards consent of using Aadhaar - 2",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 477.7237519108572,
+        "y0": 397.2085128247577,
+        "x1": 537.3050288345709,
+        "y1": 406.8703415150896
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p1-relationship-with-applicant-3",
+      "label": "Relationship with Applicant - 3",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 73.53725169863756,
+        "y0": 408.4806462968116,
+        "x1": 146.00096687612714,
+        "y1": 418.14247498714354
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-name-3",
+      "label": "Name - 3",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 147.61127165784913,
+        "y0": 408.4806462968116,
+        "x1": 316.69327373865815,
+        "y1": 418.14247498714354
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": 15,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-gender-m-f-3",
+      "label": "Gender (M/F) - 3",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 318.30357852038014,
+        "y0": 408.4806462968116,
+        "x1": 339.237540682766,
+        "y1": 418.14247498714354
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-aadhaar-number-attach-copy-of-aadhaar-ca-3",
+      "label": "Aadhaar Number (Attach copy of Aadhaar card) - 3",
+      "type": "aadhaar",
+      "page": 0,
+      "bbox": {
+        "x0": 341.38461372506197,
+        "y0": 408.4806462968116,
+        "x1": 476.1134471291352,
+        "y1": 418.14247498714354
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": 12,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-signature-towards-consent-of-using-aadha-3",
+      "label": "Signature towards consent of using Aadhaar - 3",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 477.7237519108572,
+        "y0": 408.4806462968116,
+        "x1": 537.3050288345709,
+        "y1": 418.14247498714354
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p1-relationship-with-applicant-4",
+      "label": "Relationship with Applicant - 4",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 73.53725169863756,
+        "y0": 419.75277976886554,
+        "x1": 146.00096687612714,
+        "y1": 429.4146084591975
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-name-4",
+      "label": "Name - 4",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 147.61127165784913,
+        "y0": 419.75277976886554,
+        "x1": 316.69327373865815,
+        "y1": 429.4146084591975
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": 15,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-gender-m-f-4",
+      "label": "Gender (M/F) - 4",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 318.30357852038014,
+        "y0": 419.75277976886554,
+        "x1": 339.237540682766,
+        "y1": 429.4146084591975
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-aadhaar-number-attach-copy-of-aadhaar-ca-4",
+      "label": "Aadhaar Number (Attach copy of Aadhaar card) - 4",
+      "type": "aadhaar",
+      "page": 0,
+      "bbox": {
+        "x0": 341.38461372506197,
+        "y0": 419.75277976886554,
+        "x1": 476.1134471291352,
+        "y1": 429.4146084591975
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": 12,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-signature-towards-consent-of-using-aadha-4",
+      "label": "Signature towards consent of using Aadhaar - 4",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 477.7237519108572,
+        "y0": 419.75277976886554,
+        "x1": 537.3050288345709,
+        "y1": 429.4146084591975
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p1-relationship-with-applicant-5",
+      "label": "Relationship with Applicant - 5",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 73.53725169863756,
+        "y0": 431.0249132409195,
+        "x1": 146.00096687612714,
+        "y1": 440.6867419312514
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-name-5",
+      "label": "Name - 5",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 147.61127165784913,
+        "y0": 431.0249132409195,
+        "x1": 316.69327373865815,
+        "y1": 440.6867419312514
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": 15,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-gender-m-f-5",
+      "label": "Gender (M/F) - 5",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 318.30357852038014,
+        "y0": 431.0249132409195,
+        "x1": 339.237540682766,
+        "y1": 440.6867419312514
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-aadhaar-number-attach-copy-of-aadhaar-ca-5",
+      "label": "Aadhaar Number (Attach copy of Aadhaar card) - 5",
+      "type": "aadhaar",
+      "page": 0,
+      "bbox": {
+        "x0": 341.38461372506197,
+        "y0": 431.0249132409195,
+        "x1": 476.1134471291352,
+        "y1": 440.6867419312514
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": 12,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-signature-towards-consent-of-using-aadha-5",
+      "label": "Signature towards consent of using Aadhaar - 5",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 477.7237519108572,
+        "y0": 431.0249132409195,
+        "x1": 537.3050288345709,
+        "y1": 440.6867419312514
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p1-relationship-with-applicant-6",
+      "label": "Relationship with Applicant - 6",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 73.53725169863756,
+        "y0": 442.2970467129734,
+        "x1": 146.00096687612714,
+        "y1": 451.95887540330534
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-name-6",
+      "label": "Name - 6",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 147.61127165784913,
+        "y0": 442.2970467129734,
+        "x1": 316.69327373865815,
+        "y1": 451.95887540330534
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": 15,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-gender-m-f-6",
+      "label": "Gender (M/F) - 6",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 318.30357852038014,
+        "y0": 442.2970467129734,
+        "x1": 339.237540682766,
+        "y1": 451.95887540330534
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-aadhaar-number-attach-copy-of-aadhaar-ca-6",
+      "label": "Aadhaar Number (Attach copy of Aadhaar card) - 6",
+      "type": "aadhaar",
+      "page": 0,
+      "bbox": {
+        "x0": 341.38461372506197,
+        "y0": 442.2970467129734,
+        "x1": 476.1134471291352,
+        "y1": 451.95887540330534
+      },
+      "options": [],
+      "required": false,
+      "section": "Details of all Household members aged above 18 yrs",
+      "max_length": null,
+      "comb": 12,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-signature-towards-consent-of-using-aadha-6",
+      "label": "Signature towards consent of using Aadhaar - 6",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 477.7237519108572,
+        "y0": 442.2970467129734,
+        "x1": 537.3050288345709,
+        "y1": 451.95887540330534
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p1-name-in-bank-account",
+      "label": "Name in Bank Account",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 148.14803991842314,
+        "y0": 471.28253278396926,
+        "x1": 537.3050288345709,
+        "y1": 480.94436147430116
+      },
+      "options": [],
+      "required": true,
+      "section": "Particulars of my Bank Account",
+      "max_length": null,
+      "comb": 31,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-bank-name",
+      "label": "Bank Name",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 148.14803991842314,
+        "y0": 482.55466625602315,
+        "x1": 537.3050288345709,
+        "y1": 492.2164949463551
+      },
+      "options": [],
+      "required": true,
+      "section": "Particulars of my Bank Account",
+      "max_length": null,
+      "comb": 31,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-branch-name",
+      "label": "Branch Name",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 148.14803991842314,
+        "y0": 493.8267997280771,
+        "x1": 339.237540682766,
+        "y1": 503.48862841840906
+      },
+      "options": [],
+      "required": true,
+      "section": "Particulars of my Bank Account",
+      "max_length": null,
+      "comb": 17,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-4-ifsc-code",
+      "label": "4. IFSC Code",
+      "type": "ifsc",
+      "page": 0,
+      "bbox": {
+        "x0": 425.6572306351795,
+        "y0": 493.8267997280771,
+        "x1": 537.3050288345709,
+        "y1": 503.48862841840906
+      },
+      "options": [],
+      "required": true,
+      "section": "Particulars of my Bank Account",
+      "max_length": null,
+      "comb": 10,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-bank-account-number",
+      "label": "Bank Account Number",
+      "type": "account_number",
+      "page": 0,
+      "bbox": {
+        "x0": 148.14803991842314,
+        "y0": 505.09893320013106,
+        "x1": 537.3050288345709,
+        "y1": 514.760761890463
+      },
+      "options": [],
+      "required": true,
+      "section": "Particulars of my Bank Account",
+      "max_length": null,
+      "comb": 31,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-state-of-issue",
+      "label": "State of Issue",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 253.8913872515005,
+        "y0": 545.3565527431808,
+        "x1": 537.3050288345709,
+        "y1": 554.4816131729388
+      },
+      "options": [],
+      "required": true,
+      "section": "Ration Card/any other state specific document authenticating Family members details",
+      "max_length": null,
+      "comb": 25,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-ration-card-number-state-specific-docume",
+      "label": "Ration card Number/ State specific document Number",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 253.8913872515005,
+        "y0": 556.6286862152348,
+        "x1": 537.3050288345709,
+        "y1": 566.2905149055666
+      },
+      "options": [],
+      "required": true,
+      "section": "Ration Card/any other state specific document authenticating Family members details",
+      "max_length": null,
+      "comb": 25,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-14-point-declaration-duly-signed-by-bene",
+      "label": "14 Point declaration duly signed by beneficery enclosed with KYC",
+      "type": "radio",
+      "page": 0,
+      "bbox": null,
+      "options": [
+        {
+          "label": "Yes",
+          "value": "Yes",
+          "bbox": {
+            "x0": 379.49516022581577,
+            "y0": 567.9008196872886,
+            "x1": 389.1569889161477,
+            "y1": 577.5626483776206
+          }
+        },
+        {
+          "label": "No",
+          "value": "No",
+          "bbox": {
+            "x0": 458.9368627907673,
+            "y0": 567.9008196872886,
+            "x1": 468.59869148109925,
+            "y1": 577.5626483776206
+          }
+        }
+      ],
+      "required": true,
+      "section": "Ration Card/any other state specific document authenticating Family members details",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-migrant-certification-annexure-i",
+      "label": "Migrant certification (Annexure - I)",
+      "type": "radio",
+      "page": 0,
+      "bbox": null,
+      "options": [
+        {
+          "label": "Yes",
+          "value": "Yes",
+          "bbox": {
+            "x0": 379.49516022581577,
+            "y0": 579.1729531593426,
+            "x1": 389.1569889161477,
+            "y1": 588.8347818496745
+          }
+        },
+        {
+          "label": "No",
+          "value": "No",
+          "bbox": {
+            "x0": 458.9368627907673,
+            "y0": 579.1729531593426,
+            "x1": 468.59869148109925,
+            "y1": 588.8347818496745
+          }
+        }
+      ],
+      "required": false,
+      "section": "Ration Card/any other state specific document authenticating Family members details",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-type-of-lpg-cylinder-desired-select-the-",
+      "label": "Type of LPG cylinder desired (select the desired Equipmment)",
+      "type": "radio",
+      "page": 0,
+      "bbox": null,
+      "options": [
+        {
+          "label": "5 kg. Cylinder",
+          "value": "5 kg. Cylinder",
+          "bbox": {
+            "x0": 248.52370464576055,
+            "y0": 607.6216709697644,
+            "x1": 258.1855333360925,
+            "y1": 617.2834996600964
+          }
+        },
+        {
+          "label": "14.2 kg. Cylinder",
+          "value": "14.2 kg. Cylinder",
+          "bbox": {
+            "x0": 323.6712611261201,
+            "y0": 607.6216709697644,
+            "x1": 333.33308981645206,
+            "y1": 617.2834996600964
+          }
+        }
+      ],
+      "required": true,
+      "section": "Equipment Selection (Tick the appropriacte box/ boxes)",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-type-of-burner-desired",
+      "label": "Type of Burner desired",
+      "type": "radio",
+      "page": 0,
+      "bbox": null,
+      "options": [
+        {
+          "label": "1 - Burner",
+          "value": "1 - Burner",
+          "bbox": {
+            "x0": 248.52370464576055,
+            "y0": 618.8938044418184,
+            "x1": 258.1855333360925,
+            "y1": 628.5556331321503
+          }
+        },
+        {
+          "label": "2 - Burner",
+          "value": "2 - Burner",
+          "bbox": {
+            "x0": 323.6712611261201,
+            "y0": 618.8938044418184,
+            "x1": 333.33308981645206,
+            "y1": 628.5556331321503
+          }
+        }
+      ],
+      "required": true,
+      "section": "Equipment Selection (Tick the appropriacte box/ boxes)",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-i",
+      "label": "I,",
+      "type": "name",
+      "page": 1,
+      "bbox": {
+        "x0": 63.09925610351562,
+        "y0": 89.24034155273438,
+        "x1": 200.01273632812502,
+        "y1": 99.34302172851562
+      },
+      "options": [],
+      "required": true,
+      "section": "Dear LPG Distributor",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-son-daughter-wife-of",
+      "label": "son/daughter/wife of",
+      "type": "name",
+      "page": 1,
+      "bbox": {
+        "x0": 275.0175124511719,
+        "y0": 89.24034155273438,
+        "x1": 344.0695285644531,
+        "y1": 99.34302172851562
+      },
+      "options": [],
+      "required": true,
+      "section": "Dear LPG Distributor",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-age",
+      "label": "Age",
+      "type": "number",
+      "page": 1,
+      "bbox": {
+        "x0": 359.5467045898437,
+        "y0": 89.24034155273438,
+        "x1": 416.09792468261713,
+        "y1": 99.34302172851562
+      },
+      "options": [],
+      "required": true,
+      "section": "Dear LPG Distributor",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-resident-of",
+      "label": "resident of",
+      "type": "address",
+      "page": 1,
+      "bbox": {
+        "x0": 539.3200568847657,
+        "y0": 89.24034155273438,
+        "x1": 589.3232409667969,
+        "y1": 99.34302172851562
+      },
+      "options": [],
+      "required": true,
+      "section": "Dear LPG Distributor",
+      "max_length": null,
+      "comb": null,
+      "multiline": true,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-that-my-date-of-birth-is",
+      "label": "That my date of birth is",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 149.41427624511718,
+        "y0": 216.36573376464844,
+        "x1": 236.32457238769533,
+        "y1": 225.62652392578127
+      },
+      "options": [],
+      "required": true,
+      "section": "Dear LPG Distributor",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-i-will-inform-m-s-name-of-distributor-rg",
+      "label": "I will inform M/s. (name of Distributor/RGGLV)",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 410.7404406738281,
+        "y0": 299.71284521484375,
+        "x1": 538.7247808837891,
+        "y1": 308.9736353759766
+      },
+      "options": [],
+      "required": false,
+      "section": "Dear LPG Distributor",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-signature-thumb-impression-of-applicant",
+      "label": "Signature/Thumb impression of Applicant",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 393.47743664550785,
+        "y0": 383.05995666503907,
+        "x1": 532.1767448730469,
+        "y1": 410.00043713378903
+      },
+      "options": [],
+      "required": true,
+      "section": "Dear LPG Distributor",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p2-date",
+      "label": "Date:",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 75.60005212402343,
+        "y0": 412.5261071777344,
+        "x1": 133.93710021972657,
+        "y1": 421.78689733886716
+      },
+      "options": [],
+      "required": true,
+      "section": "Dear LPG Distributor",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-place",
+      "label": "Place:",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 78.57643212890625,
+        "y0": 435.2571375732422,
+        "x1": 133.93710021972657,
+        "y1": 444.517927734375
+      },
+      "options": [],
+      "required": true,
+      "section": "Dear LPG Distributor",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-name",
+      "label": "Name:",
+      "type": "name",
+      "page": 1,
+      "bbox": {
+        "x0": 416.6932006835937,
+        "y0": 435.2571375732422,
+        "x1": 538.7247808837891,
+        "y1": 444.517927734375
+      },
+      "options": [],
+      "required": true,
+      "section": "Dear LPG Distributor",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-doc-date-of-issue-dd-mm-yy-sc",
+      "label": "Doc.Date of issue (DD/MM/YY) - SC",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 462.5294527587891,
+        "y0": 499.2407786865234,
+        "x1": 498.8412888183594,
+        "y1": 511.86912890625
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-category-of-applicant-applied-in-put-che",
+      "label": "Category of Applicant applied in ( Put Check in the box)",
+      "type": "radio",
+      "page": 1,
+      "bbox": null,
+      "options": [
+        {
+          "label": "SC",
+          "value": "SC",
+          "bbox": {
+            "x0": 80.51523908609953,
+            "y0": 500.80478711553906,
+            "x1": 186.2585864191769,
+            "y1": 510.466615805871
+          }
+        },
+        {
+          "label": "ST",
+          "value": "ST",
+          "bbox": {
+            "x0": 80.51523908609953,
+            "y0": 512.076920587593,
+            "x1": 186.2585864191769,
+            "y1": 521.738749277925
+          }
+        },
+        {
+          "label": "PMAY",
+          "value": "PMAY",
+          "bbox": {
+            "x0": 80.51523908609953,
+            "y0": 523.349054059647,
+            "x1": 186.2585864191769,
+            "y1": 533.0108827499789
+          }
+        },
+        {
+          "label": "Most Backward Class",
+          "value": "Most Backward Class",
+          "bbox": {
+            "x0": 80.51523908609953,
+            "y0": 534.6211875317009,
+            "x1": 186.2585864191769,
+            "y1": 544.2830162220328
+          }
+        },
+        {
+          "label": "Antodaya Anna Yojana (AAY)",
+          "value": "Antodaya Anna Yojana (AAY)",
+          "bbox": {
+            "x0": 80.51523908609953,
+            "y0": 545.8933210037547,
+            "x1": 186.2585864191769,
+            "y1": 555.5551496940867
+          }
+        },
+        {
+          "label": "Tea Tribe and Ex Tea Tribe",
+          "value": "Tea Tribe and Ex Tea Tribe",
+          "bbox": {
+            "x0": 80.51523908609953,
+            "y0": 557.7022227363827,
+            "x1": 186.2585864191769,
+            "y1": 567.3640514267147
+          }
+        },
+        {
+          "label": "Forest Dwellers",
+          "value": "Forest Dwellers",
+          "bbox": {
+            "x0": 80.51523908609953,
+            "y0": 568.9743562084367,
+            "x1": 186.2585864191769,
+            "y1": 578.6361848987686
+          }
+        },
+        {
+          "label": "River Island",
+          "value": "River Island",
+          "bbox": {
+            "x0": 80.51523908609953,
+            "y0": 580.2464896804906,
+            "x1": 186.2585864191769,
+            "y1": 589.9083183708225
+          }
+        },
+        {
+          "label": "SECC HH (AHL-TIN)^",
+          "value": "SECC HH (AHL-TIN)^",
+          "bbox": {
+            "x0": 80.51523908609953,
+            "y0": 591.5186231525445,
+            "x1": 186.2585864191769,
+            "y1": 601.1804518428764
+          }
+        },
+        {
+          "label": "Poor HH as per 14 Point declration",
+          "value": "Poor HH as per 14 Point declration",
+          "bbox": {
+            "x0": 80.51523908609953,
+            "y0": 602.7907566245984,
+            "x1": 186.2585864191769,
+            "y1": 609.7687440120604
+          }
+        }
+      ],
+      "required": true,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-document-no-sc",
+      "label": "Document No. - SC",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 187.8688912008989,
+        "y0": 500.80478711553906,
+        "x1": 498.6577140732431,
+        "y1": 510.466615805871
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": 27,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-place-of-issue-sc",
+      "label": "Place of Issue - SC",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 500.2680188549651,
+        "y0": 500.80478711553906,
+        "x1": 537.3050288345709,
+        "y1": 510.466615805871
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-document-no-st",
+      "label": "Document No. - ST",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 187.8688912008989,
+        "y0": 512.076920587593,
+        "x1": 498.6577140732431,
+        "y1": 521.738749277925
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": 27,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-doc-date-of-issue-dd-mm-yy-st",
+      "label": "Doc.Date of issue (DD/MM/YY) - ST",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 462.5294527587891,
+        "y0": 511.02723889160154,
+        "x1": 498.8412888183594,
+        "y1": 522.8136990966797
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-place-of-issue-st",
+      "label": "Place of Issue - ST",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 500.2680188549651,
+        "y0": 512.076920587593,
+        "x1": 537.3050288345709,
+        "y1": 521.738749277925
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-document-no-pmay",
+      "label": "Document No. - PMAY",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 187.8688912008989,
+        "y0": 523.349054059647,
+        "x1": 498.6577140732431,
+        "y1": 533.0108827499789
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": 27,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-doc-date-of-issue-dd-mm-yy-pmay",
+      "label": "Doc.Date of issue (DD/MM/YY) - PMAY",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 462.5294527587891,
+        "y0": 522.8136990966797,
+        "x1": 498.8412888183594,
+        "y1": 533.7582692871093
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-place-of-issue-pmay",
+      "label": "Place of Issue - PMAY",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 500.2680188549651,
+        "y0": 523.349054059647,
+        "x1": 537.3050288345709,
+        "y1": 533.0108827499789
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-document-no-most-backward-class",
+      "label": "Document No. - Most Backward Class",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 187.8688912008989,
+        "y0": 534.6211875317009,
+        "x1": 498.6577140732431,
+        "y1": 544.2830162220328
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": 27,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-doc-date-of-issue-dd-mm-yy-most-backward",
+      "label": "Doc.Date of issue (DD/MM/YY) - Most Backward Class",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 462.5294527587891,
+        "y0": 533.7582692871093,
+        "x1": 498.8412888183594,
+        "y1": 545.5447294921876
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-place-of-issue-most-backward-class",
+      "label": "Place of Issue - Most Backward Class",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 500.2680188549651,
+        "y0": 534.6211875317009,
+        "x1": 537.3050288345709,
+        "y1": 544.2830162220328
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-document-no-antodaya-anna-yojana-aay",
+      "label": "Document No. - Antodaya Anna Yojana (AAY)",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 187.8688912008989,
+        "y0": 545.8933210037547,
+        "x1": 498.6577140732431,
+        "y1": 555.5551496940867
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": 27,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-doc-date-of-issue-dd-mm-yy-antodaya-anna",
+      "label": "Doc.Date of issue (DD/MM/YY) - Antodaya Anna Yojana (AAY)",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 462.5294527587891,
+        "y0": 545.5447294921876,
+        "x1": 498.8412888183594,
+        "y1": 556.4892996826172
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-place-of-issue-antodaya-anna-yojana-aay",
+      "label": "Place of Issue - Antodaya Anna Yojana (AAY)",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 500.2680188549651,
+        "y0": 545.8933210037547,
+        "x1": 537.3050288345709,
+        "y1": 555.5551496940867
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-document-no-tea-tribe-and-ex-tea-tribe",
+      "label": "Document No. - Tea Tribe and Ex Tea Tribe",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 187.8688912008989,
+        "y0": 557.7022227363827,
+        "x1": 498.6577140732431,
+        "y1": 567.3640514267147
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": 27,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-doc-date-of-issue-dd-mm-yy-tea-tribe-and",
+      "label": "Doc.Date of issue (DD/MM/YY) - Tea Tribe and Ex Tea Tribe",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 462.5294527587891,
+        "y0": 556.4892996826172,
+        "x1": 498.8412888183594,
+        "y1": 568.2757598876954
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-place-of-issue-tea-tribe-and-ex-tea-trib",
+      "label": "Place of Issue - Tea Tribe and Ex Tea Tribe",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 500.2680188549651,
+        "y0": 557.7022227363827,
+        "x1": 537.3050288345709,
+        "y1": 567.3640514267147
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-document-no-forest-dwellers",
+      "label": "Document No. - Forest Dwellers",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 187.8688912008989,
+        "y0": 568.9743562084367,
+        "x1": 498.6577140732431,
+        "y1": 578.6361848987686
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": 27,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-doc-date-of-issue-dd-mm-yy-forest-dwelle",
+      "label": "Doc.Date of issue (DD/MM/YY) - Forest Dwellers",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 462.5294527587891,
+        "y0": 568.2757598876954,
+        "x1": 498.8412888183594,
+        "y1": 579.2203300781249
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-place-of-issue-forest-dwellers",
+      "label": "Place of Issue - Forest Dwellers",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 500.2680188549651,
+        "y0": 568.9743562084367,
+        "x1": 537.3050288345709,
+        "y1": 578.6361848987686
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-doc-date-of-issue-dd-mm-yy-river-island",
+      "label": "Doc.Date of issue (DD/MM/YY) - River Island",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 462.5294527587891,
+        "y0": 579.2203300781249,
+        "x1": 498.8412888183594,
+        "y1": 591.0067902832031
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-document-no-river-island",
+      "label": "Document No. - River Island",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 187.8688912008989,
+        "y0": 580.2464896804906,
+        "x1": 498.6577140732431,
+        "y1": 589.9083183708225
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": 27,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-place-of-issue-river-island",
+      "label": "Place of Issue - River Island",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 500.2680188549651,
+        "y0": 580.2464896804906,
+        "x1": 537.3050288345709,
+        "y1": 589.9083183708225
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-document-no-secc-hh-ahl-tin",
+      "label": "Document No. - SECC HH (AHL-TIN)^",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 187.8688912008989,
+        "y0": 591.5186231525445,
+        "x1": 458.4000945301933,
+        "y1": 601.1804518428764
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": 24,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-lpg-id-if-allotted",
+      "label": "LPG ID (If allotted):",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 151.9054177424411,
+        "y0": 650.5631318156842,
+        "x1": 362.85534414802186,
+        "y1": 663.4455700694601
+      },
+      "options": [],
+      "required": false,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": 15,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-signature-of-distributor",
+      "label": "Signature of Distributor",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 380.976640625,
+        "y0": 658.3579914550781,
+        "x1": 535.7484008789063,
+        "y1": 673.51201171875
+      },
+      "options": [],
+      "required": true,
+      "section": "Select category in which applicant is applying for the gas connection under PMUY #",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p2-received-ujjwala-application-from-name",
+      "label": "Received Ujjwala Application from (Name)",
+      "type": "name",
+      "page": 1,
+      "bbox": {
+        "x0": 114.86840776283533,
+        "y0": 713.9017865634158,
+        "x1": 526.569663623091,
+        "y1": 725.7106882960437
+      },
+      "options": [],
+      "required": true,
+      "section": "ACKNOWLEDGEMENT SLIP",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-place-2",
+      "label": "Place",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 437.5278607177734,
+        "y0": 709.7132823486328,
+        "x1": 538.7247808837891,
+        "y1": 718.9740725097656
+      },
+      "options": [],
+      "required": true,
+      "section": "ACKNOWLEDGEMENT SLIP",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-document-no",
+      "label": "Document No.",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 114.86840776283533,
+        "y0": 728.3945295989138,
+        "x1": 526.569663623091,
+        "y1": 740.2034313315417
+      },
+      "options": [],
+      "required": true,
+      "section": "ACKNOWLEDGEMENT SLIP",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-signature-seal-of-distributor",
+      "label": "Signature & Seal of Distributor",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 414.907372680664,
+        "y0": 757.7010131835938,
+        "x1": 535.7484008789063,
+        "y1": 774.5388134765625
+      },
+      "options": [],
+      "required": true,
+      "section": "ACKNOWLEDGEMENT SLIP",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p2-date-2",
+      "label": "Date:",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 75.60005212402343,
+        "y0": 776.2225935058594,
+        "x1": 133.93710021972657,
+        "y1": 785.4833836669923
+      },
+      "options": [],
+      "required": true,
+      "section": "ACKNOWLEDGEMENT SLIP",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    }
+  ]
+}

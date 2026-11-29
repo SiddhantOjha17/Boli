@@ -1,0 +1,1309 @@
+{
+  "id": "94f57e261e188fbe",
+  "title": "ELECTION COMMISSION OF INDIA Form-6 Application Form for New Voters",
+  "purpose": "Apply to be included as a new voter in the electoral roll of a constituency.",
+  "language": "en",
+  "source": "vision",
+  "pages": [
+    {
+      "width": 612.0,
+      "height": 841.6799926757812
+    },
+    {
+      "width": 612.0,
+      "height": 841.6799926757812
+    }
+  ],
+  "fields": [
+    {
+      "id": "p1-form-no",
+      "label": "FORM No.",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 498.82559158632785,
+        "y0": 55.246275197195445,
+        "x1": 580.8904469763366,
+        "y1": 67.04645048203331
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "office_use",
+      "acro_name": null
+    },
+    {
+      "id": "p1-no-name-of-assembly-constituency-no",
+      "label": "No. & Name of Assembly Constituency - No.",
+      "type": "number",
+      "page": 0,
+      "bbox": {
+        "x0": 307.87730061349697,
+        "y0": 129.26555652936023,
+        "x1": 328.79579316389135,
+        "y1": 141.60210341805436
+      },
+      "options": [],
+      "required": true,
+      "section": "To, The Electoral Registration Officer",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-no-name-of-assembly-constituency-name",
+      "label": "No. & Name of Assembly Constituency - Name",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 389.40578439964946,
+        "y0": 130.33829973707276,
+        "x1": 594.2997370727433,
+        "y1": 142.1384750219106
+      },
+      "options": [],
+      "required": true,
+      "section": "To, The Electoral Registration Officer",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-no-name-of-parliamentary-constituency-no",
+      "label": "No. & Name of Parliamentary Constituency@ - No.",
+      "type": "number",
+      "page": 0,
+      "bbox": {
+        "x0": 307.87730061349697,
+        "y0": 143.21121822962314,
+        "x1": 328.79579316389135,
+        "y1": 156.08413672217355
+      },
+      "options": [],
+      "required": false,
+      "section": "To, The Electoral Registration Officer",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-no-name-of-parliamentary-constituency-na",
+      "label": "No. & Name of Parliamentary Constituency@ - Name",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 389.40578439964946,
+        "y0": 144.82033304119196,
+        "x1": 594.2997370727433,
+        "y1": 156.6205083260298
+      },
+      "options": [],
+      "required": false,
+      "section": "To, The Electoral Registration Officer",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-first-name-followed-by-middle-name",
+      "label": "First Name followed by Middle Name",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 30.036809815950924,
+        "y0": 210.25766871165646,
+        "x1": 471.4706397896582,
+        "y1": 236.5398773006135
+      },
+      "options": [],
+      "required": true,
+      "section": "(1)(a) Name (In Official Language of State)",
+      "max_length": null,
+      "comb": 39,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-space-for-pasting-one-recent-unsigned-pa",
+      "label": "SPACE FOR PASTING ONE RECENT UNSIGNED PASSPORT SIZE COLOR PHOTOGRAPH (4.5 CM X 3.5 CM) SHOWING FRONTAL VIEW OF FULL FACE WITH WHITE BACKGROUND",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 490.2436459246276,
+        "y0": 210.25766871165646,
+        "x1": 575.5267309377739,
+        "y1": 305.7318141980719
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "photo",
+      "acro_name": null
+    },
+    {
+      "id": "p1-surname-if-any",
+      "label": "Surname (if any)",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 115.85626643295356,
+        "y0": 252.09465381244524,
+        "x1": 471.4706397896582,
+        "y1": 264.43120070113935
+      },
+      "options": [],
+      "required": false,
+      "section": "(1)(a) Name (In Official Language of State)",
+      "max_length": null,
+      "comb": 19,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-first-name-followed-by-middle-name-2",
+      "label": "First Name followed by Middle Name",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 31.109553023663455,
+        "y0": 307.3409290096407,
+        "x1": 471.4706397896582,
+        "y1": 333.62313759859774
+      },
+      "options": [],
+      "required": true,
+      "section": "(1)(b) Name (In English in BLOCK LETTERS)",
+      "max_length": null,
+      "comb": 38,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-surname-if-any-2",
+      "label": "Surname (if any)",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 115.3198948290973,
+        "y0": 341.66871165644176,
+        "x1": 473.079754601227,
+        "y1": 353.4688869412796
+      },
+      "options": [],
+      "required": false,
+      "section": "(1)(b) Name (In English in BLOCK LETTERS)",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-2-a-relative-father-mother-husband-wife-",
+      "label": "*(2)(a) Relative: Father / Mother / Husband / Wife / Legal Guardian in case of orphan",
+      "type": "radio",
+      "page": 0,
+      "bbox": null,
+      "options": [
+        {
+          "label": "Father",
+          "value": "Father",
+          "bbox": {
+            "x0": 33.25503943908852,
+            "y0": 387.2602979842244,
+            "x1": 52.564417177914116,
+            "y1": 399.59684487291855
+          }
+        },
+        {
+          "label": "Mother",
+          "value": "Mother",
+          "bbox": {
+            "x0": 130.874671340929,
+            "y0": 387.2602979842244,
+            "x1": 148.5749342681858,
+            "y1": 399.59684487291855
+          }
+        },
+        {
+          "label": "Husband",
+          "value": "Husband",
+          "bbox": {
+            "x0": 246.19456617002632,
+            "y0": 387.2602979842244,
+            "x1": 263.8948290972831,
+            "y1": 399.59684487291855
+          }
+        },
+        {
+          "label": "Wife",
+          "value": "Wife",
+          "bbox": {
+            "x0": 361.5144609991236,
+            "y0": 387.2602979842244,
+            "x1": 378.6783523225241,
+            "y1": 399.59684487291855
+          }
+        },
+        {
+          "label": "Legal Guardian in case of orphan",
+          "value": "Legal Guardian in case of orphan",
+          "bbox": {
+            "x0": 33.25503943908852,
+            "y0": 409.7879053461876,
+            "x1": 52.564417177914116,
+            "y1": 421.58808063102543
+          }
+        }
+      ],
+      "required": true,
+      "section": "*(2)(a) Name and Surname (in official language of State) of any one of the relatives:-",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-2-a-name-and-surname-in-official-languag",
+      "label": "*(2)(a) Name and Surname (in official language of State) of any one of the relatives:-",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 32.182296231375986,
+        "y0": 429.0972830850132,
+        "x1": 579.2813321647678,
+        "y1": 441.4338299737073
+      },
+      "options": [],
+      "required": true,
+      "section": "*(2)(a) Name and Surname (in official language of State) of any one of the relatives:-",
+      "max_length": null,
+      "comb": 28,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-2-b-name-and-surname-in-english-in-block",
+      "label": "*(2)(b) Name and Surname (In English in BLOCK LETTERS) of the relative mentioned above",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 32.182296231375986,
+        "y0": 461.8159509202454,
+        "x1": 579.2813321647678,
+        "y1": 474.1524978089396
+      },
+      "options": [],
+      "required": true,
+      "section": "*(2)(b) Name and Surname (In English in BLOCK LETTERS) of the relative mentioned above",
+      "max_length": null,
+      "comb": 28,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-3-mobile-no-of-self-if-available",
+      "label": "(3) Mobile No. of Self (if available)",
+      "type": "mobile",
+      "page": 0,
+      "bbox": {
+        "x0": 302.51358457493427,
+        "y0": 489.7072743207713,
+        "x1": 494.5346187554777,
+        "y1": 502.0438212094654
+      },
+      "options": [],
+      "required": false,
+      "section": "(3) Mobile No.",
+      "max_length": null,
+      "comb": 10,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-3-mobile-no-of-relative-mentioned-at-ite",
+      "label": "(3) Mobile No. of relative mentioned at Item No. 2",
+      "type": "mobile",
+      "page": 0,
+      "bbox": {
+        "x0": 301.977212971078,
+        "y0": 504.72567922874674,
+        "x1": 496.14373356704647,
+        "y1": 516.5258545135846
+      },
+      "options": [],
+      "required": false,
+      "section": "(3) Mobile No.",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-4-email-id-of-self-if-available",
+      "label": "(4) Email ID of Self (If available)",
+      "type": "email",
+      "page": 0,
+      "bbox": {
+        "x0": 248.3400525854514,
+        "y0": 518.6713409290097,
+        "x1": 495.6073619631902,
+        "y1": 530.4715162138475
+      },
+      "options": [],
+      "required": false,
+      "section": "(4) Email ID",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-4-email-id-of-relative-mentioned-at-item",
+      "label": "(4) Email ID of relative mentioned at Item No. 2",
+      "type": "email",
+      "page": 0,
+      "bbox": {
+        "x0": 248.3400525854514,
+        "y0": 532.6170026292726,
+        "x1": 495.6073619631902,
+        "y1": 544.4171779141104
+      },
+      "options": [],
+      "required": false,
+      "section": "(4) Email ID",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-5-aadhaar-details-please-tick-the-approp",
+      "label": "(5) Aadhaar Details:- (Please tick the appropriate box)",
+      "type": "radio",
+      "page": 0,
+      "bbox": null,
+      "options": [
+        {
+          "label": "Aadhaar Number",
+          "value": "Aadhaar Number",
+          "bbox": {
+            "x0": 51.49167397020158,
+            "y0": 559.435582822086,
+            "x1": 69.72830850131464,
+            "y1": 571.7721297107801
+          }
+        },
+        {
+          "label": "I am not able to furnish my Aadhaar Number because I don't have Aadhaar Number.",
+          "value": "I am not able to furnish my Aadhaar Number because I don't have Aadhaar Number.",
+          "bbox": {
+            "x0": 51.49167397020158,
+            "y0": 581.9631901840492,
+            "x1": 69.72830850131464,
+            "y1": 594.2997370727433
+          }
+        }
+      ],
+      "required": true,
+      "section": "(5) Aadhaar Details",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-aadhaar-number",
+      "label": "Aadhaar Number",
+      "type": "aadhaar",
+      "page": 0,
+      "bbox": {
+        "x0": 205.96669588080633,
+        "y0": 560.5083260297985,
+        "x1": 437.6792287467134,
+        "y1": 572.3085013146364
+      },
+      "options": [],
+      "required": false,
+      "section": "(5) Aadhaar Details",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-6-gender",
+      "label": "(6) Gender",
+      "type": "radio",
+      "page": 0,
+      "bbox": null,
+      "options": [
+        {
+          "label": "Male",
+          "value": "Male",
+          "bbox": {
+            "x0": 129.80192813321648,
+            "y0": 605.0271691498685,
+            "x1": 146.96581945661703,
+            "y1": 617.3637160385628
+          }
+        },
+        {
+          "label": "Female",
+          "value": "Female",
+          "bbox": {
+            "x0": 225.8124452234882,
+            "y0": 605.0271691498685,
+            "x1": 242.97633654688872,
+            "y1": 617.3637160385628
+          }
+        },
+        {
+          "label": "Third Gender",
+          "value": "Third Gender",
+          "bbox": {
+            "x0": 321.8229623137599,
+            "y0": 605.0271691498685,
+            "x1": 339.5232252410167,
+            "y1": 617.3637160385628
+          }
+        }
+      ],
+      "required": true,
+      "section": "(6) Gender",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-7-a-date-of-birth",
+      "label": "(7) (a)Date of Birth",
+      "type": "date",
+      "page": 0,
+      "bbox": {
+        "x0": 167.8843120070114,
+        "y0": 624.3365468886942,
+        "x1": 358.83260297984225,
+        "y1": 636.6730937773883
+      },
+      "options": [],
+      "required": true,
+      "section": "(7) Date of Birth",
+      "max_length": null,
+      "comb": 10,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-i-core-document-for-proof-of-date-of-bir",
+      "label": "(i) Core Document for Proof of Date of Birth ^:- (Any one of these)",
+      "type": "radio",
+      "page": 0,
+      "bbox": null,
+      "options": [
+        {
+          "label": "Birth certificate issued by Competent Local Body/Municipal Authority/Registrar of Births & Deaths",
+          "value": "Birth certificate issued by Competent Local Body/Municipal Authority/Registrar of Births & Deaths",
+          "bbox": {
+            "x0": 51.49167397020158,
+            "y0": 665.6371603856267,
+            "x1": 69.72830850131464,
+            "y1": 678.5100788781771
+          }
+        },
+        {
+          "label": "Aadhaar Card",
+          "value": "Aadhaar Card",
+          "bbox": {
+            "x0": 51.49167397020158,
+            "y0": 680.1191936897459,
+            "x1": 69.72830850131464,
+            "y1": 692.45574057844
+          }
+        },
+        {
+          "label": "PAN Card",
+          "value": "PAN Card",
+          "bbox": {
+            "x0": 225.8124452234882,
+            "y0": 680.1191936897459,
+            "x1": 242.97633654688872,
+            "y1": 692.45574057844
+          }
+        },
+        {
+          "label": "Driving License",
+          "value": "Driving License",
+          "bbox": {
+            "x0": 379.7510955302367,
+            "y0": 680.1191936897459,
+            "x1": 397.4513584574935,
+            "y1": 692.45574057844
+          }
+        },
+        {
+          "label": "Certificates of Class X or Class XII issued by CBSE/ICSE/ State Education Boards, if it contains Date of Birth",
+          "value": "Certificates of Class X or Class XII issued by CBSE/ICSE/ State Education Boards, if it contains Date of Birth",
+          "bbox": {
+            "x0": 51.49167397020158,
+            "y0": 694.0648553900088,
+            "x1": 69.72830850131464,
+            "y1": 706.9377738825592
+          }
+        },
+        {
+          "label": "Indian Passport",
+          "value": "Indian Passport",
+          "bbox": {
+            "x0": 379.7510955302367,
+            "y0": 694.0648553900088,
+            "x1": 397.4513584574935,
+            "y1": 706.9377738825592
+          }
+        }
+      ],
+      "required": true,
+      "section": "(7) Date of Birth",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-ii-any-other-document-for-proof-of-date-",
+      "label": "(ii) Any Other Document for Proof of Date of Birth:- (If no core document is available) (Pl. Specify)",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 452.88,
+        "y0": 719.6363937377929,
+        "x1": 587.52,
+        "y1": 736.4699935913086
+      },
+      "options": [],
+      "required": false,
+      "section": "(7) Date of Birth",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-house-building-apartment-no",
+      "label": "House/Building/Apartment No.",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 88.50131463628396,
+        "y0": 735.9018404907976,
+        "x1": 580.8904469763366,
+        "y1": 762.1840490797547
+      },
+      "options": [],
+      "required": true,
+      "section": "(8) (a) Present Ordinary Residence (Full Address)",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-street-area-locality-mohalla-road",
+      "label": "Street/Area/Locality/ Mohalla/Road",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 321.8229623137599,
+        "y0": 735.9018404907976,
+        "x1": 590.5451358457494,
+        "y1": 809.3847502191061
+      },
+      "options": [],
+      "required": true,
+      "section": "(8) (a) Present Ordinary Residence (Full Address)",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-town-village",
+      "label": "Town/Village",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 89.5740578439965,
+        "y0": 763.2567922874672,
+        "x1": 319.6774758983348,
+        "y1": 777.2024539877301
+      },
+      "options": [],
+      "required": true,
+      "section": "(8) (a) Present Ordinary Residence (Full Address)",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-post-office",
+      "label": "Post Office",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 321.8229623137599,
+        "y0": 763.2567922874672,
+        "x1": 579.2813321647678,
+        "y1": 777.2024539877301
+      },
+      "options": [],
+      "required": true,
+      "section": "(8) (a) Present Ordinary Residence (Full Address)",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-pin-code",
+      "label": "PIN Code",
+      "type": "pin",
+      "page": 0,
+      "bbox": {
+        "x0": 89.5740578439965,
+        "y0": 778.8115687992989,
+        "x1": 319.6774758983348,
+        "y1": 793.2936021034182
+      },
+      "options": [],
+      "required": true,
+      "section": "(8) (a) Present Ordinary Residence (Full Address)",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-tehsil-taluqa-mandal",
+      "label": "Tehsil/Taluqa/Mandal",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 321.8229623137599,
+        "y0": 778.8115687992989,
+        "x1": 579.2813321647678,
+        "y1": 793.2936021034182
+      },
+      "options": [],
+      "required": true,
+      "section": "(8) (a) Present Ordinary Residence (Full Address)",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-district",
+      "label": "District",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 89.5740578439965,
+        "y0": 794.902716914987,
+        "x1": 319.6774758983348,
+        "y1": 809.3847502191061
+      },
+      "options": [],
+      "required": true,
+      "section": "(8) (a) Present Ordinary Residence (Full Address)",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-state-ut",
+      "label": "State/UT",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 321.8229623137599,
+        "y0": 794.902716914987,
+        "x1": 579.2813321647678,
+        "y1": 809.3847502191061
+      },
+      "options": [],
+      "required": true,
+      "section": "(8) (a) Present Ordinary Residence (Full Address)",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-water-electricity-gas-connection-bill-fo",
+      "label": "Water/Electricity/Gas connection Bill for that address (atleast 1 year)",
+      "type": "checkbox",
+      "page": 1,
+      "bbox": {
+        "x0": 51.49167397020158,
+        "y0": 94.4014022787029,
+        "x1": 68.65556529360211,
+        "y1": 108.88343558282209
+      },
+      "options": [],
+      "required": false,
+      "section": "(i) Core Document for proof of residence",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-aadhaar-card",
+      "label": "Aadhaar Card",
+      "type": "checkbox",
+      "page": 1,
+      "bbox": {
+        "x0": 458.06134969325154,
+        "y0": 94.4014022787029,
+        "x1": 475.2252410166521,
+        "y1": 108.88343558282209
+      },
+      "options": [],
+      "required": false,
+      "section": "(i) Core Document for proof of residence",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-current-passbook-of-nationalized-schedul",
+      "label": "Current passbook of Nationalized/Scheduled Bank/Post Office",
+      "type": "checkbox",
+      "page": 1,
+      "bbox": {
+        "x0": 51.49167397020158,
+        "y0": 111.02892199824716,
+        "x1": 68.65556529360211,
+        "y1": 125.51095530236636
+      },
+      "options": [],
+      "required": false,
+      "section": "(i) Core Document for proof of residence",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-indian-passport",
+      "label": "Indian Passport",
+      "type": "checkbox",
+      "page": 1,
+      "bbox": {
+        "x0": 458.06134969325154,
+        "y0": 111.02892199824716,
+        "x1": 475.2252410166521,
+        "y1": 125.51095530236636
+      },
+      "options": [],
+      "required": false,
+      "section": "(i) Core Document for proof of residence",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-revenue-department-s-land-owning-records",
+      "label": "Revenue Department's Land Owning records including KisanBahi",
+      "type": "checkbox",
+      "page": 1,
+      "bbox": {
+        "x0": 51.49167397020158,
+        "y0": 127.65644171779142,
+        "x1": 68.65556529360211,
+        "y1": 142.1384750219106
+      },
+      "options": [],
+      "required": false,
+      "section": "(i) Core Document for proof of residence",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-registered-rent-lease-deed-in-case-of-te",
+      "label": "Registered Rent Lease Deed (In case of tenant)",
+      "type": "checkbox",
+      "page": 1,
+      "bbox": {
+        "x0": 51.49167397020158,
+        "y0": 143.74758983347942,
+        "x1": 68.65556529360211,
+        "y1": 158.22962313759862
+      },
+      "options": [],
+      "required": false,
+      "section": "(i) Core Document for proof of residence",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-registered-sale-deed-in-case-of-ownhouse",
+      "label": "Registered Sale Deed (In case of ownhouse)",
+      "type": "checkbox",
+      "page": 1,
+      "bbox": {
+        "x0": 392.0876424189308,
+        "y0": 143.74758983347942,
+        "x1": 408.17879053461877,
+        "y1": 158.22962313759862
+      },
+      "options": [],
+      "required": false,
+      "section": "(i) Core Document for proof of residence",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-ii-any-other-document-for-proof-of-resid",
+      "label": "(ii) Any Other document for Proof of residence: - (If no core document is available) (Pl. Specify) #",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 240.2944785276074,
+        "y0": 188.8028045574058,
+        "x1": 568.0175284837862,
+        "y1": 200.60297984224366
+      },
+      "options": [],
+      "required": false,
+      "section": "(ii) Any Other document for Proof of residence",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-9-category-of-disability-if-any-optional",
+      "label": "(9) Category of disability, if any(Optional)",
+      "type": "checkbox",
+      "page": 1,
+      "bbox": null,
+      "options": [
+        {
+          "label": "Locomotive",
+          "value": "Locomotive",
+          "bbox": {
+            "x0": 263.8948290972831,
+            "y0": 217.23049956178792,
+            "x1": 281.05872042068364,
+            "y1": 229.56704645048205
+          }
+        },
+        {
+          "label": "Visual",
+          "value": "Visual",
+          "bbox": {
+            "x0": 392.0876424189308,
+            "y0": 217.23049956178792,
+            "x1": 408.17879053461877,
+            "y1": 229.56704645048205
+          }
+        },
+        {
+          "label": "Deaf & Dumb",
+          "value": "Deaf & Dumb",
+          "bbox": {
+            "x0": 458.06134969325154,
+            "y0": 217.23049956178792,
+            "x1": 475.2252410166521,
+            "y1": 229.56704645048205
+          }
+        }
+      ],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-if-any-other-give-description",
+      "label": "If any other (Give description)",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 247.8036809815951,
+        "y0": 230.6397896581946,
+        "x1": 554.0718667835233,
+        "y1": 242.43996494303244
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-name-of-family-member",
+      "label": "Name of family member:",
+      "type": "name",
+      "page": 1,
+      "bbox": {
+        "x0": 135.16564417177915,
+        "y0": 273.0131463628396,
+        "x1": 320.7502191060473,
+        "y1": 284.8133216476775
+      },
+      "options": [],
+      "required": true,
+      "section": "(10) The details of my family member",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-relationship-with-applicant",
+      "label": "Relationship with applicant",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 454.84312007011397,
+        "y0": 273.0131463628396,
+        "x1": 593.763365468887,
+        "y1": 284.8133216476775
+      },
+      "options": [],
+      "required": true,
+      "section": "(10) The details of my family member",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-his-her-epic-no",
+      "label": "His/her EPIC no.:",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 135.16564417177915,
+        "y0": 300.9044697633655,
+        "x1": 320.7502191060473,
+        "y1": 312.70464504820336
+      },
+      "options": [],
+      "required": true,
+      "section": "(10) The details of my family member",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-village-town",
+      "label": "Village/Town",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 305.7318141980719,
+        "y0": 363.6599474145487,
+        "x1": 469.86152497808945,
+        "y1": 375.46012269938655
+      },
+      "options": [],
+      "required": true,
+      "section": "DECLARATION",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-district",
+      "label": "District",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 52.564417177914116,
+        "y0": 382.96932515337426,
+        "x1": 261.749342681858,
+        "y1": 394.7695004382121
+      },
+      "options": [],
+      "required": true,
+      "section": "DECLARATION",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-state-ut",
+      "label": "State/UT",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 348.6415425065732,
+        "y0": 382.96932515337426,
+        "x1": 485.4163014899212,
+        "y1": 394.7695004382121
+      },
+      "options": [],
+      "required": true,
+      "section": "DECLARATION",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-i-am-ordinarily-a-resident-at-the-addres",
+      "label": "I am ordinarily a resident at the address mentioned at Sr. No. 8(a) in Form 6 since (mention monthand year)",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 402.8150744960561,
+        "y0": 402.8150744960561,
+        "x1": 490.7800175284838,
+        "y1": 414.615249780894
+      },
+      "options": [],
+      "required": true,
+      "section": "DECLARATION",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-i-have-enclosed-name-of-the-document-in-",
+      "label": "I have enclosed (Name of the document) in support of age proof",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 413.00613496932516,
+        "y0": 468.25241016652063,
+        "x1": 517.0622261174409,
+        "y1": 480.0525854513585
+      },
+      "options": [],
+      "required": false,
+      "section": "DECLARATION",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-date",
+      "label": "Date:",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 41.83698510078879,
+        "y0": 544.4171779141104,
+        "x1": 124.43821209465382,
+        "y1": 556.2173531989483
+      },
+      "options": [],
+      "required": true,
+      "section": "DECLARATION",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-signature-of-applicant-left-hand-thumb-i",
+      "label": "Signature of Applicant/Left Hand Thumb Impression",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 304.776,
+        "y0": 547.0919952392578,
+        "x1": 539.784,
+        "y1": 560.5588751220704
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p2-place",
+      "label": "Place:",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 44.064,
+        "y0": 565.6089550781251,
+        "x1": 122.4,
+        "y1": 574.0257550048829
+      },
+      "options": [],
+      "required": true,
+      "section": "DECLARATION",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p2-acknowledgment-number",
+      "label": "Acknowledgment Number",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 149.328,
+        "y0": 730.5782336425781,
+        "x1": 403.92,
+        "y1": 742.3617535400391
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "office_use",
+      "acro_name": null
+    },
+    {
+      "id": "p2-date-2",
+      "label": "Date",
+      "type": "date",
+      "page": 1,
+      "bbox": {
+        "x0": 437.58,
+        "y0": 730.5782336425781,
+        "x1": 599.76,
+        "y1": 742.3617535400391
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "office_use",
+      "acro_name": null
+    },
+    {
+      "id": "p2-received-the-application-in-form-6-of-sh",
+      "label": "Received the application in Form 6 of Shri/Smt./Ms.",
+      "type": "name",
+      "page": 1,
+      "bbox": {
+        "x0": 259.0674846625767,
+        "y0": 743.4110429447853,
+        "x1": 593.763365468887,
+        "y1": 755.2112182296232
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "office_use",
+      "acro_name": null
+    },
+    {
+      "id": "p2-name-signature-of-ero-aero-blo",
+      "label": "Name/Signature of ERO/AERO/BLO",
+      "type": "text",
+      "page": 1,
+      "bbox": {
+        "x0": 304.776,
+        "y0": 785.287433166504,
+        "x1": 465.12,
+        "y1": 797.0709530639648
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "office_use",
+      "acro_name": null
+    }
+  ]
+}

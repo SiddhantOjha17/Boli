@@ -1,0 +1,815 @@
+{
+  "id": "1867a9e69136410f",
+  "title": "FINANCIAL INCLUSION ACCOUNT OPENING FORM",
+  "purpose": "Open a financial inclusion (basic) bank account with optional Rupay card, overdraft eligibility and nomination details.",
+  "language": "en",
+  "source": "vision",
+  "pages": [
+    {
+      "width": 612.0,
+      "height": 792.0
+    }
+  ],
+  "fields": [
+    {
+      "id": "p1-photograph",
+      "label": "Photograph",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 443.34653465346537,
+        "y0": 30.801980198019802,
+        "x1": 541.8118811881188,
+        "y1": 98.97029702970298
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "photo",
+      "acro_name": null
+    },
+    {
+      "id": "p1-no",
+      "label": "No.",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 46.960396039603964,
+        "y0": 84.32673267326733,
+        "x1": 138.86138613861385,
+        "y1": 95.43564356435644
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-date",
+      "label": "Date:",
+      "type": "date",
+      "page": 0,
+      "bbox": {
+        "x0": 168.14851485148515,
+        "y0": 84.83168316831683,
+        "x1": 216.62376237623764,
+        "y1": 95.94059405940594
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-name-of-the-branch",
+      "label": "Name of the Branch",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 168.65346534653466,
+        "y0": 110.07920792079209,
+        "x1": 584.7326732673267,
+        "y1": 121.6930693069307
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-village-town",
+      "label": "Village / Town",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 168.65346534653466,
+        "y0": 123.71287128712872,
+        "x1": 584.7326732673267,
+        "y1": 134.82178217821783
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-sub-district-block-name",
+      "label": "Sub District / Block Name",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 168.65346534653466,
+        "y0": 136.84158415841586,
+        "x1": 584.7326732673267,
+        "y1": 148.45544554455446
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-district",
+      "label": "District",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 168.65346534653466,
+        "y0": 149.97029702970298,
+        "x1": 584.7326732673267,
+        "y1": 161.58415841584159
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-state",
+      "label": "State",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 168.65346534653466,
+        "y0": 163.0990099009901,
+        "x1": 584.7326732673267,
+        "y1": 174.7128712871287
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-ssa-code-ward-no",
+      "label": "SSA Code / Ward No.",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 168.65346534653466,
+        "y0": 176.73267326732673,
+        "x1": 584.7326732673267,
+        "y1": 187.84158415841586
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-village-code-town-code-as-per-census-201",
+      "label": "Village Code / Town Code [as per census 2011]",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 168.65346534653466,
+        "y0": 189.86138613861385,
+        "x1": 304.990099009901,
+        "y1": 212.58415841584159
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-name-of-village-town-as-per-census-2011",
+      "label": "Name of Village/Town [as per census 2011]",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 448.3960396039604,
+        "y0": 189.86138613861385,
+        "x1": 584.7326732673267,
+        "y1": 212.58415841584159
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-full-name-first",
+      "label": "Full Name - First",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 238.33663366336634,
+        "y0": 226.21782178217822,
+        "x1": 312.05940594059405,
+        "y1": 237.32673267326732
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-full-name-middle",
+      "label": "Full Name - Middle",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 339.3267326732673,
+        "y0": 226.21782178217822,
+        "x1": 418.6039603960396,
+        "y1": 237.32673267326732
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-full-name-last-name",
+      "label": "Full Name - Last Name",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 439.81188118811883,
+        "y0": 226.21782178217822,
+        "x1": 494.8514851485149,
+        "y1": 237.32673267326732
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-marital-status",
+      "label": "Marital Status",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 142.9009900990099,
+        "y0": 250.96039603960395,
+        "x1": 280.2475247524753,
+        "y1": 262.0693069306931
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-name-of-father-spouse",
+      "label": "Name of Father / Spouse",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 142.9009900990099,
+        "y0": 263.5841584158416,
+        "x1": 588.2673267326733,
+        "y1": 286.3069306930693
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-address",
+      "label": "Address",
+      "type": "address",
+      "page": 0,
+      "bbox": {
+        "x0": 142.9009900990099,
+        "y0": 288.3267326732673,
+        "x1": 588.2673267326733,
+        "y1": 298.9306930693069
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": true,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-pin-code",
+      "label": "Pin Code",
+      "type": "pin",
+      "page": 0,
+      "bbox": {
+        "x0": 142.9009900990099,
+        "y0": 300.950495049505,
+        "x1": 588.2673267326733,
+        "y1": 311.55445544554453
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-telephone-mobile-no",
+      "label": "Telephone & Mobile No.",
+      "type": "mobile",
+      "page": 0,
+      "bbox": {
+        "x0": 142.9009900990099,
+        "y0": 313.0693069306931,
+        "x1": 323.6732673267327,
+        "y1": 335.7920792079208
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-date-of-birth",
+      "label": "Date of Birth",
+      "type": "date",
+      "page": 0,
+      "bbox": {
+        "x0": 325.18811881188117,
+        "y0": 313.0693069306931,
+        "x1": 588.2673267326733,
+        "y1": 335.7920792079208
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-aadhaar-eid-no",
+      "label": "Aadhaar/ EID No.",
+      "type": "aadhaar",
+      "page": 0,
+      "bbox": {
+        "x0": 142.9009900990099,
+        "y0": 337.81188118811883,
+        "x1": 323.6732673267327,
+        "y1": 348.41584158415844
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-pan-no",
+      "label": "PAN No.",
+      "type": "pan",
+      "page": 0,
+      "bbox": {
+        "x0": 325.18811881188117,
+        "y0": 337.81188118811883,
+        "x1": 588.2673267326733,
+        "y1": 348.41584158415844
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-mnrega-job-card-no",
+      "label": "MNREGA JOB CARD NO",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 142.9009900990099,
+        "y0": 349.9306930693069,
+        "x1": 588.2673267326733,
+        "y1": 373.15841584158414
+      },
+      "options": [],
+      "required": false,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-occupation-profession",
+      "label": "Occupation / Profession",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 142.9009900990099,
+        "y0": 374.6732673267327,
+        "x1": 588.2673267326733,
+        "y1": 397.3960396039604
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-annual-income",
+      "label": "Annual Income",
+      "type": "number",
+      "page": 0,
+      "bbox": {
+        "x0": 142.9009900990099,
+        "y0": 398.91089108910893,
+        "x1": 588.2673267326733,
+        "y1": 410.019801980198
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-no-of-dependents",
+      "label": "No. of Dependents",
+      "type": "number",
+      "page": 0,
+      "bbox": {
+        "x0": 142.9009900990099,
+        "y0": 411.53465346534654,
+        "x1": 588.2673267326733,
+        "y1": 422.64356435643566
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-no-of-animals",
+      "label": "No. of Animals",
+      "type": "number",
+      "page": 0,
+      "bbox": {
+        "x0": 22.21782178217822,
+        "y0": 436.2772277227723,
+        "x1": 590.2871287128713,
+        "y1": 447.38613861386136
+      },
+      "options": [],
+      "required": true,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-any-other",
+      "label": "Any other",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 22.21782178217822,
+        "y0": 436.2772277227723,
+        "x1": 590.2871287128713,
+        "y1": 447.38613861386136
+      },
+      "options": [],
+      "required": false,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-if-yes-no-of-a-cs",
+      "label": "If yes, No. of A/cs.",
+      "type": "number",
+      "page": 0,
+      "bbox": {
+        "x0": 401.43564356435644,
+        "y0": 459.5049504950495,
+        "x1": 463.03960396039605,
+        "y1": 470.61386138613864
+      },
+      "options": [],
+      "required": false,
+      "section": "Applicant Details:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-name-of-nominee",
+      "label": "Name of Nominee",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 22.722772277227723,
+        "y0": 705.9207920792079,
+        "x1": 90.38613861386139,
+        "y1": 717.0297029702971
+      },
+      "options": [],
+      "required": true,
+      "section": "Nomination:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-relationship",
+      "label": "Relationship",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 92.4059405940594,
+        "y0": 705.9207920792079,
+        "x1": 175.72277227722773,
+        "y1": 717.0297029702971
+      },
+      "options": [],
+      "required": true,
+      "section": "Nomination:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-age",
+      "label": "Age",
+      "type": "number",
+      "page": 0,
+      "bbox": {
+        "x0": 177.23762376237624,
+        "y0": 705.9207920792079,
+        "x1": 237.83168316831683,
+        "y1": 717.0297029702971
+      },
+      "options": [],
+      "required": true,
+      "section": "Nomination:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-date-of-birth-in-case-of-minor",
+      "label": "Date of Birth in case of minor",
+      "type": "date",
+      "page": 0,
+      "bbox": {
+        "x0": 239.34653465346534,
+        "y0": 705.9207920792079,
+        "x1": 332.76237623762376,
+        "y1": 717.0297029702971
+      },
+      "options": [],
+      "required": false,
+      "section": "Nomination:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-person-authorised-in-case-to-receive-the",
+      "label": "Person authorised in case to receive the amount of deposit on behalf of the nominee in the event of my /minor(s) death.",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 334.2772277227723,
+        "y0": 705.9207920792079,
+        "x1": 584.7326732673267,
+        "y1": 717.0297029702971
+      },
+      "options": [],
+      "required": false,
+      "section": "Nomination:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-place-2",
+      "label": "Place:",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 27.54,
+        "y0": 716.76,
+        "x1": 183.6,
+        "y1": 740.5200000000001
+      },
+      "options": [],
+      "required": true,
+      "section": "Nomination:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-date-3",
+      "label": "Date:",
+      "type": "date",
+      "page": 0,
+      "bbox": {
+        "x0": 27.54,
+        "y0": 744.4799999999999,
+        "x1": 183.6,
+        "y1": 768.24
+      },
+      "options": [],
+      "required": true,
+      "section": "Nomination:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-signature-lti-of-applicant-2",
+      "label": "Signature / LTI of Applicant",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 379.44,
+        "y0": 744.4799999999999,
+        "x1": 532.4399999999999,
+        "y1": 772.1999999999999
+      },
+      "options": [],
+      "required": true,
+      "section": "Nomination:",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p1-place",
+      "label": "Place:",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 55.08,
+        "y0": 774.576,
+        "x1": 183.6,
+        "y1": 789.624
+      },
+      "options": [],
+      "required": true,
+      "section": "Declaration",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-signature-lti-of-applicant",
+      "label": "Signature / LTI of Applicant",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 379.44,
+        "y0": 772.1999999999999,
+        "x1": 532.4399999999999,
+        "y1": 792.0
+      },
+      "options": [],
+      "required": true,
+      "section": "Declaration",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p1-date-2",
+      "label": "Date:",
+      "type": "date",
+      "page": 0,
+      "bbox": {
+        "x0": 55.08,
+        "y0": 790.416,
+        "x1": 183.6,
+        "y1": 792.0
+      },
+      "options": [],
+      "required": true,
+      "section": "Declaration",
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    }
+  ]
+}

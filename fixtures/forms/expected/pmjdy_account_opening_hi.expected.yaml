@@ -1,0 +1,24 @@
+# Hand-labeled ground truth for the Hindi Jan Dhan account-opening form (a scan: no text layer).
+# `at` is a point, in PDF points from the top-left of the page, that lies inside the empty answer
+# area for that field. Read off a gridded render of the page by Siddhant's assistant on 2026-11-29.
+# `label` is what the form prints. `type` is the accepted semantic type(s).
+form: pmjdy_account_opening_hi.pdf
+fields:
+  - {label: "शाखा का नाम", type: [text], at: [288, 102]}
+  - {label: "गांव/शहर", type: [text], at: [288, 114]}
+  - {label: "उपजिला/ब्लाक का नाम", type: [text], at: [288, 126]}
+  - {label: "जिला", type: [text], at: [288, 138]}
+  - {label: "राज्य", type: [text], at: [288, 151]}
+  - {label: "एसएस कोड/वाड नं.", type: [text, number], at: [288, 163]}
+  - {label: "पूरा नाम", type: [name], at: [221, 217]}
+  - {label: "पिता का नाम/पति/पत्नी का नाम", type: [name], at: [288, 257]}
+  - {label: "पता", type: [address, text], at: [288, 275]}
+  - {label: "पिन कोड", type: [pin], at: [288, 287]}
+  - {label: "टेलीफोन एवं मोबाइल नं.", type: [mobile], at: [168, 310]}
+  - {label: "जन्मतिथि", type: [date], at: [365, 302]}
+  - {label: "आधार/ई.आई.डी.नं.", type: [aadhaar], at: [192, 325]}
+  - {label: "पैन नं.", type: [pan], at: [384, 325]}
+  - {label: "मनरेगा जॉब कार्ड सं.", type: [text, number], at: [288, 341]}
+  - {label: "पेशा/व्यवसाय", type: [text], at: [288, 366]}
+  - {label: "वार्षिक आय", type: [number, text], at: [288, 387]}
+  - {label: "आश्रितों की संख्या", type: [number], at: [288, 400]}

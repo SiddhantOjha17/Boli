@@ -1,0 +1,14 @@
+# Hand-labeled ground truth for the English Ujjwala KYC form (text layer present).
+# Points are in PDF points from the top-left, found from the printed labels (PyMuPDF search) and
+# a gridded render, on 2026-11-29. Each lies inside the row of single-character boxes for the field.
+form: ujjwala_kyc_v5_en.pdf
+fields:
+  - {label: "First Name", type: [name], at: [200, 152]}
+  - {label: "Middle Name", type: [name], at: [200, 163]}
+  - {label: "Last Name", type: [name], at: [200, 175]}
+  - {label: "Aadhaar", type: [aadhaar], at: [200, 186]}
+  - {label: "Mobile", type: [mobile], at: [200, 198]}
+  - {label: "Date of Birth", type: [date], at: [480, 196]}
+  - {label: "Pin Code", type: [pin], at: [450, 294]}
+  - {label: "E-mail ID", type: [email], at: [450, 305]}
+  - {label: "Bank Account Number", type: [account_number], at: [250, 510]}
