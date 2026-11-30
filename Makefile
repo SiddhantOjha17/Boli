@@ -24,7 +24,7 @@ test:
 	cd apps/api && uv run pytest
 	cd apps/web && pnpm test
 
-# The project rule is: no mocks, fakes or record/replay. See docs/IMPLEMENTATION_PLAN.md section 6.
+# The project rule is: no mocks, fakes or record/replay. Tests use real services and real files.
 no-mocks:
 	@scripts/check-no-mocks.sh
 

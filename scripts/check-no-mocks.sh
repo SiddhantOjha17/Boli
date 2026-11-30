@@ -10,7 +10,7 @@ hits=$(grep -rnE "$pattern" \
   --include='*.py' --include='*.ts' --include='*.tsx' 2>/dev/null || true)
 
 if [ -n "$hits" ]; then
-  echo "Mocking is not allowed in this repo (see docs/IMPLEMENTATION_PLAN.md section 6):"
+  echo "Mocking is not allowed in this repo (tests use real services and real files):"
   echo "$hits"
   exit 1
 fi

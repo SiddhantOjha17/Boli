@@ -11,7 +11,7 @@ from boli.forms.schema import FormSchema
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 
-# Thresholds were set after the first measured run (see docs/STATUS.md) and sit just under it, so
+# Thresholds were set after the first measured run on the real forms and sit just under it, so
 # a regression in the extractor, prompt, or geometry code fails here.
 THRESHOLDS = {
     "pmjdy_account_opening_hi": {"position": 0.75, "type": 0.70},

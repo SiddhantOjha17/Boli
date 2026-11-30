@@ -3,7 +3,7 @@
 # pyright: reportOptionalMemberAccess=false, reportReturnType=false, reportCallIssue=false
 """Photo straightening, tested on a real form rendered, then photographed *synthetically* with a
 known perspective, tilt, shadow and background. The warp is the ground truth: after correction the
-page must match the original again. (A real phone photo is still needed; see STATUS.md.)"""
+page must match the original again. (A real phone photo is still welcome as a further check.)"""
 
 from __future__ import annotations
 

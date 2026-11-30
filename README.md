@@ -6,10 +6,6 @@ you answer, it writes the form and reads it back so you can check it before you 
 You answer by typing or by dictating with the [Wispr Flow](https://wisprflow.ai) app. Boli itself
 does not record audio; it speaks its questions aloud (Sarvam text-to-speech).
 
-- Product plan: [docs/Know What You Sign hackathon plan.md](docs/Know%20What%20You%20Sign%20hackathon%20plan.md)
-- Implementation plan: [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)
-- Status: [docs/STATUS.md](docs/STATUS.md)
-
 ## Run it with Docker (one command)
 
 ```bash
@@ -46,12 +42,6 @@ photograph or upload your own copy.
 Add `?sound=0` to the address to turn off Boli's spoken questions (quiet places, or to save
 text-to-speech credits).
 
-## Branches
-
-- `main`: Boli, typed or Wispr-dictated answers.
-- `sarvam-stt`: the earlier version called SunKe, which recorded your voice in the browser and
-  transcribed it with Sarvam. Kept as it was.
-
 ## Everyday commands
 
 | Command | What it does |
@@ -61,8 +51,3 @@ text-to-speech credits).
 | `make test-live` | Tests against the real Sarvam and Claude APIs (costs money) |
 | `make test-e2e` | Browser tests against the real backend (no speech is generated) |
 | `cd apps/api && uv run python scripts/smoke.py` | Live smoke check of every external service |
-
-## Rules
-
-- No mocks, fakes or record/replay in tests. See section 6 of the implementation plan.
-- Secrets live only in `.env`, which is never committed.

@@ -3,7 +3,7 @@
 Usage (from apps/api):  uv run python scripts/smoke.py [sarvam|claude|all]
 
 Needs SARVAM_API_KEY and/or ANTHROPIC_API_KEY in the repo-root .env. Prints a table of what
-worked, the exact model strings used, and real latencies. Paste the table into docs/STATUS.md.
+worked, the exact model strings used, and real latencies.
 These are real network calls and cost a small amount of money.
 """
 

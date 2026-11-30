@@ -14,4 +14,3 @@ apps/api/tests
 apps/web/test-results
 apps/web/playwright-report
 fixtures/audio
-docs
