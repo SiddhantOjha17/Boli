@@ -250,11 +250,15 @@ class LanguageAgents:
         if cached is not None:
             return FieldBrief.model_validate_json(cached)
         options = [o.label for o in field.options]
+        position = next((i for i, f in enumerate(form.fields) if f.id == field.id), 0)
+        before = form.fields[position - 1].label if position > 0 else None
         prompt = (
             f"Language: {language.english_name} ({language.name}).\n"
             f"Form: {form.title} - {form.purpose}\n"
             f"Field label as printed on the form (form language '{form.language}'): {field.label}\n"
             f"Field type: {field.type.value}. Section: {field.section or '-'}.\n"
+            f"The field printed just before this one (for context; a label such as 'if yes, "
+            f"details' refers to it): {before or 'none (this is the first field)'}\n"
             f"Options on the form: {options or 'none'}.\n"
             "Write the brief for this field."
         )

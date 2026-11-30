@@ -10,6 +10,7 @@ Downloaded 2026-11-29. Expected schemas (hand-labeled) will live next to each fo
 | `pmjdy_account_opening_en.pdf` | English | Scanned image, nearly no text layer, 1 page | https://pmjdy.gov.in/files/Forms/account-opening/English.pdf | Same form in English: cross-language output test |
 | `ujjwala_kyc_v5_en.pdf` | English | Flat PDF with text layer, comb boxes (DD/MM/YYYY), 2 pages | https://PMUY.GOV.IN/documents/KYC.pdf | **Demo form B** (Tamil speaker, English form: name transliteration Tamil to English) |
 | `tn_tabcedco_loan_application_ta.pdf` | Tamil | Flat PDF, free-text blanks inside sentences; text layer is garbled | https://tabcedco.tn.gov.in/APPLICATION.pdf | State-language form; blanks-in-prose extraction test |
+| `pmsby_enrolment_en.pdf` | English | Flat PDF with text layer, 1 page, about 13 applicant fields | https://sbi.co.in/documents/14463/22726/consent+cum+declaration+PMSBY.pdf | **Short demo form** (accident insurance, Rs 12/20 a year): name, address, DOB, email, mobile, Aadhaar, disability, nominee, account number in boxes |
 | `voter_form6_telangana_en.pdf` | English | Flat PDF with text layer, 2 pages | https://ceotelangana.nic.in/Forms/Newforms_01_08_2022/Form-6_English.pdf | Dense multi-section form; central form (state-language versions exist) |
 
 ## Known gaps

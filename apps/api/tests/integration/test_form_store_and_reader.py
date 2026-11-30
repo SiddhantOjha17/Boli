@@ -26,6 +26,7 @@ SEED_PDFS = {
     "ujjwala_kyc_v5_en": "en",
     "tn_tabcedco_loan_application_ta": "ta",
     "voter_form6_telangana_en": "en",
+    "pmsby_enrolment_en": "en",
 }
 
 

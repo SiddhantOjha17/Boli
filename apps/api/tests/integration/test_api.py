@@ -63,7 +63,7 @@ def test_health_and_languages(client: TestClient) -> None:
 
 def test_library_lists_the_seeded_forms(client: TestClient) -> None:
     forms = client.get("/library").json()
-    assert len(forms) == 5
+    assert len(forms) == 6
     assert {f["language"] for f in forms} == {"hi", "en", "ta"}
     assert all(f["id"] and f["title"] and f["purpose"] for f in forms)
 

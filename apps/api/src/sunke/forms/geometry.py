@@ -63,8 +63,10 @@ def detect_regions(png: bytes) -> list[Region]:
     _, binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
 
     min_line = max(18, int(width * 0.02))
+    # Boxes for single characters are short (about 20 px tall), so vertical rules are accepted at
+    # a shorter length than horizontal ones.
     horizontal = _line_mask(binary, True, min_line)
-    vertical = _line_mask(binary, False, min_line)
+    vertical = _line_mask(binary, False, max(12, min_line // 2))
     # Thicken so small gaps in scanned rules do not leak one cell into its neighbours.
     grid = cv2.dilate(cv2.bitwise_or(horizontal, vertical), np.ones((3, 3), np.uint8))
 

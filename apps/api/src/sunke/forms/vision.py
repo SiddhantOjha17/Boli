@@ -30,6 +30,7 @@ from sunke.forms.pdfio import (
     render_page,
     text_lines,
 )
+from sunke.forms.placement import clear_of_text
 from sunke.forms.schema import BBox, FormField, FormSchema, Option, PageInfo, slugify
 
 NORMALIZED_SCALE = 1000.0
@@ -118,6 +119,7 @@ class PageResult:
     extracted: ExtractedPage
     regions: tuple[Region, ...]
     scale: float  # PDF points per image pixel
+    lines: tuple[TextLine, ...] = ()  # the page's printed text, when it has a text layer
 
 
 def _hint_text(lines: list[TextLine], width: float, height: float) -> str:
@@ -157,7 +159,9 @@ async def extract_page(llm: LLM, model: str, doc: pymupdf.Document, index: int) 
         max_tokens=16_000,
         screen_for_sensitive=False,  # a blank form: its printed numbers are public
     )
-    return PageResult(index, result, tuple(regions), rendered.width_pt / rendered.width_px)
+    return PageResult(
+        index, result, tuple(regions), rendered.width_pt / rendered.width_px, tuple(lines)
+    )
 
 
 def _union(regions: list[Region], scale: float) -> BBox | None:
@@ -203,6 +207,8 @@ def assemble(
         for field in page.extracted.fields:
             chosen = pick(field.region_ids)
             bbox = _union(chosen, page.scale) or _fallback_bbox(field.fallback_box, width, height)
+            if bbox is not None and page.lines and not any(r.kind == "comb" for r in chosen):
+                bbox = clear_of_text(bbox, page.lines)
             options = tuple(
                 Option(
                     label=o.label,
@@ -242,7 +248,9 @@ def assemble(
                     ),
                 )
             )
-        collected.extend(f for _, _, f in sorted(built, key=lambda t: (t[0], t[1])))
+        # Keep the model's own order: it follows the form's numbering and reading order, which
+        # page position alone gets wrong on two-column forms.
+        collected.extend(f for _, _, f in built)
 
     return FormSchema(
         id=doc_id,

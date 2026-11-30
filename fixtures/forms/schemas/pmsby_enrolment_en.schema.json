@@ -1,0 +1,355 @@
+{
+  "id": "a88f46fbcca9c771",
+  "title": "Consent-cum-Declaration Form (Pradhan Mantri Suraksha Bima Yojana)",
+  "purpose": "Consent to join the Pradhan Mantri Suraksha Bima Yojana insurance scheme and authorise auto-debit of the premium from a savings bank account.",
+  "language": "en",
+  "source": "vision",
+  "pages": [
+    {
+      "width": 595.3200073242188,
+      "height": 841.9199829101562
+    }
+  ],
+  "fields": [
+    {
+      "id": "p1-agency-bc-code",
+      "label": "Agency / BC Code",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 184.66193193826084,
+        "y0": 175.536196929684,
+        "x1": 297.92840763294987,
+        "y1": 187.3459716466658
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-savings-bank-account-no",
+      "label": "Savings Bank Account No.",
+      "type": "account_number",
+      "page": 0,
+      "bbox": {
+        "x0": 235.65868639795494,
+        "y0": 202.37659401373352,
+        "x1": 499.23138576332144,
+        "y1": 210.42871313894838
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": 16,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-1-name-in-full",
+      "label": "1. Name in Full",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 112.69312286376953,
+        "y0": 235.65868639795494,
+        "x1": 306.5173346998457,
+        "y1": 252.83654053174666
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-5-mobile-contact-number",
+      "label": "5. Mobile /Contact Number",
+      "type": "mobile",
+      "page": 0,
+      "bbox": {
+        "x0": 397.77468478561417,
+        "y0": 231.364222864507,
+        "x1": 485.8111872212967,
+        "y1": 243.17399758148883
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-2-address",
+      "label": "2. Address",
+      "type": "address",
+      "page": 0,
+      "bbox": {
+        "x0": 68.71141653516682,
+        "y0": 259.27823583191855,
+        "x1": 276.45608996571025,
+        "y1": 289.339480566054
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": true,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-6-aadhar-no-if-available",
+      "label": "6. Aadhar No, if available",
+      "type": "aadhaar",
+      "page": 0,
+      "bbox": {
+        "x0": 394.01702919384724,
+        "y0": 259.27823583191855,
+        "x1": 503.52584929676937,
+        "y1": 271.08801054890034
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-3-date-of-birth-as-per-kyc-document-dd-m",
+      "label": "3. Date of Birth ( As per KYC document) (dd/mm/yyyy)",
+      "type": "date",
+      "page": 0,
+      "bbox": {
+        "x0": 45.62867504288422,
+        "y0": 311.5383605957031,
+        "x1": 306.5173346998457,
+        "y1": 327.45284442540435
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-7-whether-suffering-from-any-disability",
+      "label": "7. Whether suffering from any disability",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 436.4248565866455,
+        "y0": 296.3179838079069,
+        "x1": 523.924551080647,
+        "y1": 308.1277585248887
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-if-yes-details-thereof",
+      "label": "If yes, details thereof",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 393.5065248413086,
+        "y0": 312.35231365966797,
+        "x1": 535.788006591797,
+        "y1": 322.45535345458984
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-4-email-id",
+      "label": "4. Email ID",
+      "type": "email",
+      "page": 0,
+      "bbox": {
+        "x0": 98.23585332762131,
+        "y0": 324.7688047169994,
+        "x1": 262.4990834820045,
+        "y1": 336.5785794339812
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-8-name-address-of-the-nominee-if-any-and",
+      "label": "8. Name & Address of the Nominee, if any, and Relationship with him / her",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 308.1277585248887,
+        "y0": 329.0632682504473,
+        "x1": 569.0164181818502,
+        "y1": 346.2411223842391
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": true,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-9-name-address-of-guardian-if-nominee-is",
+      "label": "9. Name & Address of Guardian, if nominee is minor",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 373.02313232421875,
+        "y0": 347.85154620928205,
+        "x1": 569.0164181818502,
+        "y1": 355.9036653344969
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": true,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-date",
+      "label": "Date:",
+      "type": "date",
+      "page": 0,
+      "bbox": {
+        "x0": 61.73291329331394,
+        "y0": 600.6880867410287,
+        "x1": 116.48732334477499,
+        "y1": 612.4978614580104
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-signature-of-the-account-holder",
+      "label": "Signature of the Account Holder",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 432.797645324707,
+        "y0": 623.0207873535156,
+        "x1": 535.788006591797,
+        "y1": 641.5430269775391
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p1-signature-verified-bank-branch-official",
+      "label": "Signature verified (Bank Branch Official)",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 121.93312072753906,
+        "y0": 658.1265365008946,
+        "x1": 533.5870940309048,
+        "y1": 669.9363112178764
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "signature",
+      "acro_name": null
+    },
+    {
+      "id": "p1-customer-cif",
+      "label": "Customer CIF:",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 129.7797615966797,
+        "y0": 776.2502242431641,
+        "x1": 297.6600036621094,
+        "y1": 788.8790239868165
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "office_use",
+      "acro_name": null
+    },
+    {
+      "id": "p1-seal-signature-of-authorised-bank-offici",
+      "label": "Seal & Signature of Authorised Bank Official",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 375.0516046142578,
+        "y0": 787.1951840209962,
+        "x1": 535.788006591797,
+        "y1": 804.0335836791992
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "office_use",
+      "acro_name": null
+    }
+  ]
+}

@@ -14,7 +14,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field, model_validator
 
-NARRATION_VERSION = 2  # bump to regenerate every cached line after changing the prompts
+NARRATION_VERSION = 3  # bump to regenerate every cached line after changing the prompts
 
 
 class FieldBrief(BaseModel):
