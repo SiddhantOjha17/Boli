@@ -43,7 +43,8 @@ class LayoutField(BaseModel):
     page: int
     boxes: tuple[LayoutBox, ...]
     status: Status
-    answer: str | None = None  # what the person said, for the "so far" list
+    answer: str | None = None  # what the person wrote, for the "so far" list
+    comb: int | None = None  # number of single-character boxes, if the box is a row of them
 
 
 class Layout(BaseModel):
@@ -96,6 +97,7 @@ def build_layout(session: Session, briefs: Mapping[str, FieldBrief]) -> Layout:
                 boxes=tuple(normalise(b, page.width, page.height) for b in boxes),
                 status=status,
                 answer=answer.heard if answer else None,
+                comb=field.comb,
             )
         )
     return Layout(

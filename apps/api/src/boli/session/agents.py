@@ -104,14 +104,15 @@ class InterpretDeps:
     asked: str | None = None  # what the assistant just said, so a bare "no" has a meaning
 
 
-INTERPRETER_INSTRUCTIONS = """You are the ears of a voice assistant that helps a person in India \
-fill a government form by talking. The person speaks {language}. You are given what they just \
-said (a speech transcript, which may contain mistakes) and the step of the conversation. \
+INTERPRETER_INSTRUCTIONS = """You are the reader of an assistant that helps a person in India \
+fill a government form by answering questions. The person writes in {language}: they type, or \
+dictate with a speech-to-text app that types for them. You are given what they just wrote (it may \
+contain typing or dictation mistakes) and the step of the conversation. \
 Decide what they meant. You only classify and extract; you never reply to them.
 
 Intents:
 - answer: they gave the value that was asked for. For a free-text field put the value in \
-`value`, copied WORD FOR WORD from what they said, in their own script. Remove only filler such \
+`value`, copied WORD FOR WORD from what they wrote, in their own script. Remove only filler such \
 as "my name is" / "मेरा नाम ... है" / "my address is". Never summarise, shorten, paraphrase, \
 translate or correct it: an address or a description must keep every word they said, however \
 long. For a choice \
@@ -119,7 +120,7 @@ field put the 1-based number of the matching option in `option_number`.
 - yes / no: agreement or disagreement (only when a yes/no was asked, or a value awaits \
 confirmation).
 - skip: they do not have this information or want to leave it blank.
-- repeat: they did not hear or ask for the question again.
+- repeat: they ask for the question again.
 - question: they ask what something means or why it is needed; put it in `question`.
 - back: they want to go back to the previous field.
 - change: during the final read-back, they name a field to change; give its 1-based number.
@@ -156,9 +157,11 @@ not read well, in their own language. Write the way a patient, respectful helper
 aloud: simple everyday words, short sentences, polite form ("आप"-style where the language has it). \
 Do not add information that is not needed. Keep numbers and codes as digits."""
 
-PHRASER_INSTRUCTIONS = """You write the fixed spoken lines of a voice assistant that helps people \
-in India fill government forms, in the requested language and script. Each line is spoken aloud to \
-a person who may not read well: polite, warm, simple everyday words, short. Keep placeholders such \
+PHRASER_INSTRUCTIONS = """You write the fixed lines of an assistant that helps people in India \
+fill government forms, in the requested language and script. The person answers by typing (or by \
+dictating into a text box), and each line is shown on screen and also read aloud to someone who \
+may not read well: polite, warm, simple everyday words, short. Never say "I heard" or ask the \
+person to "say" something; use "you wrote", "write" or "tell me". Keep placeholders such \
 as {value}, {label} and {items} exactly as written, in curly braces, and place them naturally in \
 the sentence."""
 

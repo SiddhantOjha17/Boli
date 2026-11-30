@@ -249,6 +249,30 @@ function Overlay({
     );
   }
 
+  if (status === "answered" && field.comb && field.answer) {
+    // A row of single-character boxes: one character in each cell, not a string crammed into the
+    // first few.
+    const characters = Array.from(field.answer.replace(/\s+/g, "")).slice(0, field.comb);
+    return (
+      <div
+        role="img"
+        aria-label={`${field.title}: ${field.answer}`}
+        data-testid="answered-field"
+        data-field={field.id}
+        style={{
+          ...place,
+          fontSize: `${answerFontSize(box, pageWidth, pageHeight)}cqw`,
+          gridTemplateColumns: `repeat(${field.comb}, 1fr)`,
+        }}
+        className={`${base} grid items-center text-center font-serif leading-none text-stamp`}
+      >
+        {characters.map((character, i) => (
+          <span key={i}>{character}</span>
+        ))}
+      </div>
+    );
+  }
+
   if (status === "answered") {
     return (
       <div

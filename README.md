@@ -28,6 +28,10 @@ make check                  # lint, typecheck, unit + integration tests, no-mock
 3. Read what Wispr typed, fix it if needed, then press **Enter** (or the Send button). Shift+Enter
    starts a new line. Nothing is sent until you press Enter.
 
+If the form you need is not in Boli's list, say its name ("Atal Pension Yojana registration form"):
+Boli looks for the official PDF online, reads it, and asks you its questions. You can also
+photograph or upload your own copy.
+
 Add `?sound=0` to the address to turn off Boli's spoken questions (quiet places, or to save
 text-to-speech credits).
 

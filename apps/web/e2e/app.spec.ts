@@ -80,6 +80,21 @@ test("typed conversation: Hindi, Jan Dhan form, read-back, correction, finished 
     .toBe(true);
 });
 
+test("a form that is not in Boli's list is found online, then filled", async ({ page }) => {
+  await openLanguage(page, "en");
+  await dictate(page, "I want to join the Atal Pension Yojana, I need the registration form");
+  // while it searches, the person is told what is happening
+  await expect(page.getByTestId("looking")).toBeVisible();
+  await expect(page.getByTestId("current-field")).toBeVisible({ timeout: 180_000 });
+  await expect(page.getByTestId("form-title")).not.toBeEmpty();
+  const firstPage = page.getByRole("img", { name: /Page 1 of the form/ });
+  await expect
+    .poll(() =>
+      firstPage.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 600),
+    )
+    .toBe(true);
+});
+
 test.describe("the answer box", () => {
   test("Enter sends, Shift+Enter starts a new line, and an empty box sends nothing", async ({
     page,

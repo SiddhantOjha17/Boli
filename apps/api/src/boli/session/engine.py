@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from typing import Protocol
+from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -27,8 +28,9 @@ from boli.adapters.tts.base import TextToSpeech
 from boli.config.languages import Language, LanguageRegistry
 from boli.forms.field_types import FieldType
 from boli.forms.ingest import to_pdf
-from boli.forms.pdfio import content_hash
-from boli.forms.reader import FormReader
+from boli.forms.lookup import MIN_FIELDS, FormFinder
+from boli.forms.pdfio import PdfError, content_hash
+from boli.forms.reader import FormReader, VisionUnavailableError
 from boli.forms.routing import RouteDecision, route_form
 from boli.forms.schema import FormField, FormSchema
 from boli.forms.store import FormStore
@@ -112,6 +114,7 @@ class Services:
     registry: LanguageRegistry
     routing_model: str
     tts: TextToSpeech | None = None
+    finder: FormFinder | None = None  # looks a form up online when the library has none
     today: Callable[[], date] = date.today
 
 
@@ -183,17 +186,42 @@ class ConversationEngine:
     async def route_need(self, session_id: str, utterance: str, *, speak: bool = True) -> Reply:
         """The person said what they need ('I need a loan'): find the form, or ask one question."""
         async with self._lock(session_id), speaking(speak):
-            session = self._s.store.get(session_id)
-            language = self._language(session)
-            library = await self._s.forms.library()
-            decision = await self._route(utterance, language, library)
-            if decision is None:
-                phrases = await self._s.agents.phrases(language)
-                return await self._reply(session, [phrases.not_understood])
-            if decision.form_id is None:
+            return await self._find_form(self._s.store.get(session_id), utterance)
+
+    async def _find_form(self, session: Session, need: str) -> Reply:
+        """Match the need to a library form; failing that, look for the official form online."""
+        language = self._language(session)
+        library = await self._s.forms.library()
+        decision = await self._route(need, language, library)
+        if decision is None:
+            phrases = await self._s.agents.phrases(language)
+            return await self._reply(session, [phrases.not_understood])
+        if decision.form_id is None:
+            if decision.action != "search_online" or self._s.finder is None:
                 return await self._reply(session, [decision.spoken_reply])
-            form = next(f for f in library if f.id == decision.form_id)
-            return await self._begin_form(session, form, None, [decision.spoken_reply])
+            return await self._look_online(session, need, language)
+        form = next(f for f in library if f.id == decision.form_id)
+        return await self._begin_form(session, form, None, [decision.spoken_reply])
+
+    async def _look_online(self, session: Session, need: str, language: Language) -> Reply:
+        """Nothing in the library fits: find the official form on the web, read it, and start."""
+        assert self._s.finder is not None
+        phrases = await self._s.agents.phrases(language)
+        try:
+            async for found in self._s.finder.candidates(need, language):
+                try:
+                    form = await self._s.reader.read(found.pdf)
+                except (PdfError, VisionUnavailableError) as exc:
+                    log.info("online candidate unreadable: %s", type(exc).__name__)
+                    continue
+                if len(form.fillable_fields()) < MIN_FIELDS:
+                    log.info("online candidate has no form fields: %s", form.title)
+                    continue
+                log.info("form found online and read: %s", urlsplit(found.url).hostname)
+                return await self._begin_form(session, form, found.pdf, [found.spoken_reply])
+        except (ProviderError, SensitiveDataError) as exc:
+            log.warning("online form lookup failed: %s", type(exc).__name__)
+        return await self._reply(session, [phrases.form_lookup_failed])
 
     async def choose_form(self, session_id: str, form_id: str, *, speak: bool = True) -> Reply:
         async with self._lock(session_id), speaking(speak):
@@ -376,14 +404,7 @@ class ConversationEngine:
             return await self._reply(session, [phrases.not_understood])
 
         if session.phase is Phase.CHOOSING_FORM:
-            library = await self._s.forms.library()
-            decision = await self._route(utterance, language, library)
-            if decision is None:
-                return await self._reply(session, [phrases.not_understood])
-            if decision.form_id is None:
-                return await self._reply(session, [decision.spoken_reply])
-            form = next(f for f in library if f.id == decision.form_id)
-            return await self._begin_form(session, form, None, [decision.spoken_reply])
+            return await self._find_form(session, utterance)
 
         if session.phase in (Phase.COLLECTING, Phase.CORRECTING):
             reply = await self._answering(session, utterance, phrases)

@@ -222,6 +222,17 @@
             "title": "Boxes",
             "type": "array"
           },
+          "comb": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comb"
+          },
           "id": {
             "title": "Id",
             "type": "string"

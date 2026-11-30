@@ -75,3 +75,11 @@ def test_a_correction_marks_the_corrected_field_current() -> None:
     target = FORM.fillable_fields()[4]
     s = flow.begin_correction(s, target.id)
     assert statuses(s)[target.id] == "current"
+
+
+def test_a_row_of_character_boxes_says_how_many_cells_it_has() -> None:
+    layout = build_layout(started(), BRIEFS)
+    by_id = {f.id: f for f in layout.fields}
+    for field in FORM.fillable_fields():
+        assert by_id[field.id].comb == field.comb
+    assert any(f.comb for f in layout.fields)  # the PMSBY account number is boxed

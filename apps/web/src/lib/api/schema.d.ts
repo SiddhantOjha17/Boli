@@ -306,6 +306,8 @@ export interface components {
             answer?: string | null;
             /** Boxes */
             boxes: components["schemas"]["LayoutBox"][];
+            /** Comb */
+            comb?: number | null;
             /** Id */
             id: string;
             /** Page */

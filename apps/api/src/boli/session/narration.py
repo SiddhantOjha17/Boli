@@ -14,7 +14,8 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field, model_validator
 
-NARRATION_VERSION = 3  # bump to regenerate every cached line after changing the prompts
+NARRATION_VERSION = 3  # bump to regenerate every cached field question after changing prompts
+PHRASES_VERSION = 4  # the same, for the fixed lines (greeting, confirmations, errors)
 
 
 class FieldBrief(BaseModel):
@@ -54,33 +55,37 @@ class Phrases(BaseModel):
     """Fixed lines for one language. Each is a complete, polite spoken sentence."""
 
     confirm_value: str = Field(
-        description=("Repeat back what was heard and ask if it is right. Must contain {value}")
+        description=(
+            "Repeat back what the person wrote and ask if it is right, for example 'You wrote "
+            "{value}. Is that correct?'. Must contain {value}. They typed or dictated it into a "
+            "text box, so never say 'I heard'"
+        )
     )
     greeting: str = Field(
         description=(
-            "Greet the person and ask what they need help with today; they can say it or "
+            "Greet the person and ask what they need help with today; they can write it, or "
             "show the form they were given"
         )
     )
-    not_understood: str = Field(description=("Sorry, I did not understand; please say it again"))
+    not_understood: str = Field(description=("Sorry, I did not understand; please write it again"))
     invalid_wrong_length: str = Field(
         description=(
-            "That has the wrong number of digits; please check the document and say it again"
+            "That has the wrong number of digits; please check the document and write it again"
         )
     )
     invalid_not_digits: str = Field(
-        description=("That has something that is not a digit; please say the digits only")
+        description=("That has something that is not a digit; please write the digits only")
     )
     invalid_bad_checksum: str = Field(
         description=(
-            "That number does not look right; please check the card and say it again slowly"
+            "That number does not look right; please check the card and write it again carefully"
         )
     )
     invalid_bad_format: str = Field(
-        description=("That is not in the right form; please say it again")
+        description=("That is not in the right form; please write it again")
     )
     invalid_date: str = Field(
-        description=("I could not catch the date; please say day, month and year")
+        description=("I could not read the date; please write day, month and year")
     )
     ask_which_field: str = Field(description=("Which one do you want to change?"))
     options_intro: str = Field(description=("Introduces a list of choices, e.g. 'Choose one:'"))
@@ -89,12 +94,12 @@ class Phrases(BaseModel):
     )
     skip_ack: str = Field(description=("Okay, we will leave this blank"))
     readback_intro: str = Field(
-        description=("Now I will read back everything you told me, so you can check it")
+        description=("Now I will read back everything you entered, so you can check it")
     )
     readback_item: str = Field(description=("One item read back; must contain {label} and {value}"))
     readback_blank: str = Field(description=("One item left blank; must contain {label}"))
     readback_ask: str = Field(
-        description=("Is everything correct? Say yes, or tell me which one to change")
+        description=("Is everything correct? Reply yes, or tell me which one to change")
     )
     skipped_notice: str = Field(
         description=(
@@ -111,6 +116,12 @@ class Phrases(BaseModel):
         description=(
             "Your form is ready; print it, check it, and sign it yourself. Say that "
             "all details have been deleted"
+        )
+    )
+    form_lookup_failed: str = Field(
+        description=(
+            "Sorry, I could not find that form online. Ask the person to photograph the form "
+            "or upload the file, or to tell you the name of a different form"
         )
     )
     yes_word: str = Field(description=("the word yes"))
@@ -176,4 +187,4 @@ def brief_key(form_id: str, field_id: str, language_id: str) -> str:
 
 
 def phrases_key(language_id: str) -> str:
-    return f"v{NARRATION_VERSION}:phrases:{language_id}"
+    return f"v{PHRASES_VERSION}:phrases:{language_id}"

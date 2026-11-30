@@ -10,6 +10,7 @@ from collections.abc import AsyncIterator
 import pytest
 
 from boli.adapters.llm.claude import ClaudeLLM
+from boli.adapters.search.claude import ClaudeWebSearch
 from boli.adapters.text.sarvam import SarvamText
 from boli.adapters.tts.sarvam import SarvamTTS
 from boli.config.settings import MissingSettingError, Settings, get_settings
@@ -50,6 +51,8 @@ import httpx2  # noqa: E402
 from boli.adapters.text.sarvam import SarvamText as _SarvamText  # noqa: E402
 from boli.config.languages import get_registry  # noqa: E402
 from boli.config.settings import REPO_ROOT  # noqa: E402
+from boli.forms.fetch import PdfFetcher  # noqa: E402
+from boli.forms.lookup import FormFinder  # noqa: E402
 from boli.forms.reader import FormReader  # noqa: E402
 from boli.forms.store import FormStore, load_schema_files  # noqa: E402
 from boli.privacy import Redactor  # noqa: E402
@@ -110,6 +113,12 @@ async def stack(wire: WireRecorder) -> AsyncIterator[tuple[ConversationEngine, S
         registry=get_registry(),
         routing_model=settings.claude_voice_model,
         tts=tts,
+        finder=FormFinder(
+            ClaudeWebSearch(anthropic_key, settings.claude_voice_model),
+            claude,
+            settings.claude_voice_model,
+            PdfFetcher(),
+        ),
     )
     yield ConversationEngine(services), services
     await http.aclose()

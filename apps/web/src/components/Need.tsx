@@ -6,7 +6,10 @@ import { AnswerBox } from "./AnswerBox";
 import { CameraIcon, SpeakerIcon, UploadIcon } from "./Icons";
 import { Wordmark } from "./Wordmark";
 
-/** Second screen: which form do you need? Say it, or bring your own. */
+/**
+ * Second screen: which form do you need? Name it and Boli finds it (in its own list, or on the
+ * internet), or bring the form you were given.
+ */
 export function Need({
   reply,
   busy,
@@ -57,8 +60,23 @@ export function Need({
           onSend={onText}
           busy={busy}
           focusKey={reply}
-          placeholder="For example: a form for crop insurance"
+          placeholder="For example: the form to join Atal Pension Yojana"
         />
+        {busy ? (
+          <p
+            role="status"
+            data-testid="looking"
+            className="border-l-[3px] border-vermilion bg-sheet px-4 py-3 text-ink"
+          >
+            Looking for your form and reading it. If it is not in Boli&apos;s list, Boli searches
+            for the official copy online. This can take up to a minute.
+          </p>
+        ) : (
+          <p className="text-sm text-ink-2">
+            Name the form or the scheme. Boli finds the official form, even if it has not seen it
+            before, and then asks you its questions one by one.
+          </p>
+        )}
       </section>
 
       <aside className="flex flex-col gap-8 border-t border-rule pt-8">

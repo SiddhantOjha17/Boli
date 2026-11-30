@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 from boli.adapters.llm.base import LLM, TextPart
@@ -10,19 +12,25 @@ from boli.forms.schema import FormSchema
 
 
 class RouteDecision(BaseModel):
+    action: Literal["choose", "ask", "search_online"] = Field(
+        description="choose: one library form fits. ask: the request is too vague to tell, so "
+        "ask ONE short question. search_online: the person clearly asked for a specific form, "
+        "scheme or service and no library form fits; the app will then look for the official "
+        "form on the internet."
+    )
     form_id: str | None = Field(
-        default=None,
-        description="The id of the best matching form, or null if none fits or it is unclear",
+        default=None, description="The id of the chosen library form; null unless action is choose"
     )
     spoken_reply: str = Field(
-        description="What to say to the person, in their language: if a form was chosen, one "
-        "short sentence saying what form it is and why (mention a prerequisite if there is "
-        "one, e.g. a bank account is needed before a loan); if not chosen, ONE short question "
-        "that would let you choose, or a plain statement that this library cannot help."
+        description="What to say to the person, in their language: for choose, one short sentence "
+        "saying what form it is and why (mention a prerequisite if there is one, e.g. a bank "
+        "account is needed before a loan); for ask, ONE short question that would let you "
+        "choose; for search_online, one short line saying you will look for it."
     )
-    needs_clarification: bool = Field(
-        description="True if form_id is null because you need one more answer from the person"
-    )
+
+    @property
+    def needs_clarification(self) -> bool:
+        return self.action == "ask"
 
 
 SYSTEM_PROMPT = """You help people in India find the government form they need. You are given a \
@@ -31,12 +39,14 @@ library of forms and what the person said (already transcribed, in their languag
 Choose the single best form from the library. Rules:
 - Only choose a form whose purpose genuinely fits what the person asked for. A poor match is \
 worse than none: it wastes their time and may mislead them.
-- If the request could fit more than one form, or is too vague, do not choose: ask ONE short \
-question that separates the options.
+- If the request could fit more than one form, or is too vague to name any form or service, use \
+action ask: ONE short question that separates the options.
 - Purpose decides first. Never choose a form of a different purpose because it happens to be \
 in the person's language. Only when the SAME form exists in several languages, choose the \
 copy printed in the person's own language (see language= on each form).
-- If nothing in the library helps, say so plainly and kindly, and do not pick a form.
+- If the person clearly names a specific form, scheme or service (for example "Atal Pension \
+Yojana", "driving licence", "crop insurance") and nothing in the library fits it, use action \
+search_online, not ask: do not question someone who has already told you what they need.
 - Some needs have a prerequisite (for example a loan or a government benefit often needs a bank \
 account first). If the best available form is the prerequisite, choose it and say why.
 - Write spoken_reply in the person's own language and script, simple words, one or two short \
@@ -73,7 +83,5 @@ async def route_form(
     )
     valid = {f.id for f in library}
     if result.form_id is not None and result.form_id not in valid:
-        return RouteDecision(
-            form_id=None, spoken_reply=result.spoken_reply, needs_clarification=True
-        )
+        return RouteDecision(action="search_online", spoken_reply=result.spoken_reply)
     return result
