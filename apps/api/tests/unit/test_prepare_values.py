@@ -2,11 +2,11 @@
 
 import pytest
 
-from sunke.adapters.text.sarvam import SarvamText
-from sunke.config.languages import Language, get_registry
-from sunke.forms.field_types import FieldType
-from sunke.forms.schema import BBox, FormField
-from sunke.pdf.prepare import PreparedFill, format_date, prepare_fill
+from boli.adapters.text.sarvam import SarvamText
+from boli.config.languages import Language, get_registry
+from boli.forms.field_types import FieldType
+from boli.forms.schema import BBox, FormField
+from boli.pdf.prepare import PreparedFill, format_date, prepare_fill
 
 REG = get_registry()
 HI, EN = REG.get("hi"), REG.get("en")
@@ -84,7 +84,7 @@ async def test_latin_names_in_boxes_are_written_in_capitals() -> None:
 
 
 async def test_a_real_conversion_is_attempted_when_languages_differ() -> None:
-    from sunke.adapters.errors import ProviderError
+    from boli.adapters.errors import ProviderError
 
     with pytest.raises(ProviderError):  # the offline service is unreachable
         await prep(FieldType.NAME, "राम कुमार", user=HI, form=EN)

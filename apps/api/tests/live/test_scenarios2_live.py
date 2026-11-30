@@ -12,14 +12,14 @@ import numpy as np
 import pymupdf
 import pytest
 
-from sunke.config.languages import get_registry
-from sunke.forms.field_types import FieldType
-from sunke.forms.pdfio import PdfError, content_hash
-from sunke.forms.schema import FormSchema
-from sunke.session import flow
-from sunke.session.engine import ConversationEngine, Services
-from sunke.session.state import Phase
-from sunke.text import detect_script
+from boli.config.languages import get_registry
+from boli.forms.field_types import FieldType
+from boli.forms.pdfio import PdfError, content_hash
+from boli.forms.schema import FormSchema
+from boli.session import flow
+from boli.session.engine import ConversationEngine, Services
+from boli.session.state import Phase
+from boli.text import detect_script
 from tests.helpers import make_wav
 from tests.live.scenarios import (
     AADHAAR,

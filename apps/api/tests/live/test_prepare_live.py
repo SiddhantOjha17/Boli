@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from sunke.adapters.text.sarvam import SarvamText
-from sunke.config.languages import get_registry
-from sunke.forms.field_types import FieldType
-from sunke.forms.schema import BBox, FormField
-from sunke.pdf.prepare import prepare_fill
-from sunke.text import detect_script, normalize
+from boli.adapters.text.sarvam import SarvamText
+from boli.config.languages import get_registry
+from boli.forms.field_types import FieldType
+from boli.forms.schema import BBox, FormField
+from boli.pdf.prepare import prepare_fill
+from boli.text import detect_script, normalize
 
 REG = get_registry()
 

@@ -2,11 +2,11 @@ from datetime import date
 
 import pytest
 
-from sunke.forms.field_types import FieldType
-from sunke.forms.schema import BBox, FormField
-from sunke.session.capture import capture, is_code_field, speakable
-from sunke.validators.identifiers import verhoeff_check_digit
-from sunke.validators.result import Reason
+from boli.forms.field_types import FieldType
+from boli.forms.schema import BBox, FormField
+from boli.session.capture import capture, is_code_field, speakable
+from boli.validators.identifiers import verhoeff_check_digit
+from boli.validators.result import Reason
 
 TODAY = date(2026, 11, 29)
 AADHAAR = "23456789012" + verhoeff_check_digit("23456789012")

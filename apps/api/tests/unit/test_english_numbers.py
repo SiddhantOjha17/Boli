@@ -1,7 +1,7 @@
 import pytest
 
-from sunke.validators.dates import parse_spoken_date
-from sunke.validators.english_numbers import words_to_digits
+from boli.validators.dates import parse_spoken_date
+from boli.validators.english_numbers import words_to_digits
 
 
 @pytest.mark.parametrize(

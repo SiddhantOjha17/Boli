@@ -12,13 +12,13 @@ from __future__ import annotations
 import asyncio
 import sys
 
-from sunke.adapters.stt.sarvam import SarvamSTT
-from sunke.adapters.stt.wispr import WisprSTT
-from sunke.adapters.tts.sarvam import SarvamTTS
-from sunke.config.languages import get_registry
-from sunke.config.settings import get_settings
-from sunke.evaluation.answers import load_answers
-from sunke.evaluation.matrix import render_markdown, run_matrix
+from boli.adapters.stt.sarvam import SarvamSTT
+from boli.adapters.stt.wispr import WisprSTT
+from boli.adapters.tts.sarvam import SarvamTTS
+from boli.config.languages import get_registry
+from boli.config.settings import get_settings
+from boli.evaluation.answers import load_answers
+from boli.evaluation.matrix import render_markdown, run_matrix
 
 
 async def main(provider: str, details: bool) -> None:

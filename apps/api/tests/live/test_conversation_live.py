@@ -14,13 +14,13 @@ import numpy as np
 import pymupdf
 import pytest
 
-from sunke.config.settings import REPO_ROOT
-from sunke.forms.pdfio import content_hash
-from sunke.session import flow
-from sunke.session.engine import ConversationEngine, Reply, Services
-from sunke.session.state import Phase
-from sunke.session.store import UnknownSessionError
-from sunke.validators.identifiers import verhoeff_check_digit
+from boli.config.settings import REPO_ROOT
+from boli.forms.pdfio import content_hash
+from boli.session import flow
+from boli.session.engine import ConversationEngine, Reply, Services
+from boli.session.state import Phase
+from boli.session.store import UnknownSessionError
+from boli.validators.identifiers import verhoeff_check_digit
 from tests.live.conftest import WireRecorder
 
 FORMS = REPO_ROOT / "fixtures" / "forms"

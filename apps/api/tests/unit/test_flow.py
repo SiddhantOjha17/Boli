@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import pytest
 
-from sunke.config.settings import REPO_ROOT
-from sunke.forms.field_types import FieldType
-from sunke.forms.schema import FormField, FormSchema
-from sunke.session import flow
-from sunke.session.state import Phase, Session
+from boli.config.settings import REPO_ROOT
+from boli.forms.field_types import FieldType
+from boli.forms.schema import FormField, FormSchema
+from boli.session import flow
+from boli.session.state import Phase, Session
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 

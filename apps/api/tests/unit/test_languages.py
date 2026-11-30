@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from sunke.config.languages import (
+from boli.config.languages import (
     LanguageRegistry,
     UnknownLanguageError,
     get_registry,

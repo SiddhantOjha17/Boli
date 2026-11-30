@@ -12,9 +12,9 @@ import statistics
 import time
 from pathlib import Path
 
-from sunke.api.wiring import FORMS_DIR, build_engine, build_services
-from sunke.forms.pdfio import content_hash
-from sunke.session.engine import Services
+from boli.api.wiring import FORMS_DIR, build_engine, build_services
+from boli.forms.pdfio import content_hash
+from boli.session.engine import Services
 
 HINDI_PDF = FORMS_DIR / "pmjdy_account_opening_hi.pdf"
 

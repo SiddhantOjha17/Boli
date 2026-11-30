@@ -8,8 +8,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from sunke.api.app import create_app
-from sunke.config.settings import REPO_ROOT
+from boli.api.app import create_app
+from boli.config.settings import REPO_ROOT
 
 TARGET = REPO_ROOT / "apps" / "web" / "src" / "lib" / "api" / "openapi.json"
 

@@ -38,7 +38,7 @@ test-wispr:
 	cd apps/api && uv run pytest -m wispr -o addopts="-ra --strict-markers" tests/live
 
 dev-api:
-	cd apps/api && uv run uvicorn sunke.api.app:app --reload --port 8000
+	cd apps/api && uv run uvicorn boli.api.app:app --reload --port 8000
 
 dev-web:
 	cd apps/web && pnpm dev

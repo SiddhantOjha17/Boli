@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import pytest
 
-from sunke.adapters.stt.base import SttContext
-from sunke.adapters.stt.sarvam import SarvamSTT
-from sunke.adapters.stt.wispr import WisprSTT
-from sunke.adapters.tts.sarvam import SarvamTTS
-from sunke.audio import SAMPLE_RATE, require_speech_wav
-from sunke.config.languages import get_registry
-from sunke.evaluation.answers import ALL_KINDS, load_answers
-from sunke.evaluation.matrix import get_clip, run_matrix
+from boli.adapters.stt.base import SttContext
+from boli.adapters.stt.sarvam import SarvamSTT
+from boli.adapters.stt.wispr import WisprSTT
+from boli.adapters.tts.sarvam import SarvamTTS
+from boli.audio import SAMPLE_RATE, require_speech_wav
+from boli.config.languages import get_registry
+from boli.evaluation.answers import ALL_KINDS, load_answers
+from boli.evaluation.matrix import get_clip, run_matrix
 
 LAUNCH_LANGUAGES = ("hi", "ta", "bn", "en")
 

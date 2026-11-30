@@ -4,7 +4,7 @@ API as it is now. If this fails: `make api-types`."""
 import importlib.util
 from pathlib import Path
 
-from sunke.config.settings import REPO_ROOT
+from boli.config.settings import REPO_ROOT
 
 
 def test_committed_openapi_matches_the_api() -> None:

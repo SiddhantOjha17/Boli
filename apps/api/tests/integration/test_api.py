@@ -11,19 +11,19 @@ from collections.abc import Iterator
 import pytest
 from fastapi.testclient import TestClient
 
-from sunke.adapters.llm.claude import ClaudeLLM
-from sunke.adapters.stt.sarvam import SarvamSTT
-from sunke.adapters.text.sarvam import SarvamText
-from sunke.adapters.tts.sarvam import SarvamTTS
-from sunke.api.app import create_app
-from sunke.config.languages import get_registry
-from sunke.config.settings import REPO_ROOT
-from sunke.forms.reader import FormReader
-from sunke.forms.store import FormStore, load_schema_files
-from sunke.session.agents import LanguageAgents
-from sunke.session.engine import DirectoryPdfSource, Services
-from sunke.session.narration import NarrationCache
-from sunke.session.store import SessionStore
+from boli.adapters.llm.claude import ClaudeLLM
+from boli.adapters.stt.sarvam import SarvamSTT
+from boli.adapters.text.sarvam import SarvamText
+from boli.adapters.tts.sarvam import SarvamTTS
+from boli.api.app import create_app
+from boli.config.languages import get_registry
+from boli.config.settings import REPO_ROOT
+from boli.forms.reader import FormReader
+from boli.forms.store import FormStore, load_schema_files
+from boli.session.agents import LanguageAgents
+from boli.session.engine import DirectoryPdfSource, Services
+from boli.session.narration import NarrationCache
+from boli.session.store import SessionStore
 from tests.helpers import make_wav
 
 FORMS = REPO_ROOT / "fixtures" / "forms"

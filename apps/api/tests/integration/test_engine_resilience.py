@@ -8,18 +8,18 @@ from pathlib import Path
 
 import pytest
 
-from sunke.adapters.llm.claude import ClaudeLLM
-from sunke.adapters.text.sarvam import SarvamText
-from sunke.config.languages import get_registry
-from sunke.config.settings import REPO_ROOT
-from sunke.forms.pdfio import content_hash
-from sunke.forms.reader import FormReader
-from sunke.forms.store import FormStore, load_schema_files
-from sunke.session.agents import LanguageAgents
-from sunke.session.engine import ConversationEngine, DirectoryPdfSource, Services
-from sunke.session.narration import FieldBrief, NarrationCache, Phrases, brief_key, phrases_key
-from sunke.session.state import Phase
-from sunke.session.store import SessionStore
+from boli.adapters.llm.claude import ClaudeLLM
+from boli.adapters.text.sarvam import SarvamText
+from boli.config.languages import get_registry
+from boli.config.settings import REPO_ROOT
+from boli.forms.pdfio import content_hash
+from boli.forms.reader import FormReader
+from boli.forms.store import FormStore, load_schema_files
+from boli.session.agents import LanguageAgents
+from boli.session.engine import ConversationEngine, DirectoryPdfSource, Services
+from boli.session.narration import FieldBrief, NarrationCache, Phrases, brief_key, phrases_key
+from boli.session.state import Phase
+from boli.session.store import SessionStore
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 

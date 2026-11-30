@@ -1,7 +1,7 @@
 [project]
-name = "sunke"
+name = "boli"
 version = "0.1.0"
-description = "SunKe backend: voice form-filling agent API"
+description = "Boli backend: voice form-filling agent API"
 authors = [
     { name = "Siddhant Ojha", email = "siddhantojha17@gmail.com" }
 ]

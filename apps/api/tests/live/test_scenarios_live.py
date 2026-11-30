@@ -7,9 +7,9 @@ import asyncio
 
 import pytest
 
-from sunke.session import flow
-from sunke.session.engine import ConversationEngine, Services
-from sunke.session.state import Phase
+from boli.session import flow
+from boli.session.engine import ConversationEngine, Services
+from boli.session.state import Phase
 from tests.live.scenarios import (
     AADHAAR,
     HINDI_PDF,
@@ -264,7 +264,7 @@ async def test_a_double_tap_is_handled_one_turn_at_a_time(
 async def test_a_wiped_session_cannot_continue(
     stack: tuple[ConversationEngine, Services],
 ) -> None:
-    from sunke.session.store import UnknownSessionError
+    from boli.session.store import UnknownSessionError
 
     engine, _, session, _ = await hindi(stack, ["पूरा नाम"])
     engine.wipe(session.id)

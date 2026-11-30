@@ -5,18 +5,18 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from sunke.forms.field_types import SENSITIVE_TYPES, FieldType, is_sensitive
-from sunke.validators.contact import validate_email, validate_mobile, validate_pin
-from sunke.validators.identifiers import (
+from boli.forms.field_types import SENSITIVE_TYPES, FieldType, is_sensitive
+from boli.validators.contact import validate_email, validate_mobile, validate_pin
+from boli.validators.identifiers import (
     validate_aadhaar,
     validate_ifsc,
     validate_pan,
     verhoeff_check_digit,
     verhoeff_is_valid,
 )
-from sunke.validators.numbers import validate_account_number, validate_number
-from sunke.validators.registry import Constraints, validate
-from sunke.validators.result import Reason
+from boli.validators.numbers import validate_account_number, validate_number
+from boli.validators.registry import Constraints, validate
+from boli.validators.result import Reason
 
 TODAY = date(2026, 11, 29)
 

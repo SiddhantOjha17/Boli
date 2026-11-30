@@ -15,10 +15,10 @@ from pathlib import Path
 
 import pymupdf
 
-from sunke.adapters.llm.claude import ClaudeLLM
-from sunke.config.settings import REPO_ROOT, get_settings
-from sunke.forms.schema import FormSchema
-from sunke.forms.vision import extract_form
+from boli.adapters.llm.claude import ClaudeLLM
+from boli.config.settings import REPO_ROOT, get_settings
+from boli.forms.schema import FormSchema
+from boli.forms.vision import extract_form
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 

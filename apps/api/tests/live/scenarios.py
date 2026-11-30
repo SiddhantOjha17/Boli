@@ -5,13 +5,13 @@ from __future__ import annotations
 import asyncio
 from pathlib import Path
 
-from sunke.config.settings import REPO_ROOT
-from sunke.forms.pdfio import content_hash
-from sunke.forms.schema import FormField
-from sunke.session import flow
-from sunke.session.engine import ConversationEngine, Reply, Services
-from sunke.session.state import Phase, Session
-from sunke.validators.identifiers import verhoeff_check_digit
+from boli.config.settings import REPO_ROOT
+from boli.forms.pdfio import content_hash
+from boli.forms.schema import FormField
+from boli.session import flow
+from boli.session.engine import ConversationEngine, Reply, Services
+from boli.session.state import Phase, Session
+from boli.validators.identifiers import verhoeff_check_digit
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 HINDI_PDF = FORMS / "pmjdy_account_opening_hi.pdf"

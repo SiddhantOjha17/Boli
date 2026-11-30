@@ -13,9 +13,9 @@ import io
 import wave
 from pathlib import Path
 
-from sunke.adapters.tts.sarvam import SarvamTTS
-from sunke.config.languages import get_registry
-from sunke.config.settings import REPO_ROOT, get_settings
+from boli.adapters.tts.sarvam import SarvamTTS
+from boli.config.languages import get_registry
+from boli.config.settings import REPO_ROOT, get_settings
 
 OUT = REPO_ROOT / "fixtures" / "audio" / "generated" / "e2e"
 CLIPS = {"need-hi": ("hi", "मुझे बैंक में खाता खुलवाना है")}

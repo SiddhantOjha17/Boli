@@ -3,7 +3,7 @@ import logging
 
 import pytest
 
-from sunke.privacy import (
+from boli.privacy import (
     REDACTED,
     RedactingFormatter,
     Redactor,

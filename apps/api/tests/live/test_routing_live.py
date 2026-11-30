@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from sunke.adapters.llm.claude import ClaudeLLM
-from sunke.config.languages import get_registry
-from sunke.config.settings import REPO_ROOT, get_settings
-from sunke.forms.pdfio import content_hash
-from sunke.forms.routing import route_form
-from sunke.forms.store import load_schema_files
+from boli.adapters.llm.claude import ClaudeLLM
+from boli.config.languages import get_registry
+from boli.config.settings import REPO_ROOT, get_settings
+from boli.forms.pdfio import content_hash
+from boli.forms.routing import route_form
+from boli.forms.store import load_schema_files
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 LIBRARY = load_schema_files(FORMS / "schemas")

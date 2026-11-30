@@ -32,7 +32,7 @@ export function LanguagePicker({
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-teal-700 text-white">
           <MicIcon className="h-8 w-8" />
         </span>
-        <h1 className="text-3xl font-bold tracking-tight">सुन के · SunKe</h1>
+        <h1 className="text-3xl font-bold tracking-tight">बोली · Boli</h1>
       </header>
 
       {failed && (

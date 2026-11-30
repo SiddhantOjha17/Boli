@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from sunke.adapters.text.checked import transliterate_checked
-from sunke.adapters.text.sarvam import SarvamText
-from sunke.config.languages import get_registry
-from sunke.text import detect_script, normalize
+from boli.adapters.text.checked import transliterate_checked
+from boli.adapters.text.sarvam import SarvamText
+from boli.config.languages import get_registry
+from boli.text import detect_script, normalize
 
 REG = get_registry()
 

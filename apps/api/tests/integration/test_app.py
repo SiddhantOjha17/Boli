@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from sunke.api.app import create_app
+from boli.api.app import create_app
 
 
 def test_health() -> None:

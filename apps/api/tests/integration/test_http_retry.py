@@ -11,8 +11,8 @@ from typing import ClassVar
 import httpx
 import pytest
 
-from sunke.adapters import http
-from sunke.adapters.errors import ProviderError
+from boli.adapters import http
+from boli.adapters.errors import ProviderError
 
 
 class _Handler(BaseHTTPRequestHandler):

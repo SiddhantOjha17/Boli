@@ -1,7 +1,7 @@
 """Guards that return before any network call, so they need no service."""
 
-from sunke.adapters.text.sarvam import SarvamText
-from sunke.config.languages import get_registry
+from boli.adapters.text.sarvam import SarvamText
+from boli.config.languages import get_registry
 
 REG = get_registry()
 

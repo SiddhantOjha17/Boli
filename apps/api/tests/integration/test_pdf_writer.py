@@ -9,10 +9,10 @@ import pymupdf
 import pytest
 from numpy.typing import NDArray
 
-from sunke.config.settings import REPO_ROOT
-from sunke.forms.acroform import parse_acroform
-from sunke.forms.schema import BBox, FormSchema
-from sunke.pdf.writer import FieldFill, fill_form
+from boli.config.settings import REPO_ROOT
+from boli.forms.acroform import parse_acroform
+from boli.forms.schema import BBox, FormSchema
+from boli.pdf.writer import FieldFill, fill_form
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 DPI = 144

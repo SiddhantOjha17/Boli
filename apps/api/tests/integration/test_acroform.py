@@ -5,11 +5,11 @@ from __future__ import annotations
 
 import pytest
 
-from sunke.config.settings import REPO_ROOT
-from sunke.forms.acroform import infer_field_type, parse_acroform
-from sunke.forms.field_types import FieldType
-from sunke.forms.pdfio import PdfError
-from sunke.forms.schema import FormSchema
+from boli.config.settings import REPO_ROOT
+from boli.forms.acroform import infer_field_type, parse_acroform
+from boli.forms.field_types import FieldType
+from boli.forms.pdfio import PdfError
+from boli.forms.schema import FormSchema
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 FILLABLE = FORMS / "derived" / "ujjwala_kyc_v5_en.fillable.pdf"

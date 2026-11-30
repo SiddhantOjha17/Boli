@@ -5,9 +5,9 @@ from __future__ import annotations
 
 import pytest
 
-from sunke.config.settings import REPO_ROOT
-from sunke.evaluation.forms import EXPECTED_DIR, load_expected, score_form
-from sunke.forms.schema import FormSchema
+from boli.config.settings import REPO_ROOT
+from boli.evaluation.forms import EXPECTED_DIR, load_expected, score_form
+from boli.forms.schema import FormSchema
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 

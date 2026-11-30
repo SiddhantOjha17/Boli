@@ -9,10 +9,10 @@ from hypothesis import settings
 from hypothesis import strategies as st
 from hypothesis.stateful import RuleBasedStateMachine, initialize, invariant, rule
 
-from sunke.config.settings import REPO_ROOT
-from sunke.forms.schema import FormSchema
-from sunke.session import flow
-from sunke.session.state import Phase, Session
+from boli.config.settings import REPO_ROOT
+from boli.forms.schema import FormSchema
+from boli.session import flow
+from boli.session.state import Phase, Session
 
 FORM = FormSchema.model_validate_json(
     (REPO_ROOT / "fixtures/forms/schemas/pmjdy_account_opening_hi.schema.json").read_text()

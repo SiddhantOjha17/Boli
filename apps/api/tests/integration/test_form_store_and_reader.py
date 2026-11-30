@@ -11,12 +11,12 @@ import pymupdf
 import pytest
 from PIL import Image
 
-from sunke.config.settings import REPO_ROOT
-from sunke.forms.ingest import kind_of, to_pdf
-from sunke.forms.pdfio import PdfError, content_hash
-from sunke.forms.reader import FormReader, VisionUnavailableError
-from sunke.forms.schema import FormSchema
-from sunke.forms.store import FormStore, load_schema_files
+from boli.config.settings import REPO_ROOT
+from boli.forms.ingest import kind_of, to_pdf
+from boli.forms.pdfio import PdfError, content_hash
+from boli.forms.reader import FormReader, VisionUnavailableError
+from boli.forms.schema import FormSchema
+from boli.forms.store import FormStore, load_schema_files
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 SCHEMAS = FORMS / "schemas"

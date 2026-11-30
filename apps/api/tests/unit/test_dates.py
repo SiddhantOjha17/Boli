@@ -2,8 +2,8 @@ from datetime import date
 
 import pytest
 
-from sunke.validators.dates import parse_spoken_date, validate_date
-from sunke.validators.result import Reason
+from boli.validators.dates import parse_spoken_date, validate_date
+from boli.validators.result import Reason
 
 TODAY = date(2026, 11, 29)
 

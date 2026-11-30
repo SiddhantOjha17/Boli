@@ -2,9 +2,9 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from sunke.config.languages import get_registry
-from sunke.evaluation.answers import load_answers
-from sunke.validators.digits import ascii_digits, group_digits, parse_spoken_digits
+from boli.config.languages import get_registry
+from boli.evaluation.answers import load_answers
+from boli.validators.digits import ascii_digits, group_digits, parse_spoken_digits
 
 
 def test_parses_digits_in_any_script_and_grouping() -> None:

@@ -20,7 +20,7 @@ import anthropic
 import httpx
 from PIL import Image, ImageDraw
 
-from sunke.config.settings import MissingSettingError, get_settings
+from boli.config.settings import MissingSettingError, get_settings
 
 
 @dataclass

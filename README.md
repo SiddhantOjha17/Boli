@@ -1,4 +1,4 @@
-# SunKe
+# Boli
 
 A voice assistant that fills any government form through a conversation in your own Indian
 language, then reads it back so you can check it before you sign.

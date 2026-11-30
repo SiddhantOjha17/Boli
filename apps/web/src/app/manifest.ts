@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "SunKe",
-    short_name: "SunKe",
+    name: "Boli",
+    short_name: "Boli",
     description: "Fill any government form by talking, in your own language.",
     start_url: "/",
     display: "standalone",

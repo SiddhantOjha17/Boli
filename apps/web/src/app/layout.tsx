@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SunKe",
+  title: "Boli",
   description: "Fill any government form by talking, in your own language.",
-  applicationName: "SunKe",
-  appleWebApp: { capable: true, title: "SunKe", statusBarStyle: "default" },
+  applicationName: "Boli",
+  appleWebApp: { capable: true, title: "Boli", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

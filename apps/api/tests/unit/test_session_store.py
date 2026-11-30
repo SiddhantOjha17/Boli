@@ -2,12 +2,12 @@ import time
 
 import pytest
 
-from sunke.config.settings import REPO_ROOT
-from sunke.forms.schema import FormSchema
-from sunke.privacy import REDACTED, Redactor
-from sunke.session import flow
-from sunke.session.state import Session
-from sunke.session.store import SessionStore, UnknownSessionError
+from boli.config.settings import REPO_ROOT
+from boli.forms.schema import FormSchema
+from boli.privacy import REDACTED, Redactor
+from boli.session import flow
+from boli.session.state import Session
+from boli.session.store import SessionStore, UnknownSessionError
 
 FORM = FormSchema.model_validate_json(
     (REPO_ROOT / "fixtures/forms/schemas/ujjwala_kyc_v5_en.schema.json").read_text()

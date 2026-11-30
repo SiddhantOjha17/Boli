@@ -7,9 +7,9 @@ from collections.abc import Callable
 
 from PIL import Image, ImageDraw
 
-from sunke.config.settings import REPO_ROOT
-from sunke.forms.geometry import Region, detect_regions, draw_marks
-from sunke.forms.pdfio import open_pdf, render_page
+from boli.config.settings import REPO_ROOT
+from boli.forms.geometry import Region, detect_regions, draw_marks
+from boli.forms.pdfio import open_pdf, render_page
 
 
 def page_png(draw_fn: Callable[[ImageDraw.ImageDraw], None]) -> bytes:

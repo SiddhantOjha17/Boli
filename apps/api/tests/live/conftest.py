@@ -9,12 +9,12 @@ from collections.abc import AsyncIterator
 
 import pytest
 
-from sunke.adapters.llm.claude import ClaudeLLM
-from sunke.adapters.stt.sarvam import SarvamSTT
-from sunke.adapters.stt.wispr import WisprSTT
-from sunke.adapters.text.sarvam import SarvamText
-from sunke.adapters.tts.sarvam import SarvamTTS
-from sunke.config.settings import MissingSettingError, Settings, get_settings
+from boli.adapters.llm.claude import ClaudeLLM
+from boli.adapters.stt.sarvam import SarvamSTT
+from boli.adapters.stt.wispr import WisprSTT
+from boli.adapters.text.sarvam import SarvamText
+from boli.adapters.tts.sarvam import SarvamTTS
+from boli.config.settings import MissingSettingError, Settings, get_settings
 
 
 def _require(settings: Settings, name: str) -> str:
@@ -65,16 +65,16 @@ def claude() -> ClaudeLLM:
 
 import httpx2  # noqa: E402
 
-from sunke.adapters.text.sarvam import SarvamText as _SarvamText  # noqa: E402
-from sunke.config.languages import get_registry  # noqa: E402
-from sunke.config.settings import REPO_ROOT  # noqa: E402
-from sunke.forms.reader import FormReader  # noqa: E402
-from sunke.forms.store import FormStore, load_schema_files  # noqa: E402
-from sunke.privacy import Redactor  # noqa: E402
-from sunke.session.agents import LanguageAgents  # noqa: E402
-from sunke.session.engine import ConversationEngine, DirectoryPdfSource, Services  # noqa: E402
-from sunke.session.narration import NarrationCache  # noqa: E402
-from sunke.session.store import SessionStore  # noqa: E402
+from boli.adapters.text.sarvam import SarvamText as _SarvamText  # noqa: E402
+from boli.config.languages import get_registry  # noqa: E402
+from boli.config.settings import REPO_ROOT  # noqa: E402
+from boli.forms.reader import FormReader  # noqa: E402
+from boli.forms.store import FormStore, load_schema_files  # noqa: E402
+from boli.privacy import Redactor  # noqa: E402
+from boli.session.agents import LanguageAgents  # noqa: E402
+from boli.session.engine import ConversationEngine, DirectoryPdfSource, Services  # noqa: E402
+from boli.session.narration import NarrationCache  # noqa: E402
+from boli.session.store import SessionStore  # noqa: E402
 
 VAR = REPO_ROOT / "apps" / "api" / "var"
 

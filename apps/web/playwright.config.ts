@@ -31,7 +31,7 @@ export default defineConfig({
     ? undefined
     : [
         {
-          command: "uv run uvicorn sunke.api.app:app --port 8000",
+          command: "uv run uvicorn boli.api.app:app --port 8000",
           cwd: path.join(repo, "apps/api"),
           url: "http://localhost:8000/health",
           reuseExistingServer: true,

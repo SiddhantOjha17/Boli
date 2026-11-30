@@ -5,11 +5,11 @@ from __future__ import annotations
 
 import pytest
 
-from sunke.adapters.llm.claude import ClaudeLLM
-from sunke.config.settings import REPO_ROOT, get_settings
-from sunke.evaluation.forms import EXPECTED_DIR, load_expected, score_form
-from sunke.forms.reader import FormReader
-from sunke.forms.store import FormStore
+from boli.adapters.llm.claude import ClaudeLLM
+from boli.config.settings import REPO_ROOT, get_settings
+from boli.evaluation.forms import EXPECTED_DIR, load_expected, score_form
+from boli.forms.reader import FormReader
+from boli.forms.store import FormStore
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 

@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from sunke.validators.consistency import age_matches_dob, age_on, names_match, pin_matches_state
+from boli.validators.consistency import age_matches_dob, age_on, names_match, pin_matches_state
 
 
 @pytest.mark.parametrize(

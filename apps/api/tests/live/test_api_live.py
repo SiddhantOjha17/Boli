@@ -7,9 +7,9 @@ import base64
 import httpx
 import pytest
 
-from sunke.api.app import create_app
-from sunke.forms.pdfio import content_hash
-from sunke.session.engine import ConversationEngine, Services
+from boli.api.app import create_app
+from boli.forms.pdfio import content_hash
+from boli.session.engine import ConversationEngine, Services
 from tests.live.test_conversation_live import HINDI_FORM
 
 

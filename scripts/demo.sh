@@ -11,13 +11,13 @@ pids=()
 cleanup() { kill "${pids[@]}" 2>/dev/null || true; }
 trap cleanup EXIT INT TERM
 
-(cd apps/api && uv run uvicorn sunke.api.app:app --port 8000) &
+(cd apps/api && uv run uvicorn boli.api.app:app --port 8000) &
 pids+=($!)
 (cd apps/web && pnpm exec next build >/dev/null && pnpm exec next start --port 3000) &
 pids+=($!)
 
 until curl -sf localhost:8000/health >/dev/null && curl -sf localhost:3000 >/dev/null; do sleep 1; done
-ngrok http 3000 --log=stdout >/tmp/sunke-ngrok.log &
+ngrok http 3000 --log=stdout >/tmp/boli-ngrok.log &
 pids+=($!)
 
 for _ in $(seq 1 30); do
@@ -26,6 +26,6 @@ for _ in $(seq 1 30); do
   sleep 1
 done
 echo
-echo "Open this on your phone:  ${url:-<ngrok did not start; see /tmp/sunke-ngrok.log>}"
+echo "Open this on your phone:  ${url:-<ngrok did not start; see /tmp/boli-ngrok.log>}"
 echo "Press Ctrl-C to stop."
 wait

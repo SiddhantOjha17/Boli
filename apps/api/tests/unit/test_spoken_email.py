@@ -1,7 +1,7 @@
 import pytest
 
-from sunke.validators.contact import validate_email
-from sunke.validators.spoken_email import normalize_spoken_email
+from boli.validators.contact import validate_email
+from boli.validators.spoken_email import normalize_spoken_email
 
 
 @pytest.mark.parametrize(

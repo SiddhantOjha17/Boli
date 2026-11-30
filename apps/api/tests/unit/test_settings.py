@@ -1,6 +1,6 @@
 import pytest
 
-from sunke.config.settings import MissingSettingError, Settings
+from boli.config.settings import MissingSettingError, Settings
 
 
 def test_missing_secret_names_the_variable() -> None:

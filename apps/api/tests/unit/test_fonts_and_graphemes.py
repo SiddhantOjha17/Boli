@@ -1,13 +1,13 @@
 import pytest
 
-from sunke.config.languages import get_registry
-from sunke.pdf.fonts import (
+from boli.config.languages import get_registry
+from boli.pdf.fonts import (
     UnsupportedScriptError,
     font_path,
     font_stem_for_script,
     supported_scripts,
 )
-from sunke.pdf.writer import graphemes
+from boli.pdf.writer import graphemes
 
 
 def test_every_registry_script_has_an_installed_font() -> None:

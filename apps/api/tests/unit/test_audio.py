@@ -1,7 +1,7 @@
 import pytest
 
-from sunke.adapters.errors import AudioFormatError
-from sunke.audio import MAX_SECONDS, read_wav_info, require_speech_wav
+from boli.adapters.errors import AudioFormatError
+from boli.audio import MAX_SECONDS, read_wav_info, require_speech_wav
 from tests.helpers import make_wav
 
 

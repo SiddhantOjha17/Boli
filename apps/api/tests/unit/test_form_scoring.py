@@ -1,8 +1,8 @@
 import pytest
 
-from sunke.evaluation.forms import ExpectedField, ExpectedForm, score_form
-from sunke.forms.field_types import FieldType
-from sunke.forms.schema import BBox, FormField, FormSchema, PageInfo, SkipReason
+from boli.evaluation.forms import ExpectedField, ExpectedForm, score_form
+from boli.forms.field_types import FieldType
+from boli.forms.schema import BBox, FormField, FormSchema, PageInfo, SkipReason
 
 
 def make_schema(*fields: FormField) -> FormSchema:

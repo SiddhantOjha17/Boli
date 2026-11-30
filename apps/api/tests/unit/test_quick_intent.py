@@ -1,8 +1,8 @@
 import pytest
 
-from sunke.config.languages import get_registry
-from sunke.session.agents import Intent
-from sunke.session.quick import quick_intent
+from boli.config.languages import get_registry
+from boli.session.agents import Intent
+from boli.session.quick import quick_intent
 
 
 @pytest.mark.parametrize(

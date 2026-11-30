@@ -1,4 +1,4 @@
-# SunKe: implementation plan
+# Boli: implementation plan
 
 Companion to [Know What You Sign hackathon plan](./Know%20What%20You%20Sign%20hackathon%20plan.md) (the *what*). This document is the *how*. Progress is tracked in [STATUS.md](./STATUS.md).
 
@@ -89,11 +89,11 @@ Also, a user-photographed form may already contain personal data, and that image
 ### Repo layout
 
 ```
-sunke/
+boli/
   apps/
     web/                 Next.js PWA (pnpm)
     api/                 FastAPI (uv)
-      src/sunke/
+      src/boli/
         config/          settings, languages.yaml
         adapters/        stt/, tts/, llm/, text/ (each: interface + real implementations)
         forms/           reader, schema models, library, routing

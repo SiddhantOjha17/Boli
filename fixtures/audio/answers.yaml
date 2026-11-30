@@ -7,7 +7,7 @@
 #
 # NOTE: the keys "yes" and "no" must stay quoted: unquoted, YAML 1.1 reads them as booleans.
 #
-# kind -> how a transcript is scored (see sunke/evaluation/scoring.py):
+# kind -> how a transcript is scored (see boli/evaluation/scoring.py):
 #   text    character error rate against `say`
 #   digits  all digits of `expect_digits`, in order, must appear in the transcript
 #   date    the day and year in `expect_digits` (list) must both appear as digit groups

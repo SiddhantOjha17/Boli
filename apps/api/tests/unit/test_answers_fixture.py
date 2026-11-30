@@ -1,5 +1,5 @@
-from sunke.config.languages import get_registry
-from sunke.evaluation.answers import ALL_KINDS, load_answers
+from boli.config.languages import get_registry
+from boli.evaluation.answers import ALL_KINDS, load_answers
 
 
 def test_every_registry_language_has_every_answer_kind() -> None:

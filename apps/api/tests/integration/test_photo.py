@@ -12,10 +12,10 @@ import numpy as np
 import pytest
 from numpy.typing import NDArray
 
-from sunke.config.settings import REPO_ROOT
-from sunke.forms.geometry import detect_regions
-from sunke.forms.pdfio import open_pdf, render_page
-from sunke.forms.photo import estimate_tilt_degrees, find_paper_corners, flatten_photo
+from boli.config.settings import REPO_ROOT
+from boli.forms.geometry import detect_regions
+from boli.forms.pdfio import open_pdf, render_page
+from boli.forms.photo import estimate_tilt_degrees, find_paper_corners, flatten_photo
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 

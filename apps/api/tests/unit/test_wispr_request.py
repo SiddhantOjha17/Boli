@@ -3,10 +3,10 @@ from typing import cast
 
 import pytest
 
-from sunke.adapters.errors import UnsupportedLanguageError
-from sunke.adapters.stt.base import SttContext
-from sunke.adapters.stt.wispr import WisprSTT
-from sunke.config.languages import get_registry
+from boli.adapters.errors import UnsupportedLanguageError
+from boli.adapters.stt.base import SttContext
+from boli.adapters.stt.wispr import WisprSTT
+from boli.config.languages import get_registry
 from tests.helpers import make_wav
 
 

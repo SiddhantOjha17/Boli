@@ -1,4 +1,4 @@
-from sunke.text import normalize, tokenize
+from boli.text import normalize, tokenize
 
 
 def test_indic_words_are_not_split_at_vowel_signs() -> None:
@@ -28,7 +28,7 @@ def test_empty_and_symbol_only_text() -> None:
 
 
 def test_detect_script_by_majority_letter() -> None:
-    from sunke.text import detect_script
+    from boli.text import detect_script
 
     assert detect_script("राम कुमार") == "DEVANAGARI"
     assert detect_script("ராம் குமார்") == "TAMIL"
@@ -38,8 +38,8 @@ def test_detect_script_by_majority_letter() -> None:
 
 
 def test_every_registry_language_has_a_script_matching_its_own_name() -> None:
-    from sunke.config.languages import get_registry
-    from sunke.text import detect_script
+    from boli.config.languages import get_registry
+    from boli.text import detect_script
 
     for lang in get_registry().languages:
         assert detect_script(lang.name) == lang.script, lang.id

@@ -6,9 +6,9 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from sunke.config.settings import REPO_ROOT
-from sunke.forms.schema import FormSchema
-from sunke.pdf.preview import HIGHLIGHT, render_field_view
+from boli.config.settings import REPO_ROOT
+from boli.forms.schema import FormSchema
+from boli.pdf.preview import HIGHLIGHT, render_field_view
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 
