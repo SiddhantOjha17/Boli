@@ -5,6 +5,8 @@ export type Reply = components["schemas"]["ReplyOut"];
 export type Language = components["schemas"]["LanguageOut"];
 export type FormSummary = components["schemas"]["FormSummary"];
 export type StartResponse = components["schemas"]["StartResponse"];
+export type Layout = components["schemas"]["Layout"];
+export type LayoutField = components["schemas"]["LayoutField"];
 export type Phase = Reply["phase"];
 
 /** A failed API call. `status` 0 means the server could not be reached at all. */
@@ -36,8 +38,16 @@ async function failure(response: Response): Promise<ApiError> {
   return new ApiError(response.status, detail);
 }
 
+export interface ApiOptions {
+  /** False asks the server not to produce spoken audio (saves credits; used by ?sound=0). */
+  speak: boolean;
+}
+
 export class Api {
-  constructor(private readonly base: string = apiBaseUrl()) {}
+  constructor(
+    private readonly base: string = apiBaseUrl(),
+    private readonly options: ApiOptions = { speak: true },
+  ) {}
 
   private async request<T>(path: string, init?: RequestInit): Promise<T> {
     let response: Response;
@@ -51,11 +61,11 @@ export class Api {
     return (await response.json()) as T;
   }
 
-  private json(body: unknown): RequestInit {
+  private json(body: Record<string, unknown>): RequestInit {
     return {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...body, speak: this.options.speak }),
     };
   }
 
@@ -82,19 +92,27 @@ export class Api {
   upload(sessionId: string, file: Blob): Promise<Reply> {
     const form = new FormData();
     form.append("file", file);
-    return this.request(`/sessions/${sessionId}/upload`, { method: "POST", body: form });
+    return this.request(`/sessions/${sessionId}/upload?speak=${this.options.speak}`, {
+      method: "POST",
+      body: form,
+    });
   }
 
   say(sessionId: string, text: string): Promise<Reply> {
     return this.request(`/sessions/${sessionId}/say`, this.json({ text }));
   }
 
-  hear(sessionId: string, wav: Uint8Array): Promise<Reply> {
-    return this.request(`/sessions/${sessionId}/hear`, {
-      method: "POST",
-      headers: { "Content-Type": "audio/wav" },
-      body: wav as BodyInit,
-    });
+  change(sessionId: string, fieldId: string): Promise<Reply> {
+    return this.request(`/sessions/${sessionId}/change`, this.json({ field_id: fieldId }));
+  }
+
+  layout(sessionId: string): Promise<Layout> {
+    return this.request(`/sessions/${sessionId}/layout`);
+  }
+
+  /** URL of a clean picture of one page of the blank form (use as an <img> source). */
+  pageUrl(sessionId: string, page: number, width = 1600): string {
+    return `${this.base}/sessions/${sessionId}/pages/${page}.png?width=${width}`;
   }
 
   end(sessionId: string): Promise<void> {

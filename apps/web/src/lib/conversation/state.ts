@@ -1,7 +1,7 @@
-import type { Phase, Reply } from "../api/client";
+import type { Layout, Phase, Reply } from "../api/client";
 
-export type Screen = "language" | "need" | "talk" | "result";
-export type Status = "idle" | "speaking" | "listening" | "thinking";
+export type Screen = "home" | "need" | "workspace" | "result";
+export type Status = "idle" | "speaking" | "thinking";
 
 export interface State {
   screen: Screen;
@@ -9,31 +9,28 @@ export interface State {
   languageId: string | null;
   sessionId: string | null;
   reply: Reply | null;
-  /** What the person last said, as heard. */
-  heard: string | null;
+  /** Where each field sits on the form and how far along the person is. */
+  layout: Layout | null;
   error: string | null;
-  /** Consecutive recordings with no speech: stop auto-listening after a couple. */
-  silentStreak: number;
 }
 
 export const initialState: State = {
-  screen: "language",
+  screen: "home",
   status: "idle",
   languageId: null,
   sessionId: null,
   reply: null,
-  heard: null,
+  layout: null,
   error: null,
-  silentStreak: 0,
 };
 
 export type Action =
   | { type: "started"; languageId: string; sessionId: string; reply: Reply }
   | { type: "replied"; reply: Reply }
+  | { type: "layout"; layout: Layout }
   | { type: "status"; status: Status }
-  | { type: "silence" }
-  | { type: "dismissed" }
   | { type: "failed"; message: string }
+  | { type: "dismissed" }
   | { type: "reset"; message?: string };
 
 export function screenFor(phase: Phase): Screen {
@@ -43,7 +40,7 @@ export function screenFor(phase: Phase): Screen {
     case "done":
       return "result";
     default:
-      return "talk";
+      return "workspace";
   }
 }
 
@@ -62,16 +59,14 @@ export function reducer(state: State, action: Action): State {
       return {
         ...state,
         reply: action.reply,
-        heard: action.reply.heard ?? state.heard,
         screen: screenFor(action.reply.phase),
         status: "speaking",
         error: null,
-        silentStreak: 0,
       };
+    case "layout":
+      return { ...state, layout: action.layout };
     case "status":
       return { ...state, status: action.status };
-    case "silence":
-      return { ...state, status: "idle", silentStreak: state.silentStreak + 1 };
     case "dismissed":
       return { ...state, error: null };
     case "failed":
@@ -79,9 +74,4 @@ export function reducer(state: State, action: Action): State {
     case "reset":
       return { ...initialState, error: action.message ?? null };
   }
-}
-
-/** Auto-listen after speaking, unless the person has been silent twice in a row. */
-export function shouldAutoListen(state: State): boolean {
-  return state.screen !== "language" && state.screen !== "result" && state.silentStreak < 2;
 }

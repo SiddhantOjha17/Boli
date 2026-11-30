@@ -15,6 +15,24 @@
         "title": "Body_upload_sessions__session_id__upload_post",
         "type": "object"
       },
+      "ChangeFieldRequest": {
+        "properties": {
+          "field_id": {
+            "title": "Field Id",
+            "type": "string"
+          },
+          "speak": {
+            "default": true,
+            "title": "Speak",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "field_id"
+        ],
+        "title": "ChangeFieldRequest",
+        "type": "object"
+      },
       "ChooseFormRequest": {
         "properties": {
           "form_id": {
@@ -399,6 +417,14 @@
           },
           "progress": {
             "$ref": "#/components/schemas/Progress"
+          },
+          "result_pages_base64": {
+            "description": "The finished form as one JPEG per page, only in the last reply",
+            "items": {
+              "type": "string"
+            },
+            "title": "Result Pages Base64",
+            "type": "array"
           }
         },
         "required": [
@@ -411,6 +437,7 @@
           "items",
           "progress",
           "pdf_base64",
+          "result_pages_base64",
           "attention"
         ],
         "title": "ReplyOut",
@@ -652,6 +679,56 @@
           }
         },
         "summary": "End"
+      }
+    },
+    "/sessions/{session_id}/change": {
+      "post": {
+        "description": "From the review: ask one field again.",
+        "operationId": "change_sessions__session_id__change_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeFieldRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplyOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Change"
       }
     },
     "/sessions/{session_id}/form": {

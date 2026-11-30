@@ -1,48 +1,32 @@
 import { Api, ApiError, type Reply } from "../api/client";
 import { ReplyPlayer } from "../audio/player";
-import { AnswerRecorder } from "../audio/recorder";
-import { initialState, screenFor, shouldAutoListen, type Action, type State } from "./state";
+import { initialState, type Action, type State } from "./state";
 
 export function messageFor(error: unknown): string {
   if (error instanceof ApiError) {
     if (error.status === 0) return "No connection to the server. Check the internet and try again.";
     return error.message;
   }
-  if (error instanceof DOMException && error.name === "NotAllowedError") {
-    return "The microphone is blocked. Allow the microphone for this page and try again.";
-  }
-  if (error instanceof DOMException && error.name === "NotFoundError") {
-    return "No microphone found on this device.";
-  }
   return "Something went wrong. Please try again.";
 }
 
 /**
- * Runs the voice loop: speak the reply, listen, send what was heard, repeat.
- *
- * It owns the audio player and recorder and reports through `dispatch`, so React components stay
- * plain views of `State`. `getState` is read at run time because the loop outlives any render.
+ * Runs the conversation: send what the person typed or dictated, show and speak the reply, keep
+ * the form layout current. It owns the audio player and reports through `dispatch`, so React
+ * components stay plain views of `State`.
  */
 export class ConversationController {
-  private recorder: AnswerRecorder | null = null;
-  private silentStreak = 0;
   private latest: State = initialState;
 
   constructor(
-    private readonly api: Api,
+    readonly api: Api,
     private readonly player: ReplyPlayer,
     private readonly dispatch: (action: Action) => void,
-    private readonly setLevel: (level: number) => void,
-    private readonly options: { autoListen: boolean } = { autoListen: true },
   ) {}
 
-  /** Keep the controller's view of the UI state current; the voice loop outlives any render. */
+  /** Keep the controller's view of the UI state current; calls outlive any render. */
   sync(state: State): void {
     this.latest = state;
-  }
-
-  private getState(): State {
-    return this.latest;
   }
 
   private fail(error: unknown): void {
@@ -53,45 +37,17 @@ export class ConversationController {
     this.dispatch({ type: "failed", message: messageFor(error) });
   }
 
+  /** Show a reply, refresh the form layout, then speak it. */
   private async deliver(reply: Reply, sessionId: string): Promise<void> {
-    this.silentStreak = 0;
     this.dispatch({ type: "replied", reply });
+    if (reply.phase !== "choosing_form" && reply.phase !== "done") {
+      void this.api
+        .layout(sessionId)
+        .then((layout) => this.dispatch({ type: "layout", layout }))
+        .catch(() => undefined); // the form picture is a help, never a blocker
+    }
     await this.player.play(reply.audio_base64);
-    // Decide from the reply itself, not from `latest`: React may not have re-rendered yet, and a
-    // stale screen would silently stop the microphone from starting.
-    const next = {
-      ...this.latest,
-      screen: screenFor(reply.phase),
-      silentStreak: this.silentStreak,
-    };
-    if (this.options.autoListen && reply.phase !== "done" && shouldAutoListen(next)) {
-      await this.listen(sessionId);
-    } else {
-      this.dispatch({ type: "status", status: "idle" });
-    }
-  }
-
-  private async listen(sessionId: string): Promise<void> {
-    if (this.recorder) return;
-    try {
-      this.dispatch({ type: "status", status: "listening" });
-      const active = await AnswerRecorder.start({ onLevel: this.setLevel });
-      this.recorder = active;
-      const result = await active.result;
-      this.recorder = null;
-      this.setLevel(0);
-      if (!result.heardSpeech) {
-        this.silentStreak += 1;
-        this.dispatch({ type: "silence" });
-        return;
-      }
-      this.dispatch({ type: "status", status: "thinking" });
-      await this.deliver(await this.api.hear(sessionId, result.wav), sessionId);
-    } catch (error) {
-      this.recorder = null;
-      this.setLevel(0);
-      this.fail(error);
-    }
+    this.dispatch({ type: "status", status: "idle" });
   }
 
   private async run(sessionId: string, call: () => Promise<Reply>): Promise<void> {
@@ -120,42 +76,38 @@ export class ConversationController {
     }
   }
 
-  async toggleMic(): Promise<void> {
-    const { sessionId, status } = this.getState();
-    if (!sessionId) return;
-    await this.player.unlock();
-    if (status === "listening") {
-      this.recorder?.stop(); // ends the recording; `listen` then sends it
-      return;
-    }
-    this.player.stop();
-    await this.listen(sessionId);
-  }
-
   async sendText(text: string): Promise<void> {
-    const { sessionId } = this.getState();
+    const { sessionId } = this.latest;
     const trimmed = text.trim();
     if (!sessionId || !trimmed) return;
+    await this.player.unlock();
     this.player.stop();
     await this.run(sessionId, () => this.api.say(sessionId, trimmed));
   }
 
   async uploadForm(file: Blob): Promise<void> {
-    const { sessionId } = this.getState();
+    const { sessionId } = this.latest;
     if (!sessionId) return;
     this.player.stop();
     await this.run(sessionId, () => this.api.upload(sessionId, file));
   }
 
   async chooseForm(formId: string): Promise<void> {
-    const { sessionId } = this.getState();
+    const { sessionId } = this.latest;
     if (!sessionId) return;
     this.player.stop();
     await this.run(sessionId, () => this.api.chooseForm(sessionId, formId));
   }
 
+  async changeField(fieldId: string): Promise<void> {
+    const { sessionId } = this.latest;
+    if (!sessionId) return;
+    this.player.stop();
+    await this.run(sessionId, () => this.api.change(sessionId, fieldId));
+  }
+
   async replay(): Promise<void> {
-    const reply = this.getState().reply;
+    const reply = this.latest.reply;
     if (!reply) return;
     await this.player.unlock();
     this.player.stop();
@@ -170,15 +122,13 @@ export class ConversationController {
 
   async restart(): Promise<void> {
     this.player.stop();
-    this.recorder?.stop();
-    const { sessionId } = this.getState();
+    const { sessionId } = this.latest;
     if (sessionId) await this.api.end(sessionId).catch(() => undefined);
     this.dispatch({ type: "reset" });
   }
 
-  /** Called when the page is closed or the component unmounts. */
+  /** Called when the component unmounts. */
   dispose(): void {
     this.player.stop();
-    this.recorder?.stop();
   }
 }

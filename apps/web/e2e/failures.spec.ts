@@ -1,5 +1,6 @@
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { dictate, openLanguage, waitReady } from "./helpers";
 
 /**
  * What a person sees when things go wrong. The backend and services are real; failures are
@@ -9,19 +10,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 const FORMS = path.resolve(__dirname, "../../../fixtures/forms");
 
-async function openHindi(page: Page) {
-  await page.goto("/?autolisten=0&sound=0");
-  await page.locator('[data-language="hi"]').click();
-  await expect(page.getByTestId("caption")).not.toBeEmpty();
-  await expect(page.getByTestId("mic")).toHaveAttribute("data-status", "idle", { timeout: 90_000 });
-}
-
-async function typeAndSend(page: Page, text: string) {
-  const box = page.getByTestId("typed");
-  if (!(await box.isVisible())) await page.getByRole("button", { name: "Type instead" }).click();
-  await box.fill(text);
-  await page.getByTestId("send").click();
-}
+const openHindi = (page: Page) => openLanguage(page, "hi");
+const typeAndSend = dictate;
 
 test("a failed request shows a message, keeps the place, and works again on retry", async ({
   page,
@@ -34,9 +24,9 @@ test("a failed request shows a message, keeps the place, and works again on retr
 
   await typeAndSend(page, "मुझे बैंक में खाता खुलवाना है");
   await expect(page.getByTestId("error")).toContainText(/connection|server/i);
-  await expect(page.getByTestId("mic")).toHaveAttribute("data-status", "idle");
+  await waitReady(page);
 
-  await page.getByRole("button", { name: "OK" }).click();
+  await page.getByRole("button", { name: "Dismiss" }).click();
   await expect(page.getByTestId("error")).toHaveCount(0);
 
   blocked = false; // the network is back: the same session carries on
@@ -85,21 +75,6 @@ test("if the server cannot be reached at all, the first screen says so", async (
   await expect(page.getByTestId("error")).toContainText(/cannot reach the server/i);
 });
 
-test("a blocked microphone gives a clear message and typing still works", async ({ page }) => {
-  await page.addInitScript(() => {
-    navigator.mediaDevices.getUserMedia = () =>
-      Promise.reject(new DOMException("Permission denied", "NotAllowedError"));
-  });
-  await page.goto("/?sound=0"); // auto-listen is ON: it will try the microphone right away
-  await page.locator('[data-language="hi"]').click();
-  await expect(page.getByTestId("error")).toContainText(/microphone is blocked/i, {
-    timeout: 90_000,
-  });
-  await page.getByRole("button", { name: "OK" }).click();
-  await typeAndSend(page, "मुझे बैंक में खाता खुलवाना है");
-  await expect(page.getByTestId("field-label")).toBeVisible({ timeout: 90_000 });
-});
-
 test("reloading mid-conversation starts cleanly and the old session is gone", async ({
   page,
   request,
@@ -123,7 +98,7 @@ test("uploading a fillable PDF starts a conversation about that form", async ({ 
     .getByTestId("file")
     .setInputFiles(path.join(FORMS, "derived/ujjwala_kyc_v5_en.fillable.pdf"));
   await expect(page.getByTestId("field-label")).toBeVisible({ timeout: 120_000 });
-  await expect(page.getByTestId("form-peek")).toBeVisible();
+  await expect(page.getByTestId("current-field")).toBeVisible();
 });
 
 test("a file that is not a form is refused politely", async ({ page }) => {
@@ -135,28 +110,5 @@ test("a file that is not a form is refused politely", async ({ page }) => {
   });
   await expect(page.getByTestId("error")).toBeVisible({ timeout: 60_000 });
   // still on the same screen, still usable
-  await expect(page.getByTestId("mic")).toBeVisible();
-});
-
-test("every screen is usable on a small phone", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 640 });
-  const shots = path.resolve(__dirname, "../test-results/screens");
-  await page.goto("/?autolisten=0&sound=0");
-  await page.screenshot({ path: path.join(shots, "1-language.png") });
-
-  await page.locator('[data-language="hi"]').click();
-  await expect(page.getByTestId("caption")).not.toBeEmpty();
-  await expect(page.getByTestId("mic")).toHaveAttribute("data-status", "idle", { timeout: 90_000 });
-  await page.screenshot({ path: path.join(shots, "2-need.png"), fullPage: true });
-
-  await typeAndSend(page, "मुझे बैंक में खाता खुलवाना है");
-  await expect(page.getByTestId("form-peek")).toBeVisible({ timeout: 90_000 });
-  await expect(page.getByTestId("mic")).toHaveAttribute("data-status", "idle", { timeout: 90_000 });
-  await page.screenshot({ path: path.join(shots, "3-talk.png"), fullPage: true });
-
-  // nothing overflows sideways on a narrow screen
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(1);
+  await expect(page.getByTestId("answer")).toBeVisible();
 });

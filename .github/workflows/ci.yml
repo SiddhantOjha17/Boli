@@ -18,7 +18,7 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pyright
-      # Unit + integration only. Live (real Sarvam/Claude) and wispr suites are excluded by default.
+      # Unit + integration only. The live suite (real Sarvam/Claude) is excluded by default.
       - run: uv run pytest
 
   web:

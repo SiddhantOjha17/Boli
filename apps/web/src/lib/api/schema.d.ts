@@ -89,6 +89,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/sessions/{session_id}/change": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change
+         * @description From the review: ask one field again.
+         */
+        post: operations["change_sessions__session_id__change_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/sessions/{session_id}/form": {
         parameters: {
             query?: never;
@@ -106,20 +126,20 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/sessions/{session_id}/hear": {
+    "/sessions/{session_id}/layout": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
-        put?: never;
         /**
-         * Hear
-         * @description The body is the recorded answer: 16 kHz mono 16-bit WAV (`Content-Type: audio/wav`).
+         * Layout
+         * @description Every field's place on the form (normalised 0-1) and its status, for the viewer.
          */
-        post: operations["hear_sessions__session_id__hear_post"];
+        get: operations["layout_sessions__session_id__layout_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -137,6 +157,26 @@ export interface paths {
         put?: never;
         /** Need */
         post: operations["need_sessions__session_id__need_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sessions/{session_id}/pages/{page}.png": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Page Image
+         * @description A clean picture of one page of the blank form.
+         */
+        get: operations["page_image_sessions__session_id__pages__page__png_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -177,26 +217,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/sessions/{session_id}/view": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * View
-         * @description A PNG of the form around one field with that spot highlighted.
-         */
-        get: operations["view_sessions__session_id__view_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -206,10 +226,25 @@ export interface components {
             /** File */
             file: string;
         };
+        /** ChangeFieldRequest */
+        ChangeFieldRequest: {
+            /** Field Id */
+            field_id: string;
+            /**
+             * Speak
+             * @default true
+             */
+            speak: boolean;
+        };
         /** ChooseFormRequest */
         ChooseFormRequest: {
             /** Form Id */
             form_id: string;
+            /**
+             * Speak
+             * @default true
+             */
+            speak: boolean;
         };
         /** FormSummary */
         FormSummary: {
@@ -242,6 +277,53 @@ export interface components {
             name: string;
             /** Status */
             status: string;
+        };
+        /** Layout */
+        Layout: {
+            /** Current */
+            current: string | null;
+            /** Fields */
+            fields: components["schemas"]["LayoutField"][];
+            /** Form Title */
+            form_title: string;
+            /** Pages */
+            pages: components["schemas"]["LayoutPage"][];
+        };
+        /** LayoutBox */
+        LayoutBox: {
+            /** H */
+            h: number;
+            /** W */
+            w: number;
+            /** X */
+            x: number;
+            /** Y */
+            y: number;
+        };
+        /** LayoutField */
+        LayoutField: {
+            /** Answer */
+            answer?: string | null;
+            /** Boxes */
+            boxes: components["schemas"]["LayoutBox"][];
+            /** Id */
+            id: string;
+            /** Page */
+            page: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "current" | "answered" | "todo" | "skipped" | "office";
+            /** Title */
+            title: string;
+        };
+        /** LayoutPage */
+        LayoutPage: {
+            /** Height */
+            height: number;
+            /** Width */
+            width: number;
         };
         /**
          * Phase
@@ -282,11 +364,6 @@ export interface components {
             field_label: string | null;
             /** Form Title */
             form_title: string | null;
-            /**
-             * Heard
-             * @description The transcript, when the turn came from speech
-             */
-            heard: string | null;
             /** Items */
             items: components["schemas"]["ReadbackItem"][];
             /**
@@ -301,6 +378,11 @@ export interface components {
             pdf_base64: string | null;
             phase: components["schemas"]["Phase"];
             progress: components["schemas"]["Progress"];
+            /**
+             * Result Pages Base64
+             * @description The finished form as one JPEG per page, only in the last reply
+             */
+            result_pages_base64: string[];
         };
         /** StartRequest */
         StartRequest: {
@@ -309,6 +391,12 @@ export interface components {
              * @description Language id, from GET /languages
              */
             language: string;
+            /**
+             * Speak
+             * @description False skips the spoken audio (saves credits)
+             * @default true
+             */
+            speak: boolean;
         };
         /** StartResponse */
         StartResponse: {
@@ -318,6 +406,12 @@ export interface components {
         };
         /** TextRequest */
         TextRequest: {
+            /**
+             * Speak
+             * @description False skips the spoken audio
+             * @default true
+             */
+            speak: boolean;
             /** Text */
             text: string;
         };
@@ -465,6 +559,41 @@ export interface operations {
             };
         };
     };
+    change_sessions__session_id__change_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeFieldRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReplyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     choose_sessions__session_id__form_post: {
         parameters: {
             query?: never;
@@ -500,7 +629,7 @@ export interface operations {
             };
         };
     };
-    hear_sessions__session_id__hear_post: {
+    layout_sessions__session_id__layout_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -517,7 +646,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ReplyOut"];
+                    "application/json": components["schemas"]["Layout"];
                 };
             };
             /** @description Validation Error */
@@ -554,6 +683,38 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ReplyOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    page_image_sessions__session_id__pages__page__png_get: {
+        parameters: {
+            query?: {
+                width?: number;
+            };
+            header?: never;
+            path: {
+                session_id: string;
+                page: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -603,7 +764,9 @@ export interface operations {
     };
     upload_sessions__session_id__upload_post: {
         parameters: {
-            query?: never;
+            query?: {
+                speak?: boolean;
+            };
             header?: never;
             path: {
                 session_id: string;
@@ -624,37 +787,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ReplyOut"];
                 };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    view_sessions__session_id__view_get: {
-        parameters: {
-            query: {
-                field_id: string;
-            };
-            header?: never;
-            path: {
-                session_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
             /** @description Validation Error */
             422: {

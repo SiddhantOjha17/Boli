@@ -1,10 +1,10 @@
 import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
-// Browser tests run against the REAL backend and real services (no mocks): they need the API keys
-// in the repo-root .env and cost a little money. Start with `make test-e2e`.
+// Browser tests run against the REAL backend (no mocks): they need the API keys in the repo-root
+// .env. They always run with ?sound=0, which also tells the server not to make speech, so they do
+// not spend text-to-speech credits. Start with `make test-e2e`.
 const repo = path.resolve(__dirname, "../..");
-const fakeMic = path.join(repo, "fixtures/audio/generated/e2e/need-hi.wav");
 
 export default defineConfig({
   testDir: "./e2e",
@@ -15,16 +15,6 @@ export default defineConfig({
   use: {
     baseURL: process.env.E2E_BASE_URL ?? "http://localhost:3000",
     ...devices["Pixel 7"],
-    permissions: ["microphone"],
-    launchOptions: {
-      args: [
-        "--use-fake-ui-for-media-stream",
-        "--use-fake-device-for-media-stream",
-        // %noloop: play the clip once, then silence, so the end-of-speech detector fires
-        `--use-file-for-fake-audio-capture=${fakeMic}%noloop`,
-        "--autoplay-policy=no-user-gesture-required",
-      ],
-    },
   },
   projects: [{ name: "mobile-chrome", use: {} }],
   webServer: process.env.E2E_BASE_URL

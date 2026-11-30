@@ -1,24 +1,130 @@
 @import "tailwindcss";
 
+/*
+ * Boli's look: a paper form on a desk, filled in with the same blue ink the finished PDF uses.
+ * One accent (vermilion, like a rubber stamp or a sindoor mark) for the thing to press next;
+ * highlighter yellow appears only on the form itself. Flat surfaces, hairline rules, no shadows
+ * to speak of.
+ */
+@theme {
+  --color-paper: #f4efe6;
+  --color-paper-deep: #ebe4d6;
+  --color-sheet: #fbf9f4;
+  --color-ink: #1b1a17;
+  --color-ink-2: #4a463f;
+  --color-ink-3: #6f695d;
+  --color-rule: #d9d1c0;
+  --color-rule-strong: #b9af98;
+  --color-stamp: #0a1f66;
+  --color-vermilion: #b9461c;
+  --color-vermilion-deep: #98380f;
+  --color-highlight: #ffd84d;
+  --color-alert: #a32a1f;
+  --color-done: #3f6b4a;
+
+  --font-serif:
+    var(--f-serif), var(--f-serif-hi), var(--f-serif-ta), var(--f-serif-bn), var(--f-serif-te),
+    var(--f-serif-kn), var(--f-serif-ml), var(--f-serif-gu), var(--f-serif-pa), var(--f-serif-or),
+    Georgia, "Times New Roman", serif;
+  --font-sans:
+    var(--f-sans), var(--f-sans-hi), var(--f-sans-ta), var(--f-sans-bn), var(--f-sans-te),
+    var(--f-sans-kn), var(--f-sans-ml), var(--f-sans-gu), var(--f-sans-pa), var(--f-sans-or),
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-paper: 3px;
+}
+
 :root {
   color-scheme: light;
 }
 
+html {
+  background: var(--color-paper);
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    "Noto Sans",
-    "Noto Sans Devanagari",
-    "Noto Sans Tamil",
-    "Noto Sans Bengali",
-    "Noto Sans Telugu",
-    "Noto Sans Kannada",
-    "Noto Sans Malayalam",
-    "Noto Sans Gujarati",
-    "Noto Sans Gurmukhi",
-    "Noto Sans Oriya",
-    sans-serif;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-size: 16px;
+  line-height: 1.5;
   -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+/* Indic scripts need more line height than Latin to keep their marks apart. */
+:lang(hi),
+:lang(mr),
+:lang(ta),
+:lang(bn),
+:lang(te),
+:lang(kn),
+:lang(ml),
+:lang(gu),
+:lang(pa),
+:lang(or) {
+  line-height: 1.65;
+}
+
+::selection {
+  background: var(--color-highlight);
+  color: var(--color-ink);
+}
+
+/* The answer box shows its own focus state on its frame, so the text area itself has no ring. */
+:focus-visible:not(textarea) {
+  outline: 2px solid var(--color-vermilion);
+  outline-offset: 2px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Small uppercase label used for section headings and counters. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+/* Areas the person must not fill (office use, signature): hatched like a "void" box. */
+.hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(27 26 23 / 0.16) 0 1px,
+    transparent 1px 6px
+  );
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.settle {
+  animation: settle 260ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settle {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
 }

@@ -2,14 +2,16 @@
 
 Single status file for the solo build. The plan lives in [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md); task IDs below match it. Update this file in the same commit as the work it describes.
 
-**Last updated:** 2026-11-29
-**Current milestone:** M6 done (web app, verified in a real browser). Next: M7 (demo hardening: real-phone test over ngrok, speed, failure paths). Wispr-dependent and browser-dependent items from M1 still open.
+**Last updated:** 2026-11-30
+**Current milestone:** M6 done, then the Boli change (below): renamed, Wispr Flow *app* instead of in-app speech recognition, new UI. Next: M7 (demo hardening: real-phone test over ngrok with Wispr's phone keyboard, failure paths).
+
+**Branches:** `main` is Boli. `sarvam-stt` is a frozen copy of the earlier SunKe version (Sarvam speech-to-text and the in-browser microphone). Older notes in this file about STT, the microphone, the Wispr API and the language matrix describe that branch.
 
 ## Blockers and waiting on
 
 | Item | Needed for | Status |
 | --- | --- | --- |
-| Wispr API key (goes in `.env` as `WISPR_API_KEY`) | M8 only | Not received. Everything else proceeds without it. |
+| Wispr API key | nothing | **No longer needed.** Boli uses the Wispr Flow app, which types into the answer box; there is no Wispr API in `main`. |
 | Real phone photo of a printed form (any of the five fixture forms, printed or on screen) | Proving M3.4 on real input | **Waiting on Siddhant** (synthetic photo tests pass meanwhile) |
 
 ## Progress
@@ -85,7 +87,7 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done and tested.
 - [ ] M7.3 Failure paths
 - [ ] M7.4 Honest-limits pitch content
 
-### M8. Wispr activation (blocked on key)
+### M8. Wispr (replaced by the Wispr Flow app approach, see the Boli change below; items kept for history)
 - [ ] M8.1 Key in place, contract tests green
 - [ ] M8.2 Language matrix for Wispr, launch list fixed
 - [ ] M8.3 Wispr vs Sarvam comparison
@@ -95,6 +97,17 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done and tested.
 
 ### M9. Stretch
 - [ ] M9.1 Check mode
+
+## The Boli change (2026-11-30)
+
+- [x] Renamed everything from SunKe to Boli (package, UI, docs, CI); `sarvam-stt` branch keeps the old state.
+- [x] Removed Sarvam STT, the Wispr API adapter, the microphone recorder and `/hear` from `main`. Spoken replies (Sarvam TTS) stay on; `?sound=0` now also stops the server producing speech (`speak=false`), so tests and UI work cost no TTS credits.
+- [x] Answer box built for dictation: always visible, focused after every reply, Enter sends, Shift+Enter newline, Send button, "ready for dictation" state.
+- [x] New API for a big form: `GET /sessions/{id}/pages/{n}.png?width=` (clean page), `GET /sessions/{id}/layout` (boxes normalised 0-1 with status), `POST /sessions/{id}/change` (change one answer from the review). The finished form comes back as JPEG pages too.
+- [x] New UI ("paper form and blue ink"): home with languages in their own scripts and a real filled form, two-pane workspace (form ~62% on a laptop; form on top and answer box pinned below on a phone, full-screen viewer), review with per-row Change, result with the finished form shown large.
+- [x] Placement fix found while making the home picture: a wrapped label ("... with him / her") and text-layer underscores no longer push the writing box out of its cell.
+- Tests: 393 offline backend tests, 39 web unit tests; browser tests rewritten (typing, Enter/Shift+Enter, focus after reply, viewer share of screen, current field in view, no sideways scroll at 360 px). Hindi browser flows need Sarvam translation and were not re-run in this change.
+- To verify by hand: Wispr desktop shortcut into the answer box; Wispr phone keyboard over `make demo`.
 
 ## Decisions log
 

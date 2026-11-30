@@ -2,7 +2,8 @@
 # Run the whole app and expose it on one public HTTPS URL, for trying it on a phone.
 # Usage: scripts/demo.sh        (Ctrl-C stops everything)
 #
-# Why a tunnel: phones only allow the microphone on HTTPS pages.
+# Why a tunnel: it gives your phone one public HTTPS address (no Wi-Fi setup, and the phone
+# keyboard with Wispr Flow works as normal).
 # Heads-up: anyone who has the URL can use the app, and it spends your Sarvam/Claude credits.
 set -euo pipefail
 cd "$(dirname "$0")/.."

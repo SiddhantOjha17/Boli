@@ -7,37 +7,29 @@ import { ConversationController } from "./controller";
 import { initialState, reducer, type State } from "./state";
 
 /**
- * Features that default to on and can be switched off in the address: ?autolisten=0 (do not start
- * the microphone by itself) and ?sound=0 (do not play spoken replies). Useful for typing-only use,
- * quiet places, and automated tests.
+ * ?sound=0 turns spoken replies off (quiet places, typing-only use, tests). The server is told
+ * too, so it does not generate speech nobody will hear.
  */
-function queryFlag(name: "autolisten" | "sound"): boolean {
+function soundEnabled(): boolean {
   if (typeof window === "undefined") return true;
-  return new URLSearchParams(window.location.search).get(name) !== "0";
+  return new URLSearchParams(window.location.search).get("sound") !== "0";
 }
 
 export interface Conversation {
   state: State;
-  /** Microphone input level, 0..1, while listening. */
-  level: number;
   controller: ConversationController;
 }
 
 export function useConversation(): Conversation {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const [level, setLevel] = useState(0);
-  const [controller] = useState(
-    () =>
-      new ConversationController(
-        new Api(),
-        new ReplyPlayer({ sound: queryFlag("sound") }),
-        dispatch,
-        setLevel,
-        {
-          autoListen: queryFlag("autolisten"),
-        },
-      ),
-  );
+  const [controller] = useState(() => {
+    const sound = soundEnabled();
+    return new ConversationController(
+      new Api(undefined, { speak: sound }),
+      new ReplyPlayer({ sound }),
+      dispatch,
+    );
+  });
 
   useEffect(() => {
     controller.sync(state);
@@ -54,5 +46,5 @@ export function useConversation(): Conversation {
 
   useEffect(() => () => controller.dispose(), [controller]);
 
-  return { state, level, controller };
+  return { state, controller };
 }

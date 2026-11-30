@@ -55,15 +55,27 @@ describe("Api", () => {
     expect(last.method).toBe("POST");
     expect(last.url).toBe("/sessions/abc/say");
     expect(last.type).toBe("application/json");
-    expect(JSON.parse(last.body.toString())).toEqual({ text: "नमस्ते" });
+    expect(JSON.parse(last.body.toString())).toEqual({ text: "नमस्ते", speak: true });
   });
 
-  it("sends recorded audio as raw WAV bytes", async () => {
-    const wav = new Uint8Array([82, 73, 70, 70, 1, 2, 3]);
-    await new Api(base).hear("abc", wav);
+  it("asks the server not to speak when sound is off", async () => {
+    await new Api(base, { speak: false }).say("abc", "hello");
+    expect(JSON.parse(seen.at(-1)!.body.toString())).toEqual({ text: "hello", speak: false });
+    await new Api(base, { speak: false }).upload("abc", new Blob(["x"]));
+    expect(seen.at(-1)!.url).toBe("/sessions/abc/upload?speak=false");
+  });
+
+  it("asks to change one field from the review", async () => {
+    await new Api(base).change("abc", "f3");
     const last = seen.at(-1)!;
-    expect(last.type).toBe("audio/wav");
-    expect(Array.from(last.body)).toEqual(Array.from(wav));
+    expect(last.url).toBe("/sessions/abc/change");
+    expect(JSON.parse(last.body.toString())).toEqual({ field_id: "f3", speak: true });
+  });
+
+  it("builds the page image address for the viewer", () => {
+    expect(new Api(base).pageUrl("abc", 1, 1200)).toBe(
+      `${base}/sessions/abc/pages/1.png?width=1200`,
+    );
   });
 
   it("uploads a form photo as multipart", async () => {
