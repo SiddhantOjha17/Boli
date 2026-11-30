@@ -75,22 +75,6 @@ def sarvam_checks() -> list[Result]:
     for model in ("bulbul:v3", "bulbul:v4-flash"):
         results.append(_timed(f"sarvam tts {model}", tts(model, None)))
 
-    def stt() -> str:
-        wav = next(iter(audio.values()))
-        r = httpx.post(
-            f"{base}/speech-to-text",
-            headers=headers,
-            files={"file": ("clip.wav", wav, "audio/wav")},
-            data={"model": "saaras:v4", "mode": "transcribe", "language_code": "hi-IN"},
-            timeout=60,
-        )
-        _raise_for_status(r)
-        body = r.json()
-        return f"{body['transcript']!r} lang={body.get('language_code')}"
-
-    if audio:
-        results.append(_timed("sarvam stt saaras:v4 (round trip of tts clip)", stt))
-
     def translate() -> str:
         r = httpx.post(
             f"{base}/translate",

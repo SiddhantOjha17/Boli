@@ -1,7 +1,8 @@
-"""The conversation engine: one voice turn in, one spoken reply out.
+"""The conversation engine: one typed or dictated turn in, one spoken reply out.
 
-Per turn: speech -> text (STT) -> understand (code for numbers/dates/codes, a Pydantic AI agent
-for everything else) -> state machine step -> lines in the person's language -> speech (TTS).
+Per turn: typed text (dictated with the Wispr app, or typed) -> understand (code for numbers,
+dates and codes; a Pydantic AI agent for everything else) -> state machine step -> lines in
+the person's language -> speech (TTS).
 The state machine in `flow.py` decides what happens; this module wires the parts together.
 """
 
@@ -9,7 +10,9 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from collections.abc import Callable
+from collections.abc import AsyncGenerator, Callable
+from contextlib import asynccontextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -19,7 +22,6 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from boli.adapters.errors import ProviderError
 from boli.adapters.llm.base import LLM
-from boli.adapters.stt.base import SpeechToText, SttContext
 from boli.adapters.text.base import Translator, Transliterator
 from boli.adapters.tts.base import TextToSpeech
 from boli.config.languages import Language, LanguageRegistry
@@ -31,12 +33,13 @@ from boli.forms.routing import RouteDecision, route_form
 from boli.forms.schema import FormField, FormSchema
 from boli.forms.store import FormStore
 from boli.pdf.prepare import PreparedFill, prepare_fill
-from boli.pdf.preview import render_field_view
+from boli.pdf.preview import render_page_png
 from boli.pdf.writer import FieldFill, fill_form
 from boli.privacy import SensitiveDataError
 from boli.session import flow
 from boli.session.agents import Intent, Interpretation, InterpretDeps, LanguageAgents
 from boli.session.capture import Captured, capture, is_code_field, speakable
+from boli.session.layout import Layout, build_layout
 from boli.session.narration import FieldBrief, Phrases
 from boli.session.quick import quick_intent
 from boli.session.state import Answer, Phase, Session
@@ -46,7 +49,26 @@ from boli.validators.result import Reason
 
 log = logging.getLogger("boli.engine")
 TTS_CHUNK_CHARS = 450
+
+# Whether the current call should produce spoken audio. Set at the public entry points so the
+# many internal helpers need no extra parameter; each call (task) has its own value.
+_SPEAKING: ContextVar[bool] = ContextVar("boli_speaking", default=True)
+
+
+@asynccontextmanager
+async def speaking(speak: bool) -> AsyncGenerator[None]:
+    token = _SPEAKING.set(speak)
+    try:
+        yield
+    finally:
+        _SPEAKING.reset(token)
+
+
 BRIEF_CONCURRENCY = 8
+
+
+class UnknownFormError(LookupError):
+    """The requested form id is not in the library."""
 
 
 class TextServices(Translator, Transliterator, Protocol):
@@ -89,7 +111,6 @@ class Services:
     text: TextServices
     registry: LanguageRegistry
     routing_model: str
-    stt: SpeechToText | None = None
     tts: TextToSpeech | None = None
     today: Callable[[], date] = date.today
 
@@ -111,7 +132,6 @@ class Reply(BaseModel):
     form_title: str | None = None
     items: list[ReadbackItem] = Field(default_factory=lambda: [])  # filled during read-back
     progress: tuple[int, int] = (0, 0)
-    heard: str | None = None  # the transcript, when the turn came from speech
     pdf: bytes | None = Field(default=None, exclude=True)
     attention: list[str] = Field(default_factory=lambda: [])  # fields to double-check on paper
 
@@ -152,15 +172,16 @@ class ConversationEngine:
 
     # ---------------------------------------------------------------- public API --------
 
-    async def start(self, language_id: str) -> tuple[Session, Reply]:
+    async def start(self, language_id: str, *, speak: bool = True) -> tuple[Session, Reply]:
         language = self._s.registry.get(language_id)
         session = self._s.store.create(language_id)
         phrases = await self._s.agents.phrases(language)
-        return session, await self._reply(session, [phrases.greeting])
+        async with speaking(speak):
+            return session, await self._reply(session, [phrases.greeting])
 
-    async def route_need(self, session_id: str, utterance: str) -> Reply:
+    async def route_need(self, session_id: str, utterance: str, *, speak: bool = True) -> Reply:
         """The person said what they need ('I need a loan'): find the form, or ask one question."""
-        async with self._lock(session_id):
+        async with self._lock(session_id), speaking(speak):
             session = self._s.store.get(session_id)
             language = self._language(session)
             library = await self._s.forms.library()
@@ -173,41 +194,27 @@ class ConversationEngine:
             form = next(f for f in library if f.id == decision.form_id)
             return await self._begin_form(session, form, None, [decision.spoken_reply])
 
-    async def choose_form(self, session_id: str, form_id: str) -> Reply:
-        async with self._lock(session_id):
+    async def choose_form(self, session_id: str, form_id: str, *, speak: bool = True) -> Reply:
+        async with self._lock(session_id), speaking(speak):
             session = self._s.store.get(session_id)
             form = await self._s.forms.get(form_id)
             if form is None:
-                raise KeyError(form_id)
+                raise UnknownFormError(form_id)
             return await self._begin_form(session, form, None, [])
 
-    async def upload_form(self, session_id: str, data: bytes) -> Reply:
+    async def upload_form(self, session_id: str, data: bytes, *, speak: bool = True) -> Reply:
         """The person photographed or uploaded the form they were handed."""
-        async with self._lock(session_id):
+        async with self._lock(session_id), speaking(speak):
             session = self._s.store.get(session_id)
             pdf = to_pdf(data)
             form = await self._s.reader.read(pdf)
             return await self._begin_form(session, form, pdf, [])
 
-    async def say(self, session_id: str, utterance: str) -> Reply:
-        """One turn from text (what the STT produced, or typed)."""
-        async with self._lock(session_id):
+    async def say(self, session_id: str, utterance: str, *, speak: bool = True) -> Reply:
+        """One turn from text: dictated with the Wispr app, or typed."""
+        async with self._lock(session_id), speaking(speak):
             session = self._s.store.get(session_id)
-            return await self._turn(session, utterance.strip(), heard=None)
-
-    async def hear(self, session_id: str, wav: bytes) -> Reply:
-        """One turn from audio: transcribe, then proceed as `say`."""
-        if self._s.stt is None:
-            raise RuntimeError("no speech-to-text configured")
-        async with self._lock(session_id):
-            session = self._s.store.get(session_id)
-            language = self._language(session)
-            context = await self._stt_context(session)
-            transcript = await self._s.stt.transcribe(wav, language, context)
-            if transcript.is_empty:
-                phrases = await self._s.agents.phrases(language)
-                return await self._reply(session, [phrases.not_understood], heard="")
-            return await self._turn(session, transcript.text.strip(), heard=transcript.text)
+            return await self._turn(session, utterance.strip())
 
     def wipe(self, session_id: str) -> None:
         self._s.store.wipe(session_id)
@@ -238,15 +245,6 @@ class ConversationEngine:
             log.warning("routing failed: status=%s", exc.status)
             return None
 
-    async def _stt_context(self, session: Session) -> SttContext | None:
-        if session.form is None or session.phase is Phase.CHOOSING_FORM:
-            return SttContext(question=session.last_prompt)
-        field = flow.current_field(session)
-        hints: tuple[str, ...] = ()
-        if field is not None and field.options and not flow.expects_sensitive(field):
-            hints = tuple(o.label for o in field.options)[:50]
-        return SttContext(question=session.last_prompt, hints=hints)
-
     async def _brief(self, session: Session, field: FormField) -> FieldBrief:
         assert session.form is not None
         return await self._s.agents.brief(session.form, field, self._language(session))
@@ -262,7 +260,7 @@ class ConversationEngine:
         await asyncio.gather(*(one(f) for f in session.form.fillable_fields()))
 
     async def _voice(self, session: Session, lines: list[str]) -> list[bytes]:
-        if self._s.tts is None or not lines:
+        if self._s.tts is None or not lines or not _SPEAKING.get():
             return []
         language = self._language(session)
         tts = self._s.tts
@@ -276,7 +274,6 @@ class ConversationEngine:
         session: Session,
         lines: list[str],
         *,
-        heard: str | None = None,
         pdf: bytes | None = None,
         attention: list[str] | None = None,
         last_prompt: str | None = None,
@@ -302,7 +299,6 @@ class ConversationEngine:
             form_title=session.form.title if session.form else None,
             items=items,
             progress=flow.progress(session) if session.form is not None else (0, 0),
-            heard=heard,
             pdf=pdf,
             attention=attention or [],
         )
@@ -340,32 +336,41 @@ class ConversationEngine:
             fields.append(field)
         return form.model_copy(update={"fields": tuple(fields)})
 
-    async def field_view(self, session_id: str, field_id: str) -> bytes:
-        """A picture of the form around one field, highlighted, for the screen."""
+    async def layout(self, session_id: str) -> Layout:
+        """Where each field sits on the page and how far the person has got."""
         session = self._s.store.get(session_id)
-        if session.form is None or session.pdf is None:
+        if session.form is None:
             raise flow.FlowError("no form chosen yet")
-        field = session.form.field(field_id)
-        return await asyncio.to_thread(render_field_view, session.pdf, field)
+        briefs: dict[str, FieldBrief] = {}
+        for field in session.form.fields:
+            if field.fillable:
+                briefs[field.id] = await self._brief(session, field)
+        return build_layout(session, briefs)
+
+    async def page_image(self, session_id: str, page: int, width_px: int) -> bytes:
+        """A clean picture of one page of the blank form."""
+        session = self._s.store.get(session_id)
+        if session.pdf is None:
+            raise flow.FlowError("no form chosen yet")
+        return await asyncio.to_thread(render_page_png, session.pdf, page, width_px=width_px)
 
     # --------------------------------------------------------------- the turn ----------
 
-    async def _turn(self, session: Session, utterance: str, *, heard: str | None) -> Reply:
+    async def _turn(self, session: Session, utterance: str) -> Reply:
         language = self._language(session)
         phrases = await self._s.agents.phrases(language)
         if not utterance:
-            return await self._reply(session, [phrases.not_understood], heard=heard)
+            return await self._reply(session, [phrases.not_understood])
 
         if session.phase is Phase.CHOOSING_FORM:
             library = await self._s.forms.library()
             decision = await self._route(utterance, language, library)
             if decision is None:
-                return await self._reply(session, [phrases.not_understood], heard=heard)
+                return await self._reply(session, [phrases.not_understood])
             if decision.form_id is None:
-                return await self._reply(session, [decision.spoken_reply], heard=heard)
+                return await self._reply(session, [decision.spoken_reply])
             form = next(f for f in library if f.id == decision.form_id)
-            reply = await self._begin_form(session, form, None, [decision.spoken_reply])
-            return reply.model_copy(update={"heard": heard})
+            return await self._begin_form(session, form, None, [decision.spoken_reply])
 
         if session.phase in (Phase.COLLECTING, Phase.CORRECTING):
             reply = await self._answering(session, utterance, phrases)
@@ -375,7 +380,7 @@ class ConversationEngine:
             reply = await self._readback(session, utterance, phrases)
         else:
             reply = await self._reply(session, [phrases.form_ready])
-        return reply.model_copy(update={"heard": heard})
+        return reply
 
     async def _interpret(
         self,

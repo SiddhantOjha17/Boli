@@ -30,22 +30,17 @@ def test_urdu_is_not_offered_because_sarvam_cannot_speak_it() -> None:
         get_registry().get("ur")
 
 
-def test_unlisted_wispr_languages_are_flagged_not_supported() -> None:
-    marathi = get_registry().get("mr")
-    assert marathi.wispr_code is None
-    assert not marathi.wispr_supported
-    assert marathi.status == "to_test"
-
-
-def test_speakable_requires_tts_and_stt() -> None:
-    assert all(lang.tts and lang.stt_sarvam for lang in get_registry().speakable())
+def test_speakable_is_exactly_the_languages_with_speech_output() -> None:
+    registry = get_registry()
+    assert registry.speakable() == tuple(lang for lang in registry.languages if lang.tts)
+    assert len(registry.speakable()) == 11
 
 
 def test_duplicate_ids_are_rejected(tmp_path: Path) -> None:
     path = tmp_path / "languages.yaml"
     entry = (
         "{id: hi, script: DEVANAGARI, name: x, english_name: Hindi, sarvam_code: hi-IN, "
-        "wispr_code: hi, tts: true, stt_sarvam: true, status: confirmed}"
+        "tts: true, status: confirmed}"
     )
     path.write_text(f"languages:\n  - {entry}\n  - {entry}\n", encoding="utf-8")
     with pytest.raises(ValidationError, match="duplicate language ids"):

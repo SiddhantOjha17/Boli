@@ -1,22 +1,19 @@
 # Language registry. Nothing language-specific is hardcoded anywhere else.
 #
-# sarvam_code: BCP-47 code used by Sarvam STT/TTS/translate. (Odia is `od-IN` in the real API
+# sarvam_code: BCP-47 code used by Sarvam TTS/translate/transliterate. (Odia is `od-IN` in the real API
 #              reference, although one guide page says `or-IN`.)
-# wispr_code:  ISO 639-1 code sent to Wispr (null = not listed by Wispr; must be tested).
 # tts:         Sarvam Bulbul can speak it.
-# stt_sarvam:  Sarvam Saaras can transcribe it.
 # script:      Unicode script name (as in `unicodedata.name`), used to detect text already in the target script.
-# status:      "confirmed" = listed by the vendors, "to_test" = must pass the language matrix
-#              (M1.6 for Sarvam, M8.2 for Wispr) before it is offered to users.
+# status:      "confirmed" = checked end to end, "to_test" = offered but less tested.
 languages:
-  - {id: hi, script: DEVANAGARI, name: "हिन्दी",    english_name: Hindi,     sarvam_code: hi-IN, wispr_code: hi, tts: true,  stt_sarvam: true, status: confirmed}
-  - {id: en, script: LATIN, name: "English",   english_name: English,   sarvam_code: en-IN, wispr_code: en, tts: true,  stt_sarvam: true, status: confirmed}
-  - {id: ta, script: TAMIL, name: "தமிழ்",     english_name: Tamil,     sarvam_code: ta-IN, wispr_code: ta, tts: true,  stt_sarvam: true, status: confirmed}
-  - {id: bn, script: BENGALI, name: "বাংলা",     english_name: Bengali,   sarvam_code: bn-IN, wispr_code: bn, tts: true,  stt_sarvam: true, status: confirmed}
-  - {id: mr, script: DEVANAGARI, name: "मराठी",     english_name: Marathi,   sarvam_code: mr-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
-  - {id: te, script: TELUGU, name: "తెలుగు",    english_name: Telugu,    sarvam_code: te-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
-  - {id: kn, script: KANNADA, name: "ಕನ್ನಡ",     english_name: Kannada,   sarvam_code: kn-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
-  - {id: ml, script: MALAYALAM, name: "മലയാളം",   english_name: Malayalam, sarvam_code: ml-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
-  - {id: gu, script: GUJARATI, name: "ગુજરાતી",   english_name: Gujarati,  sarvam_code: gu-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
-  - {id: pa, script: GURMUKHI, name: "ਪੰਜਾਬੀ",    english_name: Punjabi,   sarvam_code: pa-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
-  - {id: or, script: ORIYA, name: "ଓଡ଼ିଆ",     english_name: Odia,      sarvam_code: od-IN, wispr_code: null, tts: true, stt_sarvam: true, status: to_test}
+  - {id: hi, script: DEVANAGARI, name: "हिन्दी",    english_name: Hindi,     sarvam_code: hi-IN, tts: true,  status: confirmed}
+  - {id: en, script: LATIN, name: "English",   english_name: English,   sarvam_code: en-IN, tts: true,  status: confirmed}
+  - {id: ta, script: TAMIL, name: "தமிழ்",     english_name: Tamil,     sarvam_code: ta-IN, tts: true,  status: confirmed}
+  - {id: bn, script: BENGALI, name: "বাংলা",     english_name: Bengali,   sarvam_code: bn-IN, tts: true,  status: confirmed}
+  - {id: mr, script: DEVANAGARI, name: "मराठी",     english_name: Marathi,   sarvam_code: mr-IN, tts: true, status: to_test}
+  - {id: te, script: TELUGU, name: "తెలుగు",    english_name: Telugu,    sarvam_code: te-IN, tts: true, status: to_test}
+  - {id: kn, script: KANNADA, name: "ಕನ್ನಡ",     english_name: Kannada,   sarvam_code: kn-IN, tts: true, status: to_test}
+  - {id: ml, script: MALAYALAM, name: "മലയാളം",   english_name: Malayalam, sarvam_code: ml-IN, tts: true, status: to_test}
+  - {id: gu, script: GUJARATI, name: "ગુજરાતી",   english_name: Gujarati,  sarvam_code: gu-IN, tts: true, status: to_test}
+  - {id: pa, script: GURMUKHI, name: "ਪੰਜਾਬੀ",    english_name: Punjabi,   sarvam_code: pa-IN, tts: true, status: to_test}
+  - {id: or, script: ORIYA, name: "ଓଡ଼ିଆ",     english_name: Odia,      sarvam_code: od-IN, tts: true, status: to_test}

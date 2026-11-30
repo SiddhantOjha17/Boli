@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 
 from boli.adapters.llm.claude import ClaudeLLM
-from boli.adapters.stt.factory import make_stt
 from boli.adapters.text.sarvam import SarvamText
 from boli.adapters.tts.sarvam import SarvamTTS
 from boli.config.languages import get_registry
@@ -41,7 +40,6 @@ async def build_services(settings: Settings | None = None, var_dir: Path = VAR_D
         text=SarvamText(sarvam_key, settings.sarvam_base_url),
         registry=get_registry(),
         routing_model=settings.claude_voice_model,
-        stt=make_stt(settings),
         tts=SarvamTTS(sarvam_key, settings.sarvam_base_url),
     )
 

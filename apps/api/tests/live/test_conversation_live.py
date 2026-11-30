@@ -2,7 +2,8 @@
 """A whole conversation with the real stack: Pydantic AI agents (Claude Haiku), Sarvam translate
 and speech, the vision-extracted Hindi Jan Dhan form, and a real PDF at the end.
 
-The person's side is scripted text (what the STT would have produced). Run with `make test-live`.
+The person's side is scripted text (what dictation with the Wispr app would have typed).
+Run with `make test-live`.
 """
 
 from __future__ import annotations

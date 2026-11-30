@@ -24,14 +24,8 @@ class Language(BaseModel):
     english_name: str
     script: str  # Unicode script name, e.g. DEVANAGARI, TAMIL, LATIN
     sarvam_code: str
-    wispr_code: str | None
     tts: bool
-    stt_sarvam: bool
     status: Literal["confirmed", "to_test"]
-
-    @property
-    def wispr_supported(self) -> bool:
-        return self.wispr_code is not None
 
 
 class LanguageRegistry(BaseModel):
@@ -54,8 +48,9 @@ class LanguageRegistry(BaseModel):
         raise UnknownLanguageError(language_id)
 
     def speakable(self) -> tuple[Language, ...]:
-        """Languages we can both understand and speak back (the minimum for a conversation)."""
-        return tuple(lang for lang in self.languages if lang.tts and lang.stt_sarvam)
+        """Languages Boli can speak replies in. What the person dictates comes from the Wispr
+        app, so which languages it can transcribe is configured there, not here."""
+        return tuple(lang for lang in self.languages if lang.tts)
 
 
 def load_registry(path: Path = REGISTRY_PATH) -> LanguageRegistry:

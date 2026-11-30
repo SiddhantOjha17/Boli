@@ -11,7 +11,7 @@ from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 
-from boli.adapters.errors import AudioFormatError, ProviderError
+from boli.adapters.errors import ProviderError
 from boli.api.schemas import (
     ChooseFormRequest,
     FormSummary,
@@ -22,18 +22,18 @@ from boli.api.schemas import (
     TextRequest,
 )
 from boli.api.wiring import build_engine, build_services
-from boli.audio import require_speech_wav
 from boli.config.languages import UnknownLanguageError, get_registry
 from boli.forms.pdfio import PdfError
 from boli.forms.reader import VisionUnavailableError
+from boli.pdf.preview import NoSuchPageError
 from boli.privacy import RedactingFormatter
-from boli.session.engine import ConversationEngine, Services
+from boli.session.engine import ConversationEngine, Services, UnknownFormError
 from boli.session.flow import FlowError
+from boli.session.layout import Layout
 from boli.session.store import UnknownSessionError
 
 log = logging.getLogger("boli.api")
 MAX_UPLOAD_BYTES = 15 * 1024 * 1024
-MAX_AUDIO_BYTES = 2 * 1024 * 1024
 
 
 class HealthOut(BaseModel):
@@ -90,10 +90,6 @@ def create_app(services: Services | None = None) -> FastAPI:
     async def _bad_file(_: Request, exc: PdfError) -> JSONResponse:  # pyright: ignore[reportUnusedFunction]
         return problem(400, str(exc))
 
-    @app.exception_handler(AudioFormatError)
-    async def _bad_audio(_: Request, exc: AudioFormatError) -> JSONResponse:  # pyright: ignore[reportUnusedFunction]
-        return problem(400, str(exc))
-
     @app.exception_handler(FlowError)
     async def _bad_state(_: Request, exc: FlowError) -> JSONResponse:  # pyright: ignore[reportUnusedFunction]
         return problem(409, str(exc))
@@ -140,52 +136,55 @@ def create_app(services: Services | None = None) -> FastAPI:
 
     @app.post("/sessions", response_model=StartResponse)
     async def start(body: StartRequest, engine: Engine) -> StartResponse:  # pyright: ignore[reportUnusedFunction]
-        session, reply = await engine.start(body.language)
+        session, reply = await engine.start(body.language, speak=body.speak)
         return StartResponse(session_id=session.id, reply=ReplyOut.from_reply(reply))
 
     @app.post("/sessions/{session_id}/need", response_model=ReplyOut)
     async def need(session_id: str, body: TextRequest, engine: Engine) -> ReplyOut:  # pyright: ignore[reportUnusedFunction]
-        return ReplyOut.from_reply(await engine.route_need(session_id, body.text))
+        return ReplyOut.from_reply(await engine.route_need(session_id, body.text, speak=body.speak))
 
     @app.post("/sessions/{session_id}/form", response_model=ReplyOut)
     async def choose(session_id: str, body: ChooseFormRequest, engine: Engine) -> ReplyOut:  # pyright: ignore[reportUnusedFunction]
         try:
-            return ReplyOut.from_reply(await engine.choose_form(session_id, body.form_id))
-        except KeyError as exc:
+            return ReplyOut.from_reply(
+                await engine.choose_form(session_id, body.form_id, speak=body.speak)
+            )
+        except UnknownFormError as exc:
             raise HTTPException(404, "no such form in the library") from exc
 
     @app.post("/sessions/{session_id}/upload", response_model=ReplyOut)
     async def upload(  # pyright: ignore[reportUnusedFunction]
-        session_id: str, engine: Engine, file: Annotated[UploadFile, File()]
+        session_id: str,
+        engine: Engine,
+        file: Annotated[UploadFile, File()],
+        speak: bool = True,
     ) -> ReplyOut:
         data = await file.read(MAX_UPLOAD_BYTES + 1)
         if len(data) > MAX_UPLOAD_BYTES:
             raise HTTPException(413, "file is too large")
-        return ReplyOut.from_reply(await engine.upload_form(session_id, data))
+        return ReplyOut.from_reply(await engine.upload_form(session_id, data, speak=speak))
 
     @app.post("/sessions/{session_id}/say", response_model=ReplyOut)
     async def say(session_id: str, body: TextRequest, engine: Engine) -> ReplyOut:  # pyright: ignore[reportUnusedFunction]
-        return ReplyOut.from_reply(await engine.say(session_id, body.text))
+        return ReplyOut.from_reply(await engine.say(session_id, body.text, speak=body.speak))
 
-    @app.post("/sessions/{session_id}/hear", response_model=ReplyOut)
-    async def hear(session_id: str, request: Request, engine: Engine) -> ReplyOut:  # pyright: ignore[reportUnusedFunction]
-        """The body is the recorded answer: 16 kHz mono 16-bit WAV (`Content-Type: audio/wav`)."""
-        wav = await request.body()
-        if len(wav) > MAX_AUDIO_BYTES:
-            raise HTTPException(413, "recording is too long")
-        require_speech_wav(wav)
-        return ReplyOut.from_reply(await engine.hear(session_id, wav))
+    @app.get("/sessions/{session_id}/layout", response_model=Layout)
+    async def layout(session_id: str, engine: Engine) -> Layout:  # pyright: ignore[reportUnusedFunction]
+        """Every field's place on the form (normalised 0-1) and its status, for the viewer."""
+        return await engine.layout(session_id)
 
-    @app.get("/sessions/{session_id}/view", response_class=Response)
-    async def view(session_id: str, field_id: str, engine: Engine) -> Response:  # pyright: ignore[reportUnusedFunction]
-        """A PNG of the form around one field with that spot highlighted."""
+    @app.get("/sessions/{session_id}/pages/{page}.png", response_class=Response)
+    async def page_image(  # pyright: ignore[reportUnusedFunction]
+        session_id: str, page: int, engine: Engine, width: int = 1400
+    ) -> Response:
+        """A clean picture of one page of the blank form."""
         try:
-            png = await engine.field_view(session_id, field_id)
-        except KeyError as exc:
-            raise HTTPException(404, "no such field") from exc
-        except ValueError as exc:
-            raise HTTPException(404, str(exc)) from exc
-        return Response(content=png, media_type="image/png", headers={"Cache-Control": "no-store"})
+            png = await engine.page_image(session_id, page, width)
+        except NoSuchPageError as exc:
+            raise HTTPException(404, "no such page") from exc
+        return Response(
+            content=png, media_type="image/png", headers={"Cache-Control": "private, max-age=600"}
+        )
 
     @app.delete("/sessions/{session_id}", status_code=204)
     def end(session_id: str, engine: Engine) -> Response:  # pyright: ignore[reportUnusedFunction]

@@ -10,8 +10,6 @@ from collections.abc import AsyncIterator
 import pytest
 
 from boli.adapters.llm.claude import ClaudeLLM
-from boli.adapters.stt.sarvam import SarvamSTT
-from boli.adapters.stt.wispr import WisprSTT
 from boli.adapters.text.sarvam import SarvamText
 from boli.adapters.tts.sarvam import SarvamTTS
 from boli.config.settings import MissingSettingError, Settings, get_settings
@@ -25,27 +23,11 @@ def _require(settings: Settings, name: str) -> str:
 
 
 @pytest.fixture
-async def sarvam_stt() -> AsyncIterator[SarvamSTT]:
-    settings = get_settings()
-    stt = SarvamSTT(_require(settings, "sarvam_api_key"), settings.sarvam_base_url)
-    yield stt
-    await stt.aclose()
-
-
-@pytest.fixture
 async def sarvam_tts() -> AsyncIterator[SarvamTTS]:
     settings = get_settings()
     tts = SarvamTTS(_require(settings, "sarvam_api_key"), settings.sarvam_base_url)
     yield tts
     await tts.aclose()
-
-
-@pytest.fixture
-async def wispr_stt() -> AsyncIterator[WisprSTT]:
-    settings = get_settings()
-    stt = WisprSTT(_require(settings, "wispr_api_key"), settings.wispr_base_url)
-    yield stt
-    await stt.aclose()
 
 
 @pytest.fixture
@@ -109,7 +91,6 @@ async def stack(wire: WireRecorder) -> AsyncIterator[tuple[ConversationEngine, S
     await forms.seed(load_schema_files(REPO_ROOT / "fixtures" / "forms" / "schemas"))
     claude = ClaudeLLM(anthropic_key)
     text = _SarvamText(sarvam_key, settings.sarvam_base_url)
-    stt = SarvamSTT(sarvam_key, settings.sarvam_base_url)
     tts = SarvamTTS(sarvam_key, settings.sarvam_base_url)
     hider = Redactor()
     services = Services(
@@ -128,11 +109,9 @@ async def stack(wire: WireRecorder) -> AsyncIterator[tuple[ConversationEngine, S
         text=text,
         registry=get_registry(),
         routing_model=settings.claude_voice_model,
-        stt=stt,
         tts=tts,
     )
     yield ConversationEngine(services), services
     await http.aclose()
     await text.aclose()
-    await stt.aclose()
     await tts.aclose()

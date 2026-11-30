@@ -1,12 +1,9 @@
 # pyright: reportUnknownMemberType=false, reportUnknownVariableType=false
 # pyright: reportUnknownArgumentType=false
-"""More scenarios against the real stack: tick boxes, uploads, other languages, the audio path,
-and what happens at the PDF when answers are awkward."""
+"""More scenarios against the real stack: tick boxes, uploads, other languages, and what happens
+at the PDF when answers are awkward."""
 
 from __future__ import annotations
-
-import io
-import wave
 
 import numpy as np
 import pymupdf
@@ -20,7 +17,6 @@ from boli.session import flow
 from boli.session.engine import ConversationEngine, Services
 from boli.session.state import Phase
 from boli.text import detect_script
-from tests.helpers import make_wav
 from tests.live.scenarios import (
     AADHAAR,
     FORMS,
@@ -134,7 +130,9 @@ async def test_uploading_a_photo_of_a_form_works_end_to_end_to_the_first_questio
     assert reply.phase is Phase.COLLECTING
     assert reply.field_id is not None
     # the picture of the form works for a photographed form too
-    png = await engine.field_view(session.id, reply.field_id)
+    layout = await engine.layout(session.id)
+    assert layout.current == reply.field_id
+    png = await engine.page_image(session.id, 0, 900)
     assert png[:4] == b"\x89PNG"
     assert cv2 is not None
 
@@ -225,60 +223,6 @@ async def test_an_english_name_on_a_tamil_form_is_flagged_for_a_check_when_unsur
     assert done.phase is Phase.DONE
     assert done.pdf is not None
     assert done.attention, "a doubtful transliteration must be flagged for the person to check"
-
-
-# ---- the audio path ------------------------------------------------------------------------
-
-
-@pytest.mark.live
-async def test_silence_and_noise_are_handled_without_losing_the_place(stack: Stack) -> None:
-    engine, services = stack
-    form_id = await mini_form(services, HINDI_PDF, ["पूरा नाम"])
-    session, first = await begin(engine, services, "hi", form_id)
-    p = await phrases(services, "hi")
-
-    silence = make_wav(1.5, frequency=0.0)
-    r = await engine.hear(session.id, silence)
-    assert r.lines == [p.not_understood]
-    assert r.field_id == first.field_id
-
-    rng = np.random.default_rng(1)
-    noise = (rng.normal(0, 3000, 16_000).astype(np.int16)).tobytes()
-    buf = io.BytesIO()
-    with wave.open(buf, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(16_000)
-        w.writeframes(noise)
-    r = await engine.hear(session.id, buf.getvalue())
-    assert r.lines, "noise must still get a reply"
-    assert r.phase in (Phase.COLLECTING, Phase.CONFIRMING)
-
-
-@pytest.mark.live
-async def test_a_spoken_name_through_the_real_speech_path(stack: Stack) -> None:
-    engine, services = stack
-    form_id = await mini_form(services, HINDI_PDF, ["पूरा नाम", "टेलीफोन"])
-    session, _ = await begin(engine, services, "hi", form_id)
-    assert services.tts is not None
-    hindi = services.registry.get("hi")
-
-    async def speak(text: str) -> bytes:
-        assert services.tts is not None
-        return (await services.tts.synthesize(text, hindi, sample_rate=16_000)).wav
-
-    r = await engine.hear(session.id, await speak("मेरा नाम सुनीता देवी है"))
-    assert r.phase is Phase.CONFIRMING
-    assert r.heard
-    assert "सुनीता" in r.text
-    r = await engine.hear(session.id, await speak("हाँ"))
-    assert r.phase is Phase.COLLECTING
-
-    r = await engine.hear(session.id, await speak("नौ आठ सात छह पाँच चार तीन दो एक शून्य"))
-    assert r.phase is Phase.CONFIRMING
-    assert MOBILE[:4] in r.text.replace(" ", "")
-    r = await engine.hear(session.id, await speak("हाँ"))
-    assert r.phase is Phase.READBACK
 
 
 # ---- awkward answers at the PDF ------------------------------------------------------------

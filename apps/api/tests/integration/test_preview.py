@@ -7,65 +7,45 @@ import pytest
 from PIL import Image
 
 from boli.config.settings import REPO_ROOT
-from boli.forms.schema import FormSchema
-from boli.pdf.preview import HIGHLIGHT, render_field_view
+from boli.pdf.preview import NoSuchPageError, render_page_png
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 
 
-def load(name: str) -> tuple[bytes, FormSchema]:
-    pdf = (FORMS / f"{name}.pdf").read_bytes()
-    schema = FormSchema.model_validate_json((FORMS / "schemas" / f"{name}.schema.json").read_text())
-    return pdf, schema
+def png_size(data: bytes) -> tuple[int, int]:
+    return Image.open(io.BytesIO(data)).size
 
 
-def amber_pixels(png: bytes) -> int:
-    pixels = np.asarray(Image.open(io.BytesIO(png)).convert("RGB")).astype(int)
-    target = [int(c * 255) for c in HIGHLIGHT]
-    close = (
-        (np.abs(pixels[..., 0] - target[0]) < 40)
-        & (np.abs(pixels[..., 1] - target[1]) < 60)
-        & (pixels[..., 2] < 150)
-    )
-    return int(close.sum())
+def test_a_page_renders_at_the_requested_width_with_the_right_shape() -> None:
+    pdf = (FORMS / "pmjdy_account_opening_hi.pdf").read_bytes()  # 492 x 738 pt
+    width, height = png_size(render_page_png(pdf, 0, width_px=1000))
+    assert width == 1000
+    assert height == pytest.approx(1000 * 738 / 492, abs=2)
 
 
-def test_the_view_shows_the_field_highlighted_in_a_page_wide_crop() -> None:
-    pdf, schema = load("pmjdy_account_opening_hi")
-    field = next(f for f in schema.fillable_fields() if f.label.startswith("पिता"))
-    png = render_field_view(pdf, field, width_px=900)
-    image = Image.open(io.BytesIO(png))
-    assert image.width == 900
-    assert 150 < image.height < 600  # a window around the field, not the whole page
-    assert amber_pixels(png) > 2000
+def test_the_width_is_kept_within_sensible_limits() -> None:
+    pdf = (FORMS / "pmsby_enrolment_en.pdf").read_bytes()
+    assert png_size(render_page_png(pdf, 0, width_px=10))[0] == 400
+    assert png_size(render_page_png(pdf, 0, width_px=99_999))[0] == 2600
 
 
-def test_the_window_stays_on_the_page_at_the_edges() -> None:
-    pdf, schema = load("ujjwala_kyc_v5_en")
-    first = schema.fillable_fields()[0]
-    last = schema.fillable_fields()[-1]
-    for field in (first, last):
-        png = render_field_view(pdf, field)
-        assert Image.open(io.BytesIO(png)).height > 100
-        assert amber_pixels(png) > 100
+def test_the_second_page_of_a_two_page_form_renders() -> None:
+    pdf = (FORMS / "ujjwala_kyc_v5_en.pdf").read_bytes()
+    assert render_page_png(pdf, 1, width_px=800)[:4] == b"\x89PNG"
 
 
-def test_a_radio_group_highlights_its_option_boxes() -> None:
-    pdf, schema = load("ujjwala_kyc_v5_en")
-    migrant = next(f for f in schema.fields if f.id == "p1-migrant")
-    assert migrant.bbox is None
-    assert amber_pixels(render_field_view(pdf, migrant)) > 50
+def test_a_missing_page_is_an_error() -> None:
+    pdf = (FORMS / "pmsby_enrolment_en.pdf").read_bytes()
+    with pytest.raises(NoSuchPageError):
+        render_page_png(pdf, 3)
+    with pytest.raises(NoSuchPageError):
+        render_page_png(pdf, -1)
 
 
-def test_the_original_pdf_is_not_modified() -> None:
-    pdf, schema = load("pmjdy_account_opening_hi")
-    before = bytes(pdf)
-    render_field_view(pdf, schema.fillable_fields()[3])
-    assert pdf == before
-
-
-def test_a_field_with_nowhere_to_show_is_an_error() -> None:
-    pdf, schema = load("pmjdy_account_opening_hi")
-    nowhere = schema.fillable_fields()[0].model_copy(update={"bbox": None, "options": ()})
-    with pytest.raises(ValueError, match="nowhere"):
-        render_field_view(pdf, nowhere)
+def test_the_page_is_clean_no_highlight_is_drawn_into_it() -> None:
+    pdf = (FORMS / "pmsby_enrolment_en.pdf").read_bytes()
+    image = Image.open(io.BytesIO(render_page_png(pdf, 0))).convert("RGB")
+    pixels = np.asarray(image).astype(int)
+    amber = (pixels[..., 0] > 240) & (pixels[..., 1] > 180) & (pixels[..., 1] < 235)
+    amber &= pixels[..., 2] < 120
+    assert int(amber.sum()) < 50  # the form itself has no yellow ink to speak of

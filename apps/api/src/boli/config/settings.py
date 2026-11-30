@@ -15,7 +15,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[5]
 
-SecretName = Literal["sarvam_api_key", "anthropic_api_key", "wispr_api_key"]
+SecretName = Literal["sarvam_api_key", "anthropic_api_key"]
 
 
 class MissingSettingError(RuntimeError):
@@ -31,16 +31,12 @@ class Settings(BaseSettings):
 
     sarvam_api_key: SecretStr | None = None
     anthropic_api_key: SecretStr | None = None
-    wispr_api_key: SecretStr | None = None
-
-    stt_provider: Literal["sarvam", "wispr"] = "sarvam"
 
     # Model identifiers are configuration, not code: they change faster than the code does.
     claude_voice_model: str = "claude-haiku-5-5"
     claude_vision_model: str = "claude-sonnet-5-5"
 
     sarvam_base_url: str = "https://api.sarvam.ai"
-    wispr_base_url: str = "https://platform-api.wisprflow.ai/api/v1/dash"
 
     def require(self, name: SecretName) -> str:
         """Return a secret's value, or raise a clear error naming the env var to set."""

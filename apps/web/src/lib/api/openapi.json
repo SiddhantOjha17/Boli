@@ -20,6 +20,11 @@
           "form_id": {
             "title": "Form Id",
             "type": "string"
+          },
+          "speak": {
+            "default": true,
+            "title": "Speak",
+            "type": "boolean"
           }
         },
         "required": [
@@ -108,6 +113,147 @@
           "status"
         ],
         "title": "LanguageOut",
+        "type": "object"
+      },
+      "Layout": {
+        "properties": {
+          "current": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current"
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/LayoutField"
+            },
+            "title": "Fields",
+            "type": "array"
+          },
+          "form_title": {
+            "title": "Form Title",
+            "type": "string"
+          },
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/LayoutPage"
+            },
+            "title": "Pages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "form_title",
+          "pages",
+          "fields",
+          "current"
+        ],
+        "title": "Layout",
+        "type": "object"
+      },
+      "LayoutBox": {
+        "properties": {
+          "h": {
+            "title": "H",
+            "type": "number"
+          },
+          "w": {
+            "title": "W",
+            "type": "number"
+          },
+          "x": {
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "title": "Y",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "w",
+          "h"
+        ],
+        "title": "LayoutBox",
+        "type": "object"
+      },
+      "LayoutField": {
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "boxes": {
+            "items": {
+              "$ref": "#/components/schemas/LayoutBox"
+            },
+            "title": "Boxes",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "current",
+              "answered",
+              "todo",
+              "skipped",
+              "office"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "page",
+          "boxes",
+          "status"
+        ],
+        "title": "LayoutField",
+        "type": "object"
+      },
+      "LayoutPage": {
+        "properties": {
+          "height": {
+            "title": "Height",
+            "type": "number"
+          },
+          "width": {
+            "title": "Width",
+            "type": "number"
+          }
+        },
+        "required": [
+          "width",
+          "height"
+        ],
+        "title": "LayoutPage",
         "type": "object"
       },
       "Phase": {
@@ -221,18 +367,6 @@
             ],
             "title": "Form Title"
           },
-          "heard": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The transcript, when the turn came from speech",
-            "title": "Heard"
-          },
           "items": {
             "items": {
               "$ref": "#/components/schemas/ReadbackItem"
@@ -276,7 +410,6 @@
           "form_title",
           "items",
           "progress",
-          "heard",
           "pdf_base64",
           "attention"
         ],
@@ -289,6 +422,12 @@
             "description": "Language id, from GET /languages",
             "title": "Language",
             "type": "string"
+          },
+          "speak": {
+            "default": true,
+            "description": "False skips the spoken audio (saves credits)",
+            "title": "Speak",
+            "type": "boolean"
           }
         },
         "required": [
@@ -316,6 +455,12 @@
       },
       "TextRequest": {
         "properties": {
+          "speak": {
+            "default": true,
+            "description": "False skips the spoken audio",
+            "title": "Speak",
+            "type": "boolean"
+          },
           "text": {
             "maxLength": 2000,
             "minLength": 1,
@@ -558,10 +703,10 @@
         "summary": "Choose"
       }
     },
-    "/sessions/{session_id}/hear": {
-      "post": {
-        "description": "The body is the recorded answer: 16 kHz mono 16-bit WAV (`Content-Type: audio/wav`).",
-        "operationId": "hear_sessions__session_id__hear_post",
+    "/sessions/{session_id}/layout": {
+      "get": {
+        "description": "Every field's place on the form (normalised 0-1) and its status, for the viewer.",
+        "operationId": "layout_sessions__session_id__layout_get",
         "parameters": [
           {
             "in": "path",
@@ -578,7 +723,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ReplyOut"
+                  "$ref": "#/components/schemas/Layout"
                 }
               }
             },
@@ -595,7 +740,7 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Hear"
+        "summary": "Layout"
       }
     },
     "/sessions/{session_id}/need": {
@@ -645,6 +790,58 @@
           }
         },
         "summary": "Need"
+      }
+    },
+    "/sessions/{session_id}/pages/{page}.png": {
+      "get": {
+        "description": "A clean picture of one page of the blank form.",
+        "operationId": "page_image_sessions__session_id__pages__page__png_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "title": "Page",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "width",
+            "required": false,
+            "schema": {
+              "default": 1400,
+              "title": "Width",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Page Image"
       }
     },
     "/sessions/{session_id}/say": {
@@ -708,6 +905,16 @@
               "title": "Session Id",
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "speak",
+            "required": false,
+            "schema": {
+              "default": true,
+              "title": "Speak",
+              "type": "boolean"
+            }
           }
         ],
         "requestBody": {
@@ -743,48 +950,6 @@
           }
         },
         "summary": "Upload"
-      }
-    },
-    "/sessions/{session_id}/view": {
-      "get": {
-        "description": "A PNG of the form around one field with that spot highlighted.",
-        "operationId": "view_sessions__session_id__view_get",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "session_id",
-            "required": true,
-            "schema": {
-              "title": "Session Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "field_id",
-            "required": true,
-            "schema": {
-              "title": "Field Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "summary": "View"
       }
     }
   }

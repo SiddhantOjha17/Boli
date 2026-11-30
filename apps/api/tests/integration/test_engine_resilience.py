@@ -4,64 +4,19 @@ rejects (a genuine failure from the real service)."""
 
 from __future__ import annotations
 
-from pathlib import Path
+import dataclasses
 
 import pytest
 
-from boli.adapters.llm.claude import ClaudeLLM
-from boli.adapters.text.sarvam import SarvamText
-from boli.config.languages import get_registry
-from boli.config.settings import REPO_ROOT
-from boli.forms.pdfio import content_hash
-from boli.forms.reader import FormReader
-from boli.forms.store import FormStore, load_schema_files
-from boli.session.agents import LanguageAgents
-from boli.session.engine import ConversationEngine, DirectoryPdfSource, Services
-from boli.session.narration import FieldBrief, NarrationCache, Phrases, brief_key, phrases_key
+from boli.session.engine import ConversationEngine, Services
 from boli.session.state import Phase
-from boli.session.store import SessionStore
-
-FORMS = REPO_ROOT / "fixtures" / "forms"
-
-
-def make_phrases() -> Phrases:
-    values: dict[str, str] = {}
-    for name in Phrases.model_fields:
-        values[name] = f"[{name}] {{value}} {{label}} {{items}}"
-    return Phrases(**values)
+from tests.integration.conftest import PMSBY_ID, make_offline_services
 
 
 @pytest.fixture
-async def engine_and_services(tmp_path: Path) -> tuple[ConversationEngine, Services, str]:
-    forms = FormStore()
-    await forms.seed(load_schema_files(FORMS / "schemas"))
-    form = await forms.get(content_hash((FORMS / "pmsby_enrolment_en.pdf").read_bytes()))
-    assert form is not None
-    keep = tuple(f for f in form.fillable_fields() if f.type.value in ("name", "text"))[:2]
-    form = form.model_copy(update={"fields": keep})
-    await forms.put(form)
-
-    cache = NarrationCache()
-    english = get_registry().get("en")
-    cache.put(phrases_key(english.id), make_phrases().model_dump_json())
-    for field in form.fields:
-        brief = FieldBrief(
-            label=f"label of {field.id}", explanation="", question=f"question for {field.id}"
-        )
-        cache.put(brief_key(form.id, field.id, english.id), brief.model_dump_json())
-
-    services = Services(
-        store=SessionStore(),
-        agents=LanguageAgents("sk-ant-this-key-is-rejected", "claude-haiku-5-5", cache),
-        llm=ClaudeLLM("sk-ant-this-key-is-rejected"),
-        reader=FormReader(forms, None, "unused"),
-        forms=forms,
-        pdfs=DirectoryPdfSource(FORMS),
-        text=SarvamText("unused", "http://127.0.0.1:9"),
-        registry=get_registry(),
-        routing_model="claude-haiku-5-5",
-    )
-    return ConversationEngine(services), services, form.id
+async def engine_and_services() -> tuple[ConversationEngine, Services, str]:
+    services = dataclasses.replace(await make_offline_services(keep_fields=2), tts=None)
+    return ConversationEngine(services), services, PMSBY_ID
 
 
 async def test_a_model_failure_asks_the_person_to_repeat_and_keeps_the_place(

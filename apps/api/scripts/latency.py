@@ -1,8 +1,7 @@
 """Measure how long one conversation turn takes, by kind, with the real services.
 
 Usage (from apps/api):  uv run python scripts/latency.py
-Prints median and worst time for: a free-text answer, a yes, a number (code path, no LLM), and a
-spoken answer (STT + interpreter + TTS).
+Prints median and worst time for: a free-text answer, a yes, and a number (code path, no LLM).
 """
 
 from __future__ import annotations
@@ -41,9 +40,6 @@ async def main() -> None:
     print(f"start of form (briefs cached): {time.perf_counter() - t0:.1f}s")
 
     results: dict[str, list[float]] = {"text answer": [], "yes": [], "number (code path)": []}
-    assert services.tts is not None
-    hindi = services.registry.get("hi")
-    spoken: list[float] = []
     plan = [
         ("text answer", "शिवाजी नगर शाखा"), ("yes", "हाँ"),
         ("text answer", "रामपुर"), ("yes", "हाँ"),
@@ -52,11 +48,6 @@ async def main() -> None:
     ]  # fmt: skip
     for kind, said in plan:
         results[kind].append(await timed(engine.say(session.id, said)))
-
-    for said in ("15 मार्च 1980", "हाँ"):
-        wav = (await services.tts.synthesize(said, hindi, sample_rate=16_000)).wav
-        spoken.append(await timed(engine.hear(session.id, wav)))
-    results["spoken answer (STT+LLM+TTS)"] = spoken
 
     print(f"\n{'turn':32} {'n':>2} {'median':>7} {'worst':>7}")
     for kind, values in results.items():

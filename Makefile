@@ -1,11 +1,10 @@
-.PHONY: help install check test test-live test-wispr dev-api dev-web lint typecheck no-mocks api-types test-e2e demo
+.PHONY: help install check test test-live dev-api dev-web lint typecheck no-mocks api-types test-e2e demo
 
 help:
 	@echo "make install    install api + web dependencies"
 	@echo "make check      lint, typecheck, unit+integration tests (what CI runs)"
 	@echo "make test       unit + integration tests only"
 	@echo "make test-live  tests that call real Sarvam / Claude (needs .env, costs money)"
-	@echo "make test-wispr tests that call real Wispr (needs WISPR_API_KEY)"
 	@echo "make dev-api    run the FastAPI backend on :8000"
 	@echo "make dev-web    run the Next.js app on :3000"
 
@@ -34,9 +33,6 @@ check: no-mocks lint typecheck test
 test-live:
 	cd apps/api && uv run pytest -m live -o addopts="-ra --strict-markers" tests/live
 
-test-wispr:
-	cd apps/api && uv run pytest -m wispr -o addopts="-ra --strict-markers" tests/live
-
 dev-api:
 	cd apps/api && uv run uvicorn boli.api.app:app --reload --port 8000
 
@@ -50,7 +46,6 @@ api-types:
 
 # Browser tests against the real backend and services (needs .env; costs a little money).
 test-e2e:
-	cd apps/api && uv run python scripts/make_e2e_audio.py
 	cd apps/web && pnpm test:e2e
 
 # Run everything and print a public HTTPS URL to open on a phone (needs ngrok set up).
