@@ -13,6 +13,7 @@ from pydantic import BaseModel
 
 from boli.adapters.errors import ProviderError
 from boli.api.schemas import (
+    ChangeFieldRequest,
     ChooseFormRequest,
     FormSummary,
     LanguageOut,
@@ -27,6 +28,7 @@ from boli.forms.pdfio import PdfError
 from boli.forms.reader import VisionUnavailableError
 from boli.pdf.preview import NoSuchPageError
 from boli.privacy import RedactingFormatter
+from boli.session import flow
 from boli.session.engine import ConversationEngine, Services, UnknownFormError
 from boli.session.flow import FlowError
 from boli.session.layout import Layout
@@ -167,6 +169,15 @@ def create_app(services: Services | None = None) -> FastAPI:
     @app.post("/sessions/{session_id}/say", response_model=ReplyOut)
     async def say(session_id: str, body: TextRequest, engine: Engine) -> ReplyOut:  # pyright: ignore[reportUnusedFunction]
         return ReplyOut.from_reply(await engine.say(session_id, body.text, speak=body.speak))
+
+    @app.post("/sessions/{session_id}/change", response_model=ReplyOut)
+    async def change(session_id: str, body: ChangeFieldRequest, engine: Engine) -> ReplyOut:  # pyright: ignore[reportUnusedFunction]
+        """From the review: ask one field again."""
+        try:
+            reply = await engine.change_field(session_id, body.field_id, speak=body.speak)
+        except flow.FlowError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        return ReplyOut.from_reply(reply)
 
     @app.get("/sessions/{session_id}/layout", response_model=Layout)
     async def layout(session_id: str, engine: Engine) -> Layout:  # pyright: ignore[reportUnusedFunction]

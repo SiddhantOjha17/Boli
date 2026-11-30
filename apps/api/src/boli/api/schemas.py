@@ -40,6 +40,9 @@ class ReplyOut(BaseModel):
     items: list[ReadbackItem]
     progress: Progress
     pdf_base64: str | None = Field(description="The finished form, only in the last reply")
+    result_pages_base64: list[str] = Field(
+        description="The finished form as one JPEG per page, only in the last reply"
+    )
     attention: list[str] = Field(description="Fields to double-check on the printed form")
 
     @classmethod
@@ -54,6 +57,7 @@ class ReplyOut(BaseModel):
             items=reply.items,
             progress=Progress(done=reply.progress[0], total=reply.progress[1]),
             pdf_base64=base64.b64encode(reply.pdf).decode("ascii") if reply.pdf else None,
+            result_pages_base64=[base64.b64encode(p).decode("ascii") for p in reply.result_pages],
             attention=reply.attention,
         )
 
@@ -75,4 +79,9 @@ class TextRequest(BaseModel):
 
 class ChooseFormRequest(BaseModel):
     form_id: str
+    speak: bool = True
+
+
+class ChangeFieldRequest(BaseModel):
+    field_id: str
     speak: bool = True

@@ -25,3 +25,15 @@ def render_page_png(pdf: bytes, page: int, *, width_px: int = 1400) -> bytes:
     zoom = width / target.rect.width
     pix = target.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), alpha=False)
     return pix.tobytes("png")
+
+
+def render_pages_jpeg(pdf: bytes, *, width_px: int = 1600, quality: int = 86) -> list[bytes]:
+    """Every page as a JPEG (smaller than PNG for a full page of text), for the result screen."""
+    doc = pymupdf.open(stream=pdf, filetype="pdf")
+    width = max(MIN_WIDTH_PX, min(MAX_WIDTH_PX, width_px))
+    pages: list[bytes] = []
+    for page in doc:
+        zoom = width / page.rect.width
+        pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), alpha=False)
+        pages.append(pix.tobytes("jpg", jpg_quality=quality))
+    return pages

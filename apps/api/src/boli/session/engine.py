@@ -33,7 +33,7 @@ from boli.forms.routing import RouteDecision, route_form
 from boli.forms.schema import FormField, FormSchema
 from boli.forms.store import FormStore
 from boli.pdf.prepare import PreparedFill, prepare_fill
-from boli.pdf.preview import render_page_png
+from boli.pdf.preview import render_page_png, render_pages_jpeg
 from boli.pdf.writer import FieldFill, fill_form
 from boli.privacy import SensitiveDataError
 from boli.session import flow
@@ -133,6 +133,7 @@ class Reply(BaseModel):
     items: list[ReadbackItem] = Field(default_factory=lambda: [])  # filled during read-back
     progress: tuple[int, int] = (0, 0)
     pdf: bytes | None = Field(default=None, exclude=True)
+    result_pages: list[bytes] = Field(default_factory=lambda: [], exclude=True)  # JPEGs
     attention: list[str] = Field(default_factory=lambda: [])  # fields to double-check on paper
 
     @property
@@ -275,6 +276,7 @@ class ConversationEngine:
         lines: list[str],
         *,
         pdf: bytes | None = None,
+        result_pages: list[bytes] | None = None,
         attention: list[str] | None = None,
         last_prompt: str | None = None,
     ) -> Reply:
@@ -300,6 +302,7 @@ class ConversationEngine:
             items=items,
             progress=flow.progress(session) if session.form is not None else (0, 0),
             pdf=pdf,
+            result_pages=result_pages or [],
             attention=attention or [],
         )
 
@@ -335,6 +338,16 @@ class ConversationEngine:
                 field = field.model_copy(update={"skip_reason": "office_use"})
             fields.append(field)
         return form.model_copy(update={"fields": tuple(fields)})
+
+    async def change_field(self, session_id: str, field_id: str, *, speak: bool = True) -> Reply:
+        """From the review: ask one field again. Only valid while reviewing."""
+        async with self._lock(session_id), speaking(speak):
+            session = self._s.store.get(session_id)
+            if session.phase is not Phase.READBACK:
+                raise flow.FlowError("answers can only be changed while reviewing them")
+            phrases = await self._s.agents.phrases(self._language(session))
+            moved = flow.begin_correction(session, field_id)
+            return await self._continue(moved, [], phrases)
 
     async def layout(self, session_id: str) -> Layout:
         """Where each field sits on the page and how far the person has got."""
@@ -684,7 +697,8 @@ class ConversationEngine:
             lines.append(phrases.documents_intro.format(items=", ".join(docs)))
         lines.append(phrases.form_ready)
         done = flow.finish(session)
-        reply = await self._reply(done, lines, pdf=pdf, attention=attention)
+        pages = await asyncio.to_thread(render_pages_jpeg, pdf)
+        reply = await self._reply(done, lines, pdf=pdf, result_pages=pages, attention=attention)
         self.wipe(session.id)  # the session ends here; nothing of it is kept
         return reply
 

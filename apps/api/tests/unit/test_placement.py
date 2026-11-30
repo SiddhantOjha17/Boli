@@ -49,3 +49,36 @@ def test_the_result_never_extends_beyond_the_original_box() -> None:
     assert result.x1 <= CELL.x1
     assert result.y0 >= CELL.y0
     assert result.y1 <= CELL.y1
+
+
+def test_a_label_wrapping_onto_a_short_second_line_leaves_room_after_it() -> None:
+    """The PMSBY nominee box: line one runs the full width, line two is just 'her'."""
+    cell = BBox(x0=100, y0=100, x1=500, y1=130)
+    long_line = line(102, 101, 498, 111)
+    short_line = line(102, 113, 120, 123, "her")
+    result = clear_of_text(cell, [long_line, short_line])
+    assert result.x0 >= 120
+    assert result.y0 >= 112
+    assert result.width >= 300
+
+
+def test_a_numbered_label_split_into_fragments_is_one_row() -> None:
+    """'1.' and 'Name in Full' are separate text fragments on the same line."""
+    cell = BBox(x0=46, y0=236, x1=307, y1=253)
+    result = clear_of_text(cell, [line(50, 235, 58, 244, "1."), line(68, 235, 111, 244, "Name")])
+    assert result.x0 >= 111
+
+
+def test_underscores_drawn_as_a_blank_are_room_to_write_not_text_to_avoid() -> None:
+    """The PMSBY nominee cell: the second line is 'her' followed by a long underscore blank."""
+    cell = BBox(x0=308, y0=329, x1=569, y1=346)
+    label = line(315, 328, 535, 338, "8. Name & Address of the Nominee, if any, and Relationship")
+    blank = line(315, 338, 531, 347, "her" + "_" * 52)
+    result = clear_of_text(cell, [label, blank])
+    assert result.x0 < 345  # right after "her", not after the underscores
+    assert result.width > 200
+
+
+def test_a_line_of_only_underscores_is_ignored() -> None:
+    cell = BBox(x0=100, y0=100, x1=400, y1=125)
+    assert clear_of_text(cell, [line(102, 110, 398, 120, "_" * 60)]) == cell

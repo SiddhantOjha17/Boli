@@ -58,29 +58,9 @@
       "page": 0,
       "bbox": {
         "x0": 112.69312286376953,
-        "y0": 235.65868639795494,
+        "y0": 235.13453674316406,
         "x1": 306.5173346998457,
         "y1": 252.83654053174666
-      },
-      "options": [],
-      "required": true,
-      "section": null,
-      "max_length": null,
-      "comb": null,
-      "multiline": false,
-      "skip_reason": null,
-      "acro_name": null
-    },
-    {
-      "id": "p1-5-mobile-contact-number",
-      "label": "5. Mobile /Contact Number",
-      "type": "mobile",
-      "page": 0,
-      "bbox": {
-        "x0": 397.77468478561417,
-        "y0": 231.364222864507,
-        "x1": 485.8111872212967,
-        "y1": 243.17399758148883
       },
       "options": [],
       "required": true,
@@ -97,8 +77,8 @@
       "type": "address",
       "page": 0,
       "bbox": {
-        "x0": 68.71141653516682,
-        "y0": 259.27823583191855,
+        "x0": 103.5771255493164,
+        "y0": 254.00453186035156,
         "x1": 276.45608996571025,
         "y1": 289.339480566054
       },
@@ -108,26 +88,6 @@
       "max_length": null,
       "comb": null,
       "multiline": true,
-      "skip_reason": null,
-      "acro_name": null
-    },
-    {
-      "id": "p1-6-aadhar-no-if-available",
-      "label": "6. Aadhar No, if available",
-      "type": "aadhaar",
-      "page": 0,
-      "bbox": {
-        "x0": 394.01702919384724,
-        "y0": 259.27823583191855,
-        "x1": 503.52584929676937,
-        "y1": 271.08801054890034
-      },
-      "options": [],
-      "required": false,
-      "section": null,
-      "max_length": null,
-      "comb": null,
-      "multiline": false,
       "skip_reason": null,
       "acro_name": null
     },
@@ -144,46 +104,6 @@
       },
       "options": [],
       "required": true,
-      "section": null,
-      "max_length": null,
-      "comb": null,
-      "multiline": false,
-      "skip_reason": null,
-      "acro_name": null
-    },
-    {
-      "id": "p1-7-whether-suffering-from-any-disability",
-      "label": "7. Whether suffering from any disability",
-      "type": "text",
-      "page": 0,
-      "bbox": {
-        "x0": 436.4248565866455,
-        "y0": 296.3179838079069,
-        "x1": 523.924551080647,
-        "y1": 308.1277585248887
-      },
-      "options": [],
-      "required": false,
-      "section": null,
-      "max_length": null,
-      "comb": null,
-      "multiline": false,
-      "skip_reason": null,
-      "acro_name": null
-    },
-    {
-      "id": "p1-if-yes-details-thereof",
-      "label": "If yes, details thereof",
-      "type": "text",
-      "page": 0,
-      "bbox": {
-        "x0": 393.5065248413086,
-        "y0": 312.35231365966797,
-        "x1": 535.788006591797,
-        "y1": 322.45535345458984
-      },
-      "options": [],
-      "required": false,
       "section": null,
       "max_length": null,
       "comb": null,
@@ -212,13 +132,93 @@
       "acro_name": null
     },
     {
-      "id": "p1-8-name-address-of-the-nominee-if-any-and",
-      "label": "8. Name & Address of the Nominee, if any, and Relationship with him / her",
+      "id": "p1-5-mobile-contact-number",
+      "label": "5. Mobile /Contact Number",
+      "type": "mobile",
+      "page": 0,
+      "bbox": {
+        "x0": 397.77468478561417,
+        "y0": 231.364222864507,
+        "x1": 485.8111872212967,
+        "y1": 243.17399758148883
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-6-aadhar-no-if-available",
+      "label": "6. Aadhar No, if available",
+      "type": "aadhaar",
+      "page": 0,
+      "bbox": {
+        "x0": 394.01702919384724,
+        "y0": 259.27823583191855,
+        "x1": 503.52584929676937,
+        "y1": 271.08801054890034
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-7-whether-suffering-from-any-disability",
+      "label": "7. Whether suffering from any disability",
       "type": "text",
       "page": 0,
       "bbox": {
-        "x0": 308.1277585248887,
-        "y0": 329.0632682504473,
+        "x0": 436.4248565866455,
+        "y0": 296.3179838079069,
+        "x1": 523.924551080647,
+        "y1": 308.1277585248887
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-if-yes-details-thereof",
+      "label": "If yes, details thereof",
+      "type": "text",
+      "page": 0,
+      "bbox": {
+        "x0": 392.3158848266602,
+        "y0": 309.8265537109375,
+        "x1": 535.788006591797,
+        "y1": 324.13919342041015
+      },
+      "options": [],
+      "required": false,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": null,
+      "acro_name": null
+    },
+    {
+      "id": "p1-8-name-address-of-the-nominee-if-any-and",
+      "label": "8. Name & Address of the Nominee, if any, and Relationship with him / her",
+      "type": "address",
+      "page": 0,
+      "bbox": {
+        "x0": 327.6955845719677,
+        "y0": 337.64453125,
         "x1": 569.0164181818502,
         "y1": 346.2411223842391
       },
@@ -234,11 +234,11 @@
     {
       "id": "p1-9-name-address-of-guardian-if-nominee-is",
       "label": "9. Name & Address of Guardian, if nominee is minor",
-      "type": "text",
+      "type": "address",
       "page": 0,
       "bbox": {
-        "x0": 373.02313232421875,
-        "y0": 347.85154620928205,
+        "x0": 225.44383465346468,
+        "y0": 347.2445373535156,
         "x1": 569.0164181818502,
         "y1": 355.9036653344969
       },
@@ -280,7 +280,7 @@
         "x0": 432.797645324707,
         "y0": 623.0207873535156,
         "x1": 535.788006591797,
-        "y1": 641.5430269775391
+        "y1": 646.594546875
       },
       "options": [],
       "required": true,
@@ -312,15 +312,75 @@
       "acro_name": null
     },
     {
+      "id": "p1-we-hereby-acknowledge-receipt-of-consent",
+      "label": "We hereby acknowledge receipt of “Consent-cum-Declaration Form” from Shri / Smt.",
+      "type": "name",
+      "page": 0,
+      "bbox": {
+        "x0": 353.0247643432617,
+        "y0": 719.8415853881836,
+        "x1": 466.7308857421875,
+        "y1": 732.4703851318359
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "office_use",
+      "acro_name": null
+    },
+    {
+      "id": "p1-account-no",
+      "label": "Account No.",
+      "type": "account_number",
+      "page": 0,
+      "bbox": {
+        "x0": 100.01376123046876,
+        "y0": 729.1027052001953,
+        "x1": 210.14796258544922,
+        "y1": 741.7315049438477
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "office_use",
+      "acro_name": null
+    },
+    {
+      "id": "p1-aadhar-no-if-available",
+      "label": "Aadhar No. (if available)",
+      "type": "aadhaar",
+      "page": 0,
+      "bbox": {
+        "x0": 294.08808361816403,
+        "y0": 729.1027052001953,
+        "x1": 393.5065248413086,
+        "y1": 741.7315049438477
+      },
+      "options": [],
+      "required": true,
+      "section": null,
+      "max_length": null,
+      "comb": null,
+      "multiline": false,
+      "skip_reason": "office_use",
+      "acro_name": null
+    },
+    {
       "id": "p1-customer-cif",
       "label": "Customer CIF:",
       "type": "text",
       "page": 0,
       "bbox": {
-        "x0": 129.7797615966797,
-        "y0": 776.2502242431641,
-        "x1": 297.6600036621094,
-        "y1": 788.8790239868165
+        "x0": 127.99380157470704,
+        "y0": 774.5663842773438,
+        "x1": 238.1280029296875,
+        "y1": 787.1951840209962
       },
       "options": [],
       "required": true,
@@ -337,10 +397,10 @@
       "type": "text",
       "page": 0,
       "bbox": {
-        "x0": 375.0516046142578,
-        "y0": 787.1951840209962,
-        "x1": 535.788006591797,
-        "y1": 804.0335836791992
+        "x0": 373.86096459960936,
+        "y0": 782.9855841064453,
+        "x1": 534.0020465698242,
+        "y1": 802.3497437133789
       },
       "options": [],
       "required": true,

@@ -7,7 +7,7 @@ import pytest
 from PIL import Image
 
 from boli.config.settings import REPO_ROOT
-from boli.pdf.preview import NoSuchPageError, render_page_png
+from boli.pdf.preview import NoSuchPageError, render_page_png, render_pages_jpeg
 
 FORMS = REPO_ROOT / "fixtures" / "forms"
 
@@ -49,3 +49,12 @@ def test_the_page_is_clean_no_highlight_is_drawn_into_it() -> None:
     amber = (pixels[..., 0] > 240) & (pixels[..., 1] > 180) & (pixels[..., 1] < 235)
     amber &= pixels[..., 2] < 120
     assert int(amber.sum()) < 50  # the form itself has no yellow ink to speak of
+
+
+def test_every_page_of_a_result_renders_as_a_jpeg() -> None:
+    pdf = (FORMS / "ujjwala_kyc_v5_en.pdf").read_bytes()
+    pages = render_pages_jpeg(pdf, width_px=900)
+    assert len(pages) == 2
+    for page in pages:
+        assert page[:3] == b"\xff\xd8\xff"
+        assert png_size(page)[0] == 900
