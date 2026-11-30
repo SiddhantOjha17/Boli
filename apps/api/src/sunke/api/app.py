@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from typing import Annotated
@@ -25,10 +26,12 @@ from sunke.audio import require_speech_wav
 from sunke.config.languages import UnknownLanguageError, get_registry
 from sunke.forms.pdfio import PdfError
 from sunke.forms.reader import VisionUnavailableError
+from sunke.privacy import RedactingFormatter
 from sunke.session.engine import ConversationEngine, Services
 from sunke.session.flow import FlowError
 from sunke.session.store import UnknownSessionError
 
+log = logging.getLogger("sunke.api")
 MAX_UPLOAD_BYTES = 15 * 1024 * 1024
 MAX_AUDIO_BYTES = 2 * 1024 * 1024
 
@@ -45,12 +48,25 @@ def get_engine(request: Request) -> ConversationEngine:
 Engine = Annotated[ConversationEngine, Depends(get_engine)]
 
 
+def configure_logging() -> None:
+    """Send the app's own logs to the console, with numbers, PANs and emails scrubbed."""
+    logger = logging.getLogger("sunke")
+    if any(isinstance(h.formatter, RedactingFormatter) for h in logger.handlers):
+        return
+    handler = logging.StreamHandler()
+    handler.setFormatter(RedactingFormatter("%(levelname)s %(name)s: %(message)s"))
+    logger.addHandler(handler)
+    logger.setLevel(logging.INFO)
+    logger.propagate = False
+
+
 def create_app(services: Services | None = None) -> FastAPI:
     """`services` lets tests (and scripts) supply a ready stack; otherwise it is built from the
     environment at startup."""
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
+        configure_logging()
         app.state.services = services or await build_services()
         app.state.engine = build_engine(app.state.services)
         yield
@@ -88,7 +104,15 @@ def create_app(services: Services | None = None) -> FastAPI:
 
     @app.exception_handler(ProviderError)
     async def _provider(_: Request, exc: ProviderError) -> JSONResponse:  # pyright: ignore[reportUnusedFunction]
-        # A speech, translation or model service failed: say so without leaking its details.
+        # A speech, translation or model service failed: say so without leaking its details to the
+        # person, but record the cause for whoever runs the server.
+        cause = exc.__cause__
+        log.warning(
+            "provider failure: %s status=%s cause=%s",
+            exc.provider,
+            exc.status,
+            type(cause).__name__ if cause else None,
+        )
         return problem(502, f"a service we depend on ({exc.provider}) failed; please try again")
 
     # ---- routes -------------------------------------------------------------------------------

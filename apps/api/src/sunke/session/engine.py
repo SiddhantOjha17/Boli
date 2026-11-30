@@ -8,6 +8,7 @@ The state machine in `flow.py` decides what happens; this module wires the parts
 from __future__ import annotations
 
 import asyncio
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
@@ -16,6 +17,7 @@ from typing import Protocol
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from sunke.adapters.errors import ProviderError
 from sunke.adapters.llm.base import LLM
 from sunke.adapters.stt.base import SpeechToText, SttContext
 from sunke.adapters.text.base import Translator, Transliterator
@@ -25,7 +27,7 @@ from sunke.forms.field_types import FieldType
 from sunke.forms.ingest import to_pdf
 from sunke.forms.pdfio import content_hash
 from sunke.forms.reader import FormReader
-from sunke.forms.routing import route_form
+from sunke.forms.routing import RouteDecision, route_form
 from sunke.forms.schema import FormField, FormSchema
 from sunke.forms.store import FormStore
 from sunke.pdf.prepare import PreparedFill, prepare_fill
@@ -42,6 +44,7 @@ from sunke.session.store import SessionStore
 from sunke.validators.registry import validate
 from sunke.validators.result import Reason
 
+log = logging.getLogger("sunke.engine")
 TTS_CHUNK_CHARS = 450
 BRIEF_CONCURRENCY = 8
 
@@ -161,9 +164,10 @@ class ConversationEngine:
             session = self._s.store.get(session_id)
             language = self._language(session)
             library = await self._s.forms.library()
-            decision = await route_form(
-                self._s.llm, self._s.routing_model, utterance, language, library
-            )
+            decision = await self._route(utterance, language, library)
+            if decision is None:
+                phrases = await self._s.agents.phrases(language)
+                return await self._reply(session, [phrases.not_understood])
             if decision.form_id is None:
                 return await self._reply(session, [decision.spoken_reply])
             form = next(f for f in library if f.id == decision.form_id)
@@ -220,6 +224,19 @@ class ConversationEngine:
     def _form_language(self, session: Session) -> Language:
         assert session.form is not None
         return self._s.registry.get(session.form.language)
+
+    async def _route(
+        self, utterance: str, language: Language, library: list[FormSchema]
+    ) -> RouteDecision | None:
+        """Find the form for what was said; None if the model could not be reached, in which case
+        the person is simply asked to say it again."""
+        try:
+            return await route_form(
+                self._s.llm, self._s.routing_model, utterance, language, library
+            )
+        except ProviderError as exc:
+            log.warning("routing failed: status=%s", exc.status)
+            return None
 
     async def _stt_context(self, session: Session) -> SttContext | None:
         if session.form is None or session.phase is Phase.CHOOSING_FORM:
@@ -341,9 +358,9 @@ class ConversationEngine:
 
         if session.phase is Phase.CHOOSING_FORM:
             library = await self._s.forms.library()
-            decision = await route_form(
-                self._s.llm, self._s.routing_model, utterance, language, library
-            )
+            decision = await self._route(utterance, language, library)
+            if decision is None:
+                return await self._reply(session, [phrases.not_understood], heard=heard)
             if decision.form_id is None:
                 return await self._reply(session, [decision.spoken_reply], heard=heard)
             form = next(f for f in library if f.id == decision.form_id)
@@ -396,6 +413,10 @@ class ConversationEngine:
         try:
             return await self._s.agents.interpret(utterance, deps)
         except SensitiveDataError:
+            return None
+        except ProviderError:
+            # The model could not be reached or gave nothing usable. Treat it like an utterance
+            # we did not understand: the person is asked to say it again and nothing is lost.
             return None
 
     async def _answering(self, session: Session, utterance: str, phrases: Phrases) -> Reply:
@@ -484,7 +505,8 @@ class ConversationEngine:
                 None,
                 self._language(session),
             )
-            return await self._reply(session, [answer, phrases.readback_ask])
+            lines = [answer, phrases.readback_ask] if answer else [phrases.readback_ask]
+            return await self._reply(session, lines)
         return await self._reply(session, [phrases.not_understood, phrases.readback_ask])
 
     # ------------------------------------------------------------ acting on meaning -----
@@ -503,6 +525,12 @@ class ConversationEngine:
         intent = interp.intent
         if intent is Intent.ANSWER:
             return await self._take_answer(session, field, brief, interp, phrases)
+        if intent in (Intent.YES, Intent.NO) and field.type is FieldType.TEXT:
+            # "Do you have any disability?" is a text box on the form, and "No" is its answer.
+            word = phrases.yes_word if intent is Intent.YES else phrases.no_word
+            # a yes/no answer is saved straight away: confirming a "no" would only slow things down
+            saved = flow.set_candidate(session, word, word, confirm=False)
+            return await self._continue(saved, [], phrases)
         if intent in (Intent.YES, Intent.NO) and field.type is FieldType.CHECKBOX:
             value = "yes" if intent is Intent.YES else "no"
             heard = phrases.yes_word if intent is Intent.YES else phrases.no_word
@@ -521,7 +549,9 @@ class ConversationEngine:
                 field,
                 self._language(session),
             )
-            return await self._continue(session, [answer], phrases, force_explain=False)
+            return await self._continue(
+                session, [answer] if answer else [], phrases, force_explain=False
+            )
         return await self._failed(session, field, phrases)
 
     async def _take_answer(

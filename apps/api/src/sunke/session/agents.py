@@ -12,11 +12,13 @@ sensitive value: text is screened before every run, and sensitive answers are ha
 
 from __future__ import annotations
 
+import logging
 import os
 from dataclasses import dataclass, replace
 from enum import StrEnum
 
 import httpx2
+from anthropic import AsyncAnthropic
 
 os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
 
@@ -48,6 +50,9 @@ def is_faithful(value: str, utterance: object) -> bool:
     if not words:
         return False
     return sum(w in said for w in words) / len(words) >= 0.7
+
+
+log = logging.getLogger("sunke.agents")
 
 
 class Intent(StrEnum):
@@ -173,7 +178,8 @@ class LanguageAgents:
         hider: Redactor = redactor,
         http_client: httpx2.AsyncClient | None = None,
     ) -> None:
-        provider = AnthropicProvider(api_key=api_key, http_client=http_client)
+        client = AsyncAnthropic(api_key=api_key, max_retries=4, http_client=http_client)
+        provider = AnthropicProvider(anthropic_client=client)
         model = AnthropicModel(model_name, provider=provider)
         fast = AnthropicModelSettings(max_tokens=600, thinking=False)
         wide = AnthropicModelSettings(max_tokens=3000, thinking=False)
@@ -241,6 +247,9 @@ class LanguageAgents:
         try:
             result = await self._interpreter.run(utterance, deps=deps)
         except Exception as exc:  # pydantic-ai raises several types; callers treat all alike
+            # Log the real cause (class and a short, redacted message) so a failure can be traced.
+            reason = self._hider.redact(str(exc))[:240]
+            log.warning("interpreter failed: %s: %s", type(exc).__name__, reason)
             raise ProviderError("anthropic", f"interpreter failed: {type(exc).__name__}") from exc
         return result.output
 
@@ -284,12 +293,19 @@ class LanguageAgents:
 
     async def answer_question(
         self, question: str, form: FormSchema, field: FormField | None, language: Language
-    ) -> str:
+    ) -> str | None:
+        """An answer to the person's question, or None if the model could not be reached (the
+        conversation then simply asks its question again)."""
         self._hider.ensure_clean(question, destination="the question agent")
         context = f"Form: {form.title} - {form.purpose}.\n"
         if field is not None:
             context += f"The person is being asked for: {field.label} (type {field.type.value}).\n"
-        result = await self._asker.run(
-            f"{context}Language to answer in: {language.english_name}.\nQuestion: {question}"
-        )
+        try:
+            result = await self._asker.run(
+                f"{context}Language to answer in: {language.english_name}.\nQuestion: {question}"
+            )
+        except Exception as exc:
+            reason = self._hider.redact(str(exc))[:240]
+            log.warning("question agent failed: %s: %s", type(exc).__name__, reason)
+            return None
         return result.output

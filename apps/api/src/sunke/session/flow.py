@@ -80,7 +80,7 @@ def _advance(session: Session) -> Session:
     ).touch()
 
 
-def set_candidate(session: Session, value: str, heard: str) -> Session:
+def set_candidate(session: Session, value: str, heard: str, *, confirm: bool = True) -> Session:
     """A value was heard and passed validation. Ask for confirmation, or accept straight away
     for tick-box fields."""
     field = current_field(session)
@@ -88,7 +88,7 @@ def set_candidate(session: Session, value: str, heard: str) -> Session:
         raise FlowError("no current field")
     candidate = Candidate(field_id=field.id, value=value, heard=heard)
     staged = session.model_copy(update={"candidate": candidate, "retries": 0}).touch()
-    if not needs_confirmation(field):
+    if not confirm or not needs_confirmation(field):
         return accept_candidate(staged.model_copy(update={"phase": Phase.CONFIRMING}))
     return staged.model_copy(update={"phase": Phase.CONFIRMING})
 
