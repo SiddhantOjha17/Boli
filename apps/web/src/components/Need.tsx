@@ -1,50 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { Api, FormSummary, Reply } from "@/lib/api/client";
+import { useRef } from "react";
+import type { Reply } from "@/lib/api/client";
 import { AnswerBox } from "./AnswerBox";
 import { CameraIcon, SpeakerIcon, UploadIcon } from "./Icons";
 import { Wordmark } from "./Wordmark";
 
-/** Second screen: which form do you need? Say it, pick one we know, or bring your own. */
+/** Second screen: which form do you need? Say it, or bring your own. */
 export function Need({
-  api,
   reply,
   busy,
   languageId,
   onText,
   onUpload,
-  onChooseForm,
   onReplay,
 }: {
-  api: Api;
   reply: Reply;
   busy: boolean;
   languageId: string;
   onText: (text: string) => void;
   onUpload: (file: File) => void;
-  onChooseForm: (formId: string) => void;
   onReplay: () => void;
 }) {
-  const [forms, setForms] = useState<FormSummary[]>([]);
   const camera = useRef<HTMLInputElement>(null);
   const picker = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    api
-      .library()
-      .then((list) => !cancelled && setForms(list))
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [api]);
 
   return (
     <main
       lang={languageId}
-      className="mx-auto grid min-h-dvh w-full max-w-[1200px] gap-x-16 gap-y-10 px-6 py-8 sm:px-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:py-12"
+      className="mx-auto flex min-h-dvh w-full max-w-[820px] flex-col gap-10 px-6 py-8 sm:px-10 lg:py-14"
     >
       <section className="flex flex-col gap-8">
         <Wordmark />
@@ -77,7 +61,7 @@ export function Need({
         />
       </section>
 
-      <aside className="flex flex-col gap-8 lg:border-l lg:border-rule lg:pl-12">
+      <aside className="flex flex-col gap-8 border-t border-rule pt-8">
         <div>
           <p className="eyebrow mb-3">Have the form with you?</p>
           <div className="flex flex-wrap gap-3">
@@ -114,29 +98,6 @@ export function Need({
             onChange={(e) => e.target.files?.[0] && onUpload(e.target.files[0])}
           />
         </div>
-
-        {forms.length > 0 && (
-          <div>
-            <p className="eyebrow mb-3">Forms Boli already knows</p>
-            <ul data-testid="library" className="border-t border-rule-strong">
-              {forms.map((form) => (
-                <li key={form.id} className="border-b border-rule">
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => onChooseForm(form.id)}
-                    className="group flex w-full flex-col items-start gap-0.5 py-3 text-left disabled:opacity-50"
-                  >
-                    <span className="font-serif text-xl text-ink decoration-vermilion decoration-2 underline-offset-[5px] group-hover:underline">
-                      {form.title}
-                    </span>
-                    <span className="text-sm text-ink-3">{form.purpose}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </aside>
     </main>
   );

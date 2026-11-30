@@ -1,6 +1,6 @@
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { startPmsby } from "./helpers";
+import { dictate, startPmsby } from "./helpers";
 
 /** The form must be big and the field being asked must be in view, on a laptop and a phone. */
 
@@ -107,14 +107,11 @@ test.describe("narrow phone", () => {
     await page.screenshot({ path: path.join(SHOTS, "narrow-1-home.png"), fullPage: true });
 
     await page.locator('[data-language="en"]').click();
-    await expect(page.getByTestId("library")).toBeVisible({ timeout: 90_000 });
+    await expect(page.getByTestId("answer")).toBeVisible({ timeout: 90_000 });
     await noSidewaysScroll(page);
     await page.screenshot({ path: path.join(SHOTS, "narrow-2-need.png"), fullPage: true });
 
-    await page
-      .getByTestId("library")
-      .getByRole("button", { name: /Suraksha Bima/ })
-      .click();
+    await dictate(page, "I need the PMSBY insurance form, the Pradhan Mantri Suraksha Bima Yojana");
     await expect(page.getByTestId("current-field")).toBeVisible({ timeout: 90_000 });
     await noSidewaysScroll(page);
     await page.screenshot({ path: path.join(SHOTS, "narrow-3-workspace.png") });

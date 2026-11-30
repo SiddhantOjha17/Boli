@@ -20,13 +20,11 @@ export function App() {
   } else if (screen === "need") {
     body = (
       <Need
-        api={controller.api}
         reply={reply}
         busy={busy}
         languageId={languageId}
         onText={(t) => void controller.sendText(t)}
         onUpload={(f) => void controller.uploadForm(f)}
-        onChooseForm={(id) => void controller.chooseForm(id)}
         onReplay={() => void controller.replay()}
       />
     );

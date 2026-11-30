@@ -92,13 +92,6 @@ export class ConversationController {
     await this.run(sessionId, () => this.api.upload(sessionId, file));
   }
 
-  async chooseForm(formId: string): Promise<void> {
-    const { sessionId } = this.latest;
-    if (!sessionId) return;
-    this.player.stop();
-    await this.run(sessionId, () => this.api.chooseForm(sessionId, formId));
-  }
-
   async changeField(fieldId: string): Promise<void> {
     const { sessionId } = this.latest;
     if (!sessionId) return;

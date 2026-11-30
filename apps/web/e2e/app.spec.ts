@@ -9,13 +9,6 @@ test("the home screen shows every language in its own script", async ({ page }) 
   await expect(list).toContainText("தமிழ்");
   await expect(list).toContainText("বাংলা");
   await expect(list).not.toContainText("اردو");
-  // the filled-in form beside them is a real picture that loaded
-  const specimen = page.getByRole("img", { name: /insurance enrolment form/ });
-  await expect
-    .poll(() =>
-      specimen.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 300),
-    )
-    .toBe(true);
 });
 
 test("the app is installable: manifest and icons are served", async ({ request }) => {

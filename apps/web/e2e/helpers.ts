@@ -30,13 +30,10 @@ export async function openLanguage(page: Page, language: string) {
   await waitReady(page);
 }
 
-/** Start the short PMSBY form from the list of known forms (no model call needed). */
+/** Start the short PMSBY form by saying which form is needed. */
 export async function startPmsby(page: Page, language = "en") {
   await openLanguage(page, language);
-  await page
-    .getByTestId("library")
-    .getByRole("button", { name: /Suraksha Bima/ })
-    .click();
+  await dictate(page, "I need the PMSBY insurance form, the Pradhan Mantri Suraksha Bima Yojana");
   await expect(page.getByTestId("current-field")).toBeVisible({ timeout: 90_000 });
   await waitReady(page);
 }
