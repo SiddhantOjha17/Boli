@@ -111,6 +111,7 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done and tested.
 - [x] Wording follows typed input: confirmations say "You wrote 1234 5678 9012. Is that correct?" instead of "I heard"; prompts say write/type instead of say. Fixed lines regenerate (phrases cache version 4).
 - [x] Numbers in boxed rows (account number, mobile, Aadhaar) are drawn one digit per cell on the form viewer.
 - [x] The `/api` proxy in Next now waits up to 4 minutes (a lookup takes up to a minute; the default is 30 seconds).
+- [x] Hackathon submission rules: public repository; `docker-compose.yml` starts the whole app with `docker compose up --build` on port 3000 (web) with the API behind it; it starts and shows the main screen with no keys and no `.env` (a notice says which key is not set, and anything needing a key answers "key not set"); `.env.example` holds placeholders and copying it unchanged still counts as "no keys"; the code is written during the hackathon. Verified by building the images and running the stack from a fresh clone with no keys.
 - To verify by hand: Wispr desktop shortcut into the answer box; Wispr phone keyboard over `make demo`.
 
 ## Decisions log

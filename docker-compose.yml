@@ -1,0 +1,33 @@
+# Start Boli with one command:   docker compose up --build
+# Then open http://localhost:3000
+#
+# It starts with no keys at all (the home screen says "key not set"). To use it, copy
+# .env.example to .env and fill in SARVAM_API_KEY and ANTHROPIC_API_KEY; compose reads that file.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_VOICE_MODEL: ${CLAUDE_VOICE_MODEL:-claude-haiku-5-5}
+      CLAUDE_VISION_MODEL: ${CLAUDE_VISION_MODEL:-claude-sonnet-5-5}
+    volumes:
+      - boli-data:/app/apps/api/var
+    restart: unless-stopped
+
+  web:
+    build:
+      context: apps/web
+      args:
+        BACKEND_URL: http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  boli-data:

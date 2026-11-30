@@ -22,7 +22,7 @@ def client() -> Iterator[TestClient]:
 
 
 def test_health_and_languages(client: TestClient) -> None:
-    assert client.get("/health").json() == {"status": "ok"}
+    assert client.get("/health").json() == {"status": "ok", "keys_set": True, "missing_keys": []}
     languages = {item["id"]: item for item in client.get("/languages").json()}
     assert languages["hi"]["name"] == "हिन्दी"
     assert "ur" not in languages

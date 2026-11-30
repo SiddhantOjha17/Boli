@@ -18,6 +18,12 @@ REPO_ROOT = Path(__file__).resolve().parents[5]
 SecretName = Literal["sarvam_api_key", "anthropic_api_key"]
 
 
+def _is_unset(value: str) -> bool:
+    """Empty, or the placeholder copied from .env.example ("your-...")."""
+    cleaned = value.strip()
+    return not cleaned or cleaned.lower().startswith("your-")
+
+
 class MissingSettingError(RuntimeError):
     """Raised when a required secret or setting is not configured."""
 
@@ -41,7 +47,7 @@ class Settings(BaseSettings):
     def require(self, name: SecretName) -> str:
         """Return a secret's value, or raise a clear error naming the env var to set."""
         value: SecretStr | None = getattr(self, name)
-        if value is None or not value.get_secret_value().strip():
+        if value is None or _is_unset(value.get_secret_value()):
             raise MissingSettingError(
                 f"{name.upper()} is not set. Add it to {REPO_ROOT / '.env'} (see .env.example)."
             )

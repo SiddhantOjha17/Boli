@@ -22,8 +22,9 @@ from boli.api.schemas import (
     StartResponse,
     TextRequest,
 )
-from boli.api.wiring import build_engine, build_services
+from boli.api.wiring import build_engine, build_services, missing_keys
 from boli.config.languages import UnknownLanguageError, get_registry
+from boli.config.settings import Settings
 from boli.forms.pdfio import PdfError
 from boli.forms.reader import VisionUnavailableError
 from boli.pdf.preview import NoSuchPageError
@@ -40,10 +41,23 @@ MAX_UPLOAD_BYTES = 15 * 1024 * 1024
 
 class HealthOut(BaseModel):
     status: str
+    keys_set: bool  # False when an API key is missing: the screens work, the conversation does not
+    missing_keys: list[str]
+
+
+def keys_message(missing: list[str]) -> str:
+    many = len(missing) > 1
+    return (
+        f"Boli is running, but {'these keys are' if many else 'this key is'} not set: "
+        f"{', '.join(missing)}. Add {'them' if many else 'it'} to a .env file "
+        "(see .env.example) and restart."
+    )
 
 
 def get_engine(request: Request) -> ConversationEngine:
-    engine: ConversationEngine = request.app.state.engine
+    engine: ConversationEngine | None = request.app.state.engine
+    if engine is None:
+        raise HTTPException(503, keys_message(request.app.state.missing_keys))
     return engine
 
 
@@ -62,18 +76,27 @@ def configure_logging() -> None:
     logger.propagate = False
 
 
-def create_app(services: Services | None = None) -> FastAPI:
+def create_app(services: Services | None = None, settings: Settings | None = None) -> FastAPI:
     """`services` lets tests (and scripts) supply a ready stack; otherwise it is built from the
-    environment at startup."""
+    environment at startup. Without the API keys the app still starts (and shows its screens);
+    anything that needs a key answers with a plain "key not set" message."""
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         configure_logging()
-        app.state.services = services or await build_services()
-        app.state.engine = build_engine(app.state.services)
+        missing = [] if services else missing_keys(settings)
+        app.state.missing_keys = missing
+        if missing:
+            log.warning("starting without keys: %s", ", ".join(missing))
+            app.state.services = None
+            app.state.engine = None
+        else:
+            app.state.services = services or await build_services(settings)
+            app.state.engine = build_engine(app.state.services)
         yield
 
     app = FastAPI(title="Boli API", version="0.1.0", lifespan=lifespan)
+    app.state.missing_keys = []  # set properly at startup
 
     # ---- error mapping: every failure the person could cause or recover from -----------------
 
@@ -116,8 +139,9 @@ def create_app(services: Services | None = None) -> FastAPI:
     # ---- routes -------------------------------------------------------------------------------
 
     @app.get("/health", response_model=HealthOut)
-    def health() -> HealthOut:  # pyright: ignore[reportUnusedFunction]
-        return HealthOut(status="ok")
+    def health(request: Request) -> HealthOut:  # pyright: ignore[reportUnusedFunction]
+        missing: list[str] = request.app.state.missing_keys
+        return HealthOut(status="ok", keys_set=not missing, missing_keys=missing)
 
     @app.get("/languages", response_model=list[LanguageOut])
     def languages() -> list[LanguageOut]:  # pyright: ignore[reportUnusedFunction]
@@ -130,6 +154,8 @@ def create_app(services: Services | None = None) -> FastAPI:
 
     @app.get("/library", response_model=list[FormSummary])
     async def library(request: Request) -> list[FormSummary]:  # pyright: ignore[reportUnusedFunction]
+        if request.app.state.services is None:
+            return []
         forms = await request.app.state.services.forms.library()
         return [
             FormSummary(id=f.id, title=f.title, purpose=f.purpose, language=f.language)

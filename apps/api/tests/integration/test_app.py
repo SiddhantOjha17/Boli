@@ -7,7 +7,7 @@ def test_health() -> None:
     client = TestClient(create_app())
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok"}
+    assert response.json() == {"status": "ok", "keys_set": True, "missing_keys": []}
 
 
 def test_languages_lists_speakable_languages_in_their_own_script() -> None:

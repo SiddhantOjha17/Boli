@@ -25,3 +25,22 @@ def test_model_defaults_match_the_plan() -> None:
     settings = Settings(_env_file=None)  # pyright: ignore[reportCallIssue]
     assert settings.claude_voice_model == "claude-haiku-5-5"
     assert settings.claude_vision_model == "claude-sonnet-5-5"
+
+
+def test_the_placeholder_from_env_example_counts_as_not_set() -> None:
+    for placeholder in ("your-sarvam-api-key", "  Your-Anthropic-API-Key "):
+        settings = Settings(_env_file=None, sarvam_api_key=placeholder)  # pyright: ignore[reportCallIssue, reportArgumentType]
+        with pytest.raises(MissingSettingError):
+            settings.require("sarvam_api_key")
+
+
+def test_env_example_itself_starts_the_app_with_keys_unset() -> None:
+    """Copying .env.example to .env and changing nothing must behave as 'no keys', not as keys."""
+    from boli.config.settings import REPO_ROOT
+
+    lines = (REPO_ROOT / ".env.example").read_text().splitlines()
+    values = dict(line.split("=", 1) for line in lines if "=" in line and not line.startswith("#"))
+    settings = Settings(_env_file=None, **values)  # pyright: ignore[reportCallIssue]
+    for name in ("sarvam_api_key", "anthropic_api_key"):
+        with pytest.raises(MissingSettingError):
+            settings.require(name)  # pyright: ignore[reportArgumentType]

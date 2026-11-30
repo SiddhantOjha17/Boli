@@ -264,6 +264,10 @@ export interface components {
         };
         /** HealthOut */
         HealthOut: {
+            /** Keys Set */
+            keys_set: boolean;
+            /** Missing Keys */
+            missing_keys: string[];
             /** Status */
             status: string;
         };

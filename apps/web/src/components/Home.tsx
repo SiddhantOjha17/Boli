@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Api, Language } from "@/lib/api/client";
+import type { Api, Health, Language } from "@/lib/api/client";
 import { Wordmark } from "./Wordmark";
 
 /**
@@ -19,6 +19,7 @@ export function Home({
 }) {
   const [languages, setLanguages] = useState<Language[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [health, setHealth] = useState<Health | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
 
   useEffect(() => {
@@ -27,6 +28,10 @@ export function Home({
       .languages()
       .then((list) => !cancelled && setLanguages(list))
       .catch(() => !cancelled && setFailed(true));
+    api
+      .health()
+      .then((h) => !cancelled && setHealth(h))
+      .catch(() => undefined); // the language list reports an unreachable server
     return () => {
       cancelled = true;
     };
@@ -42,6 +47,18 @@ export function Home({
       </header>
 
       <section>
+        {health && !health.keys_set && (
+          <p
+            role="status"
+            data-testid="keys-missing"
+            className="mb-6 border-l-[3px] border-vermilion bg-sheet px-4 py-3 text-ink"
+          >
+            <strong className="font-semibold">Key not set.</strong> Boli is running, but{" "}
+            {health.missing_keys.join(" and ")} {health.missing_keys.length === 1 ? "is" : "are"}{" "}
+            not set, so it cannot talk to its language and form services yet. Copy{" "}
+            <code>.env.example</code> to <code>.env</code>, add the key and restart.
+          </p>
+        )}
         <p className="eyebrow mb-3">Choose your language</p>
         {failed && (
           <p role="alert" data-testid="error" className="mb-3 text-alert">

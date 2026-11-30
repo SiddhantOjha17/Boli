@@ -9,7 +9,7 @@ from boli.adapters.search.claude import ClaudeWebSearch
 from boli.adapters.text.sarvam import SarvamText
 from boli.adapters.tts.sarvam import SarvamTTS
 from boli.config.languages import get_registry
-from boli.config.settings import REPO_ROOT, Settings, get_settings
+from boli.config.settings import REPO_ROOT, MissingSettingError, Settings, get_settings
 from boli.forms.fetch import PdfFetcher
 from boli.forms.lookup import FormFinder
 from boli.forms.reader import FormReader
@@ -21,6 +21,19 @@ from boli.session.store import SessionStore
 
 VAR_DIR = REPO_ROOT / "apps" / "api" / "var"
 FORMS_DIR = REPO_ROOT / "fixtures" / "forms"
+
+
+def missing_keys(settings: Settings | None = None) -> list[str]:
+    """Names of the API keys that are not set (the app still starts; it just cannot talk to the
+    speech and model services, and says so)."""
+    settings = settings or get_settings()
+    missing: list[str] = []
+    for name in ("sarvam_api_key", "anthropic_api_key"):
+        try:
+            settings.require(name)
+        except MissingSettingError:
+            missing.append(name.upper())
+    return missing
 
 
 async def build_services(settings: Settings | None = None, var_dir: Path = VAR_DIR) -> Services:

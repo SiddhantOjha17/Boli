@@ -7,6 +7,7 @@ export type FormSummary = components["schemas"]["FormSummary"];
 export type StartResponse = components["schemas"]["StartResponse"];
 export type Layout = components["schemas"]["Layout"];
 export type LayoutField = components["schemas"]["LayoutField"];
+export type Health = components["schemas"]["HealthOut"];
 export type Phase = Reply["phase"];
 
 /** A failed API call. `status` 0 means the server could not be reached at all. */
@@ -67,6 +68,10 @@ export class Api {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...body, speak: this.options.speak }),
     };
+  }
+
+  health(): Promise<Health> {
+    return this.request("/health");
   }
 
   languages(): Promise<Language[]> {

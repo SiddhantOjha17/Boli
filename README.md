@@ -10,7 +10,18 @@ does not record audio; it speaks its questions aloud (Sarvam text-to-speech).
 - Implementation plan: [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)
 - Status: [docs/STATUS.md](docs/STATUS.md)
 
-## Setup
+## Run it with Docker (one command)
+
+```bash
+docker compose up --build
+```
+
+Then open <http://localhost:3000>. It starts with no keys and no `.env` file at all: the home
+screen shows the app and a "key not set" notice. To use it for real, copy `.env.example` to
+`.env`, fill in `SARVAM_API_KEY` and `ANTHROPIC_API_KEY`, and run the same command again.
+(Docker builds download fonts and packages, so the first build needs the internet.)
+
+## Setup without Docker
 
 ```bash
 cp .env.example .env        # then fill in SARVAM_API_KEY and ANTHROPIC_API_KEY

@@ -94,13 +94,26 @@
       },
       "HealthOut": {
         "properties": {
+          "keys_set": {
+            "title": "Keys Set",
+            "type": "boolean"
+          },
+          "missing_keys": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Keys",
+            "type": "array"
+          },
           "status": {
             "title": "Status",
             "type": "string"
           }
         },
         "required": [
-          "status"
+          "status",
+          "keys_set",
+          "missing_keys"
         ],
         "title": "HealthOut",
         "type": "object"
